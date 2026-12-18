@@ -32,7 +32,13 @@ Installation requise:
 
 import asyncio
 import logging
-import os
+from datetime import datetime, timedelta, timezone
+
+from config.broker_symbols import candidates
+from core.lot_sizing import quote_to_account_rate, units_to_lots
+
+MAGIC = 123456     # signature des positions ouvertes par le robot
+OK_CODES = {"ERR_NO_ERROR", "TRADE_RETCODE_PLACED", "TRADE_RETCODE_DONE", "TRADE_RETCODE_DONE_PARTIAL"}
 
 logger = logging.getLogger("avatrade_metaapi")
 
@@ -66,6 +72,7 @@ class AvaTradeMetaApiConnector:
         self._account = None
         self._connection = None
         self._connected = False
+        self._names: dict[str, str] = {}      # "XAU/USD" -> nom chez le courtier
 
     async def connect(self) -> None:
         """À appeler une fois au démarrage, avant d'utiliser le connecteur."""
@@ -96,7 +103,7 @@ class AvaTradeMetaApiConnector:
                 "password": self.password,
                 "server": self.server,
                 "platform": "mt5",
-                "magic": 123456,
+                "magic": MAGIC,
             })
             logger.info(f"Nouveau compte MetaApi créé pour login {self.login}")
 
@@ -108,6 +115,7 @@ class AvaTradeMetaApiConnector:
         await self._connection.connect()
         await self._connection.wait_synchronized()
 
+        self._require_demo_account()
         self._connected = True
         logger.info("Connexion AvaTrade/MetaApi établie et synchronisée.")
 
@@ -123,27 +131,49 @@ class AvaTradeMetaApiConnector:
                 "avant d'utiliser le connecteur."
             )
 
+    # ---- Verrou et informations du compte ----
+
+    def _require_demo_account(self) -> None:
+        """VERROU RCD : pas de compte réel tant que la séquence
+        QRD -> RCD -> SCD -> EID (ORG.md) n'est pas terminée. C'est le TYPE
+        déclaré par le courtier qui compte, pas le nom du serveur."""
+        info = self._connection.terminal_state.account_information or {}
+        if info.get("type") != "ACCOUNT_TRADE_MODE_DEMO":
+            raise PermissionError(
+                f"Compte de type {info.get('type')!r} refusé : ce connecteur n'accepte qu'un compte DÉMO."
+            )
+
+    def account_equity(self) -> float:
+        self._ensure_connected()
+        return float(self._connection.terminal_state.account_information["equity"])
+
+    def broker_name(self, symbol: str) -> str:
+        if symbol not in self._names:
+            state = self._connection.terminal_state
+            found = next((n for n in candidates(symbol) if state.specification(n)), None)
+            if found is None:
+                raise ValueError(f"{symbol} introuvable chez le courtier (essayés: {candidates(symbol)}). "
+                                 "Ajoute son nom exact dans config/broker_symbols.py")
+            self._names[symbol] = found
+        return self._names[symbol]
+
     # ---- Implémentation MarketDataClient ----
 
     async def stream_prices(self, symbol: str):
-        """Yield des mises à jour de prix pour un symbole, via polling léger
-        du terminal state (l'API MetaApi met à jour terminal_state en
-        temps réel via le websocket en arrière-plan)."""
+        """Yield des mises à jour de prix pour un symbole (lecture du terminal
+        state, tenu à jour par MetaApi en arrière-plan)."""
         self._ensure_connected()
-
+        name = self.broker_name(symbol)
         terminal_state = self._connection.terminal_state
-        await self._connection.subscribe_to_market_data(symbol)
+        await self._connection.subscribe_to_market_data(name)
 
         last_time = None
         while True:
             await asyncio.sleep(0.5)
-            price = terminal_state.price(symbol)
-            if not price:
-                continue
-            if price.get("time") == last_time:
+            price = terminal_state.price(name)
+            if not price or price.get("time") == last_time:
                 continue
             last_time = price.get("time")
-
             yield {
                 "symbol": symbol,
                 "price": (price["bid"] + price["ask"]) / 2,
@@ -152,29 +182,117 @@ class AvaTradeMetaApiConnector:
                 "volume": None,  # non fourni par le flux de prix MT5 standard
             }
 
+    async def daily_bars(self, symbol: str, count: int) -> list[dict]:
+        """Bougies journalières TERMINÉES, de la plus ancienne à la plus récente."""
+        self._ensure_connected()
+        candles = await self._account.get_historical_candles(self.broker_name(symbol), "1d", None, min(count + 5, 1000))
+        now = datetime.now(timezone.utc)
+        bars = [
+            {"timestamp": c["time"], "open": c["open"], "high": c["high"], "low": c["low"], "close": c["close"]}
+            for c in candles if c["time"] + timedelta(days=1) <= now
+        ]
+        return sorted(bars, key=lambda b: b["timestamp"])[-count:]
+
     # ---- Implémentation OrderBroker ----
 
-    async def place_order(self, symbol: str, side: str, size: float,
-                           stop_loss: float, take_profit: float,
-                           reference_price: float | None = None) -> dict:
+    def _position(self, position_id: str) -> dict | None:
+        positions = self._connection.terminal_state.positions or []
+        return next((p for p in positions if str(p["id"]) == str(position_id)), None)
+
+    def _contract(self, symbol: str) -> tuple[dict, float]:
+        """(spécification, valeur d'une unité de cotation dans la devise du compte)"""
+        state = self._connection.terminal_state
+        name = self.broker_name(symbol)
+        spec = state.specification(name)
+        rate = quote_to_account_rate(spec, state.price(name) or {}, state.account_information["currency"])
+        return spec, rate
+
+    async def place_order(self, symbol: str, side: str, size: float, stop_loss: float | None,
+                          take_profit: float | None, reference_price: float | None = None) -> dict:
+        """`size` est en UNITÉS, calculée comme si la cotation était dans la
+        devise du compte ; elle est corrigée du taux puis convertie en lots."""
         self._ensure_connected()
+        self._require_demo_account()
+        if stop_loss is None:
+            return {"status": "rejected", "reason": "Ordre sans stop refusé"}
 
-        # ATTENTION: si tu es connecté avec le mot de passe investisseur
-        # (read-only), cet appel échouera — c'est le comportement voulu
-        # tant que tu es en phase de test.
-        if side == "buy":
-            result = await self._connection.create_market_buy_order(
-                symbol=symbol, volume=size,
-                stop_loss=stop_loss, take_profit=take_profit,
-            )
-        else:
-            result = await self._connection.create_market_sell_order(
-                symbol=symbol, volume=size,
-                stop_loss=stop_loss, take_profit=take_profit,
-            )
+        spec, rate = self._contract(symbol)
+        units = size / rate
+        lots = units_to_lots(units, spec["contractSize"], spec["volumeStep"], spec["minVolume"], spec["maxVolume"])
+        if lots == 0:
+            return {"status": "rejected", "benign": True, "reason": (
+                f"Taille voulue {units:.4f} unités, sous le minimum de "
+                f"{spec['minVolume'] * spec['contractSize']:g} unités du courtier")}
 
+        digits = spec.get("digits", 5)
+        send = self._connection.create_market_buy_order if side == "buy" else self._connection.create_market_sell_order
+        result = await send(
+            symbol=self.broker_name(symbol), volume=lots, stop_loss=round(stop_loss, digits),
+            take_profit=round(take_profit, digits) if take_profit is not None else None,
+        )
+        if result.get("stringCode") not in OK_CODES:
+            return {"status": "rejected", "reason": f"{result.get('stringCode')}: {result.get('message')}"}
+
+        position_id = str(result.get("positionId") or result.get("orderId"))
+        position = await self._wait_position(position_id)
+        if position is None:
+            # L'ordre est parti mais la position n'apparaît pas encore : on la
+            # suit quand même, la surveillance périodique tranchera.
+            logger.warning(f"Position {position_id} pas encore visible sur {symbol}")
         return {
-            "order_id": str(result.get("orderId") or result.get("positionId")),
-            "fill_price": result.get("price", reference_price),
-            "status": "filled" if result.get("numericCode") == 0 else "rejected",
+            "status": "filled", "order_id": position_id,
+            "fill_price": position["openPrice"] if position else reference_price,
+            "size": (position["volume"] if position else lots) * spec["contractSize"],
+            "quote_rate": rate,
         }
+
+    async def _wait_position(self, position_id: str, attempts: int = 10) -> dict | None:
+        for _ in range(attempts):
+            position = self._position(position_id)
+            if position:
+                return position
+            await asyncio.sleep(0.5)
+        return None
+
+    async def close_position(self, symbol: str, order_id: str, reference_price: float | None = None) -> dict:
+        self._ensure_connected()
+        if self._position(order_id) is not None:
+            result = await self._connection.close_position(order_id)
+            if result.get("stringCode") not in OK_CODES:
+                return {"status": "rejected", "reason": f"{result.get('stringCode')}: {result.get('message')}"}
+
+        # Le prix et le résultat viennent de l'historique du courtier.
+        for _ in range(10):
+            deals = [d for d in self._connection.history_storage.get_deals_by_position(order_id)
+                     if d.get("entryType") in ("DEAL_ENTRY_OUT", "DEAL_ENTRY_OUT_BY")]
+            if deals:
+                every = self._connection.history_storage.get_deals_by_position(order_id)
+                pnl = sum((d.get("profit") or 0) + (d.get("swap") or 0) + (d.get("commission") or 0) for d in every)
+                return {"status": "closed", "exit_price": deals[-1].get("price") or reference_price, "pnl": pnl}
+            await asyncio.sleep(0.5)
+        if self._position(order_id) is None and reference_price is not None:
+            return {"status": "closed", "exit_price": reference_price}
+        return {"status": "rejected", "reason": "fermeture non confirmée par le courtier"}
+
+    async def open_positions(self) -> list[dict] | None:
+        """Positions ouvertes PAR LE ROBOT (tes trades manuels sont ignorés)."""
+        state = self._connection.terminal_state
+        if not (state.connected and state.connected_to_broker):
+            return None
+        names = {self.broker_name(s): s for s in self._names}
+        result = []
+        for p in state.positions or []:
+            if p.get("magic") != MAGIC:
+                continue
+            symbol = names.get(p["symbol"])
+            if symbol is None:
+                logger.warning(f"Position du robot sur un marché non suivi: {p['symbol']}")
+                continue
+            spec, rate = self._contract(symbol)
+            result.append({
+                "symbol": symbol, "side": "buy" if p["type"] == "POSITION_TYPE_BUY" else "sell",
+                "size": p["volume"] * spec["contractSize"], "fill_price": p["openPrice"],
+                "stop_loss": p.get("stopLoss"), "take_profit": p.get("takeProfit"),
+                "order_id": str(p["id"]), "quote_rate": rate,
+            })
+        return result

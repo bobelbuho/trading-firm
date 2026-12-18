@@ -9,23 +9,11 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from config.settings import RiskConfig
+from core.correlation import group_exposure_pct
+from core.costs import overnight_cost
 from core.indicators import compute_indicators
 from core.risk_logic import compute_position_size, compute_stops
 from core.strategy_logic import generate_signal
-
-# Regroupement par corrélation, miroir des marchés définis dans FirmConfig
-# (crypto / forex / actions) — utilisé pour plafonner l'exposition combinée
-# sur des actifs qui bougent ensemble.
-_CORRELATION_GROUPS = {
-    "BTC/USDT": "crypto", "ETH/USDT": "crypto",
-    "EUR/USD": "forex", "GBP/USD": "forex",
-    "AAPL": "actions", "TSLA": "actions",
-}
-
-
-def _correlation_group(symbol: str) -> str:
-    return _CORRELATION_GROUPS.get(symbol, symbol)
-
 
 @dataclass
 class BacktestTrade:
@@ -183,15 +171,7 @@ class BacktestEngine:
         if len(open_positions) >= self.config.max_concurrent_positions:
             return False
 
-        group = _correlation_group(symbol)
-        group_notional = sum(
-            p["size"] * p["entry_price"] for s, p in open_positions.items() if _correlation_group(s) == group
-        )
-        group_exposure_pct = (group_notional / self.starting_capital) * 100 if self.starting_capital else 0.0
-        if group_exposure_pct >= self.config.max_correlated_exposure_pct:
-            return False
-
-        return True
+        return group_exposure_pct(symbol, open_positions, self.starting_capital) < self.config.max_correlated_exposure_pct
 
     def _apply_spread(self, price: float, side: str, closing: bool) -> float:
         """Le spread joue toujours contre le trader: à l'entrée le fill est
@@ -221,7 +201,10 @@ class BacktestEngine:
     def _close_position(self, position: dict, symbol: str, exit_price_raw: float, timestamp: datetime,
                          reason: str, trades: list[BacktestTrade]) -> float:
         exit_price = self._apply_spread(exit_price_raw, position["side"], closing=True)
-        pnl = self._unrealized_pnl(position, exit_price)
+        pnl = self._unrealized_pnl(position, exit_price) - overnight_cost(
+            position["entry_price"], position["size"], position["entry_time"], timestamp,
+            self.config.overnight_cost_pct_year,
+        )
         trades.append(BacktestTrade(
             symbol=symbol, side=position["side"], entry_price=position["entry_price"],
             exit_price=exit_price, size=position["size"], pnl=pnl,

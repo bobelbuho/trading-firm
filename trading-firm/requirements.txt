@@ -1,5 +1,11 @@
 python-dotenv>=1.0.0
 
+# Fuseaux horaires du calendrier économique (indispensable sous Windows)
+tzdata>=2024.1
+
+# Tests automatiques : python -m pytest
+pytest>=8.0
+
 # Requis pour le connecteur AvaTrade (BROKER_MODE=avatrade dans .env)
 metaapi-cloud-sdk>=27.0.0
 

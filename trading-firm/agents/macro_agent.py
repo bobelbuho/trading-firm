@@ -19,7 +19,7 @@ impact entre dans sa fenêtre de blackout.
 import asyncio
 from datetime import datetime, timezone
 
-from config.economic_calendar import get_upcoming_events, is_in_blackout
+from config.economic_calendar import active_blackout_events, get_upcoming_events, is_in_blackout
 from core.base_agent import BaseAgent
 from core.market_regime import classify_regime, realized_volatility, volatility_percentile
 from core.message_bus import MessageBus, Message
@@ -77,22 +77,27 @@ class MacroAgent(BaseAgent):
 
     async def _watch_calendar(self) -> None:
         while True:
-            now = datetime.now(timezone.utc)
-            in_blackout, event = is_in_blackout(now, self.blackout_before_min, self.blackout_after_min)
-            if in_blackout:
-                await self._trigger_blackout(event)
+            await self.check_calendar(datetime.now(timezone.utc))
             await asyncio.sleep(self.calendar_check_interval_seconds)
 
-    async def _trigger_blackout(self, event: dict) -> None:
-        for symbol in self._affected_symbols(event["devises"]):
-            if symbol in self._active_blackout_keys:
-                continue
-            self._active_blackout_keys.add(symbol)
-            await self.emit("news.blackout", {
-                "key": symbol,
-                "event_title": event["nom"],
-                "reason": f"Événement macro à fort impact: {event['nom']}",
-            })
+    async def check_calendar(self, now: datetime) -> None:
+        """Ouvre ET referme les pauses : un symbole qui n'est plus concerné
+        par aucun événement en cours est débloqué."""
+        wanted: dict[str, str] = {}
+        for event in active_blackout_events(now, self.blackout_before_min, self.blackout_after_min):
+            for symbol in self._affected_symbols(event["devises"]):
+                wanted.setdefault(symbol, event["nom"])
+
+        for symbol, nom in wanted.items():
+            if symbol not in self._active_blackout_keys:
+                self._active_blackout_keys.add(symbol)
+                await self.emit("news.blackout", {
+                    "key": symbol, "event_title": nom,
+                    "reason": f"Événement macro à fort impact: {nom}",
+                })
+        for symbol in sorted(self._active_blackout_keys - set(wanted)):
+            self._active_blackout_keys.discard(symbol)
+            await self.emit("news.blackout_end", {"key": symbol})
 
     def _affected_symbols(self, devises: list[str]) -> list[str]:
         """Associe les devises d'un événement aux symboles réellement

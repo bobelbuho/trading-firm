@@ -51,3 +51,13 @@ def compute_stops(signal: dict, side: str, config: RiskConfig) -> tuple[float, f
             return stop_loss, suggested
 
     return stop_loss, default_take_profit
+
+
+def compute_position_size_from_stop(price: float, stop_distance: float, capital: float, config: RiskConfig) -> float:
+    """Taille quand le stop est un niveau EXACT : perte au stop limitée à
+    max_risk_per_trade_pct, montant limité à max_exposure_per_symbol_pct."""
+    if price <= 0 or stop_distance <= 0:
+        return 0.0
+    size = capital * (config.max_risk_per_trade_pct / 100) / stop_distance
+    max_notional = capital * (config.max_exposure_per_symbol_pct / 100)
+    return round(min(size, max_notional / price), 6)

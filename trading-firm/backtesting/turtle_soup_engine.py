@@ -18,6 +18,7 @@ from datetime import datetime
 
 from backtesting.engine import BacktestResult, BacktestTrade
 from config.settings import RiskConfig
+from core.costs import overnight_cost
 from core.turtle_soup_logic import generate_turtle_soup_signal
 
 
@@ -150,7 +151,10 @@ class TurtleSoupBacktestEngine:
     def _close_position(self, position: dict, symbol: str, exit_price_raw: float, timestamp: datetime,
                          reason: str, trades: list[BacktestTrade]) -> float:
         exit_price = self._apply_spread(exit_price_raw, position["side"], closing=True)
-        pnl = self._unrealized_pnl(position, exit_price)
+        pnl = self._unrealized_pnl(position, exit_price) - overnight_cost(
+            position["entry_price"], position["size"], position["entry_time"], timestamp,
+            self.config.overnight_cost_pct_year,
+        )
         trades.append(BacktestTrade(
             symbol=symbol, side=position["side"], entry_price=position["entry_price"],
             exit_price=exit_price, size=position["size"], pnl=pnl,

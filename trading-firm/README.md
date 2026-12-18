@@ -1,4 +1,21 @@
-# Trading Firm — architecture multi-agents pour le scalping
+# Trading Firm — architecture multi-agents
+
+> **Stade réel : recherche.** Aucune stratégie validée, aucun argent réel.
+> Le robot entre et sort seul, à l'achat et à la vente, mais deux verrous
+> restent fermés : il refuse un compte réel, et tant que la stratégie n'est
+> pas VALIDÉE il note ses signaux sans passer d'ordre.
+
+## Les 4 commandes utiles
+
+```bash
+python -m pytest                              # vérifie que tout marche
+python research/validate_trend_vol.py         # LE test de la stratégie (une seule fois)
+python brokers/check_demo.py                  # contrôle le compte démo, sans ordre
+python main.py                                # lance le robot
+```
+
+Chaque décision du robot est écrite dans `journal/`. Une fois par an, compléter
+`config/economic_calendar.py` : sans dates à venir, le robot refuse d'entrer.
 
 Une "firme" de trading où chaque fonction (analyse marché, news, stratégie,
 risque, exécution, portefeuille) est un agent indépendant qui communique
@@ -16,7 +33,7 @@ news_agent ──────────┘                           ▲      
 
 - **MarketDataAgent** : flux de prix + indicateurs techniques
 - **NewsAgent** : calendrier macro, blackout automatique avant/après news à fort impact
-- **StrategyAgent** : génère des signaux (stratégie exemple RSI fournie — À REMPLACER par la tienne)
+- **DailyStrategyAgent** : tendance + volatilité (`core/trend_vol_logic.py`), une décision par jour et par marché
 - **RiskManager** : seul agent qui peut approuver un trade. Calcule le sizing, applique les limites d'exposition, gère le kill-switch de perte journalière
 - **ExecutionAgent** : envoie l'ordre au broker (paper ou live selon `FIRM_MODE`)
 - **PortfolioManager** : suit les positions, détecte TP/SL touchés, calcule le P&L
@@ -64,9 +81,8 @@ pour 1 compte).
    MT5_SERVER=AvaTrade-Demo                      # nom exact visible dans ton terminal MT5
    ```
 3. Installe la dépendance : `pip install metaapi-cloud-sdk --break-system-packages`
-4. **Adapte les symboles** dans `config/settings.py` : MT5 utilise des
-   tickers sans slash (`EURUSD` et non `EUR/USD`). Commence avec le seul
-   marché forex/CFD pour valider la connexion avant d'ajouter les autres.
+4. Lance `python brokers/check_demo.py` : il affiche le nom exact des marchés et la
+   plus petite position possible. Corrige `config/broker_symbols.py` si besoin.
 5. Lance `python main.py`
 
 **Important :** le mot de passe investisseur (read-only) permet de voir
@@ -96,8 +112,6 @@ exécution d'un ordre test) avant de t'y fier.
 
 ## Prochaines étapes possibles
 
-- Remplacer la stratégie RSI exemple par ta vraie logique de scalping
 - Brancher une vraie source de news (Finnhub, Trading Economics)
 - Ajouter TimescaleDB pour stocker l'historique et faire du backtesting
 - Construire le dashboard FastAPI pour visualiser `portfolio.snapshot` en temps réel
-- Ajouter des tests unitaires par agent (dossier `tests/`)

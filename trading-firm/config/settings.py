@@ -23,6 +23,11 @@ class RiskConfig:
     news_blackout_minutes_before: int = 15
     news_blackout_minutes_after: int = 15
 
+    # Frais de nuit (swap) du courtier, en % du montant de la position et par an.
+    # 5 % est une hypothèse prudente, appliquée à l'achat COMME à la vente dans
+    # les backtests. À remplacer par les vrais swaps lus dans MT5.
+    overnight_cost_pct_year: float = 5.0
+
     # --- Couche macro défensive (agents/macro_agent.py) ---
     # Principe: le régime macro ne rend JAMAIS le RiskManager plus agressif,
     # seulement plus prudent (ou neutre en régime "calme"). Ces réglages ne

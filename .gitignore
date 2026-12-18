@@ -1,0 +1,17 @@
+# Secrets : ne JAMAIS les envoyer sur GitHub
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Fichiers locaux
+.claude/scheduled_tasks.lock
+trading-firm/journal/

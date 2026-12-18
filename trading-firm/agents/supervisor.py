@@ -21,6 +21,8 @@ class Supervisor(BaseAgent):
     async def setup(self) -> None:
         self.bus.subscribe("firm.kill_switch", self._on_kill_switch)
         self.bus.subscribe("trade.failed", self._on_trade_failed)
+        self.bus.subscribe("position.close_failed", self._on_trade_failed)
+        self.bus.subscribe("position.closed", self._on_trade_success)
         self.bus.subscribe("trade.filled", self._on_trade_success)
         self.bus.subscribe("portfolio.snapshot", self._on_snapshot)
 
@@ -29,10 +31,13 @@ class Supervisor(BaseAgent):
         # Ici tu peux ajouter: notification Slack/Telegram/email à l'équipe humaine
 
     async def _on_trade_failed(self, msg: Message) -> None:
+        if msg.payload.get("benign"):
+            return   # refus normal (ex. lot minimum trop gros), pas une panne
         self._consecutive_failures += 1
         self.logger.error(f"Échec d'exécution #{self._consecutive_failures}: {msg.payload.get('error')}")
-        if self._consecutive_failures >= self._max_consecutive_failures:
+        if self._consecutive_failures == self._max_consecutive_failures:
             await self.emit("firm.kill_switch", {
+                "source": "panne_execution",
                 "reason": f"{self._consecutive_failures} échecs d'exécution consécutifs — probable problème de connectivité broker"
             })
 

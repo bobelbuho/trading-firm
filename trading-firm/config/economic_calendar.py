@@ -1,55 +1,57 @@
 """
-Calendrier économique STATIQUE — maintenu À LA MAIN.
+Calendrier économique STATIQUE — maintenu À LA MAIN, une fois par an.
 
-Ce module ne se connecte à aucune API de calendrier macro en temps réel: il
-contient une liste d'événements pré-remplis, à corriger/compléter
-manuellement au fur et à mesure. Le rôle de ce système n'est PAS de deviner
-ces dates automatiquement — l'enjeu (un blackout raté sur un FOMC ou un NFP
-peut coûter cher) est trop important pour dépendre d'une source non
-vérifiée à la main.
+Dates 2027 relevées le 19/12/2026 sur les sites officiels :
+  - Fed  : federalreserve.gov, calendrier révisé du 12/11/2026
+           (la réunion d'octobre 2027 n'a PAS de décision de taux)
+  - BLS  : bls.gov/schedule/2027 (emploi NFP et inflation CPI)
+  - BCE  : ecb.europa.eu, réunions de politique monétaire
+Non couverts : Banque d'Angleterre, Banque du Japon, Australie, etc.
 
-OÙ METTRE À JOUR: ajoute/corrige des entrées dans ECONOMIC_EVENTS ci-dessous.
-Format: date="YYYY-MM-DD", heure_utc="HH:MM". Sources fiables pour vérifier
-les dates réelles: calendrier officiel de la Fed (federalreserve.gov), de la
-BCE (ecb.europa.eu), et du Bureau of Labor Statistics (bls.gov) pour
-CPI/NFP US. Les dates ci-dessous sont des PLACEHOLDERS plausibles pour 2025
-— à vérifier/compléter avant tout usage en conditions réelles.
+Les heures sont saisies en heure LOCALE de l'institution et converties en
+UTC, pour que les changements d'heure été/hiver soient toujours justes.
 
-FENÊTRE DE BLACKOUT PAR ÉVÉNEMENT: chaque événement peut définir ses propres
-"blackout_before_min"/"blackout_after_min" (ex: le FOMC a une conférence de
-presse qui suit la décision et prolonge la réaction du marché — une fenêtre
-15/15 générique est trop courte). Si absents, is_in_blackout() retombe sur
-les valeurs par défaut passées en argument (avant_min/after_min globaux).
+SÉCURITÉ : si le calendrier ne contient plus aucun événement à venir,
+calendar_is_current() renvoie False et le RiskManager refuse tout nouveau
+trade. Un calendrier oublié bloque le robot, il ne le laisse plus trader
+sans protection.
 """
 
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
-ECONOMIC_EVENTS: list[dict] = [
-    {
-        "date": "2026-07-29", "heure_utc": "18:00", "nom": "FOMC Rate Decision",
-        "impact": "high", "devises": ["USD"],
-        # Décision à 18:00 UTC (14h00 ET), conférence de presse à 18:30 UTC
-        # (14h30 ET) qui peut durer ~1h — la réaction de marché s'étale bien
-        # au-delà d'une fenêtre 15/15 générique.
-        "blackout_before_min": 60, "blackout_after_min": 120,
-    },
-    {"date": "2025-01-29", "heure_utc": "19:00", "nom": "FOMC Decision", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-03-19", "heure_utc": "18:00", "nom": "FOMC Decision", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-05-07", "heure_utc": "18:00", "nom": "FOMC Decision", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-06-18", "heure_utc": "18:00", "nom": "FOMC Decision", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-07-30", "heure_utc": "18:00", "nom": "FOMC Decision", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-09-17", "heure_utc": "18:00", "nom": "FOMC Decision", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-01-30", "heure_utc": "13:15", "nom": "BCE Decision de taux", "impact": "high", "devises": ["EUR"]},
-    {"date": "2025-03-06", "heure_utc": "13:15", "nom": "BCE Decision de taux", "impact": "high", "devises": ["EUR"]},
-    {"date": "2025-04-17", "heure_utc": "12:15", "nom": "BCE Decision de taux", "impact": "high", "devises": ["EUR"]},
-    {"date": "2025-06-05", "heure_utc": "12:15", "nom": "BCE Decision de taux", "impact": "high", "devises": ["EUR"]},
-    {"date": "2025-01-15", "heure_utc": "13:30", "nom": "CPI US (inflation)", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-02-12", "heure_utc": "13:30", "nom": "CPI US (inflation)", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-03-12", "heure_utc": "12:30", "nom": "CPI US (inflation)", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-01-10", "heure_utc": "13:30", "nom": "NFP US (emploi non-agricole)", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-02-07", "heure_utc": "13:30", "nom": "NFP US (emploi non-agricole)", "impact": "high", "devises": ["USD"]},
-    {"date": "2025-03-07", "heure_utc": "13:30", "nom": "NFP US (emploi non-agricole)", "impact": "high", "devises": ["USD"]},
-]
+_NEW_YORK = ZoneInfo("America/New_York")
+_FRANCFORT = ZoneInfo("Europe/Berlin")
+
+
+def _event(date: str, heure: str, tz: ZoneInfo, nom: str, devises: list[str], avant: int, apres: int) -> dict:
+    local = datetime.strptime(f"{date} {heure}", "%Y-%m-%d %H:%M").replace(tzinfo=tz)
+    utc = local.astimezone(timezone.utc)
+    return {
+        "date": utc.strftime("%Y-%m-%d"), "heure_utc": utc.strftime("%H:%M"),
+        "nom": nom, "impact": "high", "devises": devises,
+        "blackout_before_min": avant, "blackout_after_min": apres,
+    }
+
+
+# Décision à 14h00 (New York), conférence de presse à 14h30.
+_FOMC = ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17"]
+# Publication à 8h30 (New York).
+_NFP = ["2027-01-08", "2027-02-05", "2027-03-05", "2027-04-02", "2027-05-07", "2027-06-04",
+        "2027-07-02", "2027-08-06", "2027-09-03", "2027-10-08", "2027-11-05", "2027-12-03"]
+_CPI = ["2027-01-13", "2027-02-11", "2027-03-10", "2027-04-13", "2027-05-12", "2027-06-10",
+        "2027-07-14", "2027-08-11", "2027-09-14", "2027-10-14", "2027-11-10", "2027-12-10"]
+# Décision à 14h15 (Francfort), conférence de presse à 14h45.
+_BCE = ["2027-02-04", "2027-03-18", "2027-04-29", "2027-06-10", "2027-07-22", "2027-09-09",
+        "2027-10-28", "2027-12-16"]
+
+ECONOMIC_EVENTS: list[dict] = sorted(
+    [_event(d, "14:00", _NEW_YORK, "Décision de taux Fed (FOMC)", ["USD"], 60, 120) for d in _FOMC]
+    + [_event(d, "08:30", _NEW_YORK, "Emploi US (NFP)", ["USD"], 15, 30) for d in _NFP]
+    + [_event(d, "08:30", _NEW_YORK, "Inflation US (CPI)", ["USD"], 15, 30) for d in _CPI]
+    + [_event(d, "14:15", _FRANCFORT, "Décision de taux BCE", ["EUR"], 30, 90) for d in _BCE],
+    key=lambda e: (e["date"], e["heure_utc"]),
+)
 
 
 def _event_datetime(event: dict) -> datetime:
@@ -65,20 +67,26 @@ def get_upcoming_events(now: datetime, lookahead_hours: float) -> list[dict]:
     return upcoming
 
 
-def is_in_blackout(now: datetime, before_min: int, after_min: int) -> tuple[bool, dict | None]:
-    """Retourne (True, event) si `now` tombe dans la fenêtre de blackout
-    d'un événement à fort impact, sinon (False, None). Ne considère que
-    impact == 'high'. Chaque événement peut surcharger la fenêtre via ses
-    propres "blackout_before_min"/"blackout_after_min"; à défaut, retombe
-    sur before_min/after_min (les valeurs globales passées en argument)."""
+def calendar_is_current(now: datetime) -> bool:
+    """False quand il ne reste aucun événement à venir : le calendrier est
+    périmé et doit être complété avant de retrader."""
+    return any(_event_datetime(e) > now for e in ECONOMIC_EVENTS)
+
+
+def active_blackout_events(now: datetime, before_min: int, after_min: int) -> list[dict]:
+    """TOUS les événements à fort impact dont la fenêtre est ouverte (deux
+    annonces peuvent se chevaucher, ex. BCE et CPI le même jour)."""
+    active = []
     for event in ECONOMIC_EVENTS:
         if event["impact"] != "high":
             continue
-        event_before_min = event.get("blackout_before_min", before_min)
-        event_after_min = event.get("blackout_after_min", after_min)
-        event_dt = _event_datetime(event)
-        window_start = event_dt - timedelta(minutes=event_before_min)
-        window_end = event_dt + timedelta(minutes=event_after_min)
-        if window_start <= now <= window_end:
-            return True, event
-    return False, None
+        start = _event_datetime(event) - timedelta(minutes=event.get("blackout_before_min", before_min))
+        end = _event_datetime(event) + timedelta(minutes=event.get("blackout_after_min", after_min))
+        if start <= now <= end:
+            active.append(event)
+    return active
+
+
+def is_in_blackout(now: datetime, before_min: int, after_min: int) -> tuple[bool, dict | None]:
+    active = active_blackout_events(now, before_min, after_min)
+    return (True, active[0]) if active else (False, None)

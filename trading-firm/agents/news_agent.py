@@ -54,6 +54,7 @@ class NewsAgent(BaseAgent):
             for event in events:
                 if event["impact"] == self.HIGH_IMPACT:
                     await self._trigger_blackout(event)
+            await self.release_expired(datetime.now(timezone.utc))
             await asyncio.sleep(30)  # check toutes les 30s
 
     async def _watch_headlines(self) -> None:
@@ -67,9 +68,12 @@ class NewsAgent(BaseAgent):
 
     async def _trigger_blackout(self, event: dict) -> None:
         key = event.get("currency") or event.get("symbol")
-        blackout_end = datetime.now(timezone.utc) + timedelta(minutes=self.blackout_after)
+        # La pause se compte à partir de l'heure de l'ÉVÉNEMENT, pas de l'alerte.
+        event_time = event.get("time") or datetime.now(timezone.utc) + timedelta(minutes=self.blackout_before)
+        blackout_end = event_time + timedelta(minutes=self.blackout_after)
 
         if key in self._active_blackouts:
+            self._active_blackouts[key] = max(self._active_blackouts[key], blackout_end)
             return  # déjà notifié
 
         self._active_blackouts[key] = blackout_end
@@ -80,3 +84,8 @@ class NewsAgent(BaseAgent):
             "duration_minutes": self.blackout_before + self.blackout_after,
             "reason": f"Événement à fort impact: {event['title']}",
         })
+
+    async def release_expired(self, now: datetime) -> None:
+        for key in [k for k, end in self._active_blackouts.items() if now > end]:
+            del self._active_blackouts[key]
+            await self.emit("news.blackout_end", {"key": key})

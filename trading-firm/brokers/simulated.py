@@ -12,6 +12,7 @@ reste du système n'a AUCUN changement à faire.
 import asyncio
 import random
 import uuid
+from datetime import datetime, timedelta, timezone
 
 
 class SimulatedMarketDataClient:
@@ -21,6 +22,18 @@ class SimulatedMarketDataClient:
     def __init__(self, base_prices: dict[str, float], tick_interval: float = 1.0) -> None:
         self.prices = dict(base_prices)
         self.tick_interval = tick_interval
+
+    async def daily_bars(self, symbol: str, count: int) -> list[dict]:
+        """Historique journalier INVENTÉ (marche aléatoire) : sert à vérifier
+        que le robot tourne, jamais à juger une stratégie."""
+        rng = random.Random(symbol)
+        price, bars = self.prices.get(symbol, 100.0), []
+        today = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+        for i in range(count, 0, -1):
+            o, price = price, max(0.01, price * (1 + rng.gauss(0, 0.01)))
+            bars.append({"timestamp": today - timedelta(days=i), "open": o, "close": price,
+                         "high": max(o, price) * 1.003, "low": min(o, price) * 0.997})
+        return bars
 
     async def stream_prices(self, symbol: str):
         price = self.prices.get(symbol, 100.0)
@@ -54,14 +67,27 @@ class SimulatedNewsClient:
 class SimulatedBroker:
     """Simule l'exécution d'ordres avec un léger slippage aléatoire."""
 
+    def __init__(self) -> None:
+        self._positions: dict[str, dict] = {}
+
     async def place_order(self, symbol: str, side: str, size: float,
                            stop_loss: float, take_profit: float,
                            reference_price: float | None = None) -> dict:
         await asyncio.sleep(0.05)  # latence simulée
         ref = reference_price if reference_price is not None else (stop_loss + take_profit) / 2
         slippage = ref * random.uniform(-0.0003, 0.0003)
-        return {
-            "order_id": str(uuid.uuid4()),
-            "fill_price": ref + slippage,
-            "status": "filled",
+        order_id, fill_price = str(uuid.uuid4()), ref + slippage
+        self._positions[order_id] = {
+            "symbol": symbol, "side": side, "size": size, "order_id": order_id, "fill_price": fill_price,
+            "stop_loss": stop_loss, "take_profit": take_profit,
         }
+        return {"order_id": order_id, "fill_price": fill_price, "status": "filled"}
+
+    async def close_position(self, symbol: str, order_id: str, reference_price: float | None = None) -> dict:
+        if reference_price is None:
+            return {"status": "rejected", "reason": "prix inconnu"}
+        self._positions.pop(order_id, None)
+        return {"status": "closed", "exit_price": reference_price * (1 + random.uniform(-0.0003, 0.0003))}
+
+    async def open_positions(self) -> list[dict] | None:
+        return list(self._positions.values())

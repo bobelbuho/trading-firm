@@ -19,7 +19,18 @@ YFINANCE_TICKERS = {
     "EUR/CHF": "EURCHF=X",
     "EUR/GBP": "EURGBP=X",
     "AUD/NZD": "AUDNZD=X",
+    "AUD/USD": "AUDUSD=X",
+    "NZD/USD": "NZDUSD=X",
+    "COPPER/USD": "HG=F",
+    "SP500/USD": "ES=F",
 }
+
+
+def is_valid_bar(o: float, h: float, l: float, c: float) -> bool:
+    """Écarte les lignes vides ou impossibles que Yahoo renvoie parfois."""
+    if any(v is None or v != v or v <= 0 for v in (o, h, l, c)):
+        return False
+    return h >= max(o, c) * 0.999 and l <= min(o, c) * 1.001
 
 
 def fetch_history(symbol: str, interval: str = "5m", period: str = "60d") -> list[dict]:
@@ -37,6 +48,7 @@ def fetch_history(symbol: str, interval: str = "5m", period: str = "60d") -> lis
             "close": float(row["Close"]),
         }
         for timestamp, row in df.iterrows()
+        if is_valid_bar(row["Open"], row["High"], row["Low"], row["Close"])
     ]
     history.sort(key=lambda bar: bar["timestamp"])
     return history

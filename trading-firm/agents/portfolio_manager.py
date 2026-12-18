@@ -1,14 +1,13 @@
 """
-PortfolioManager — la vue d'ensemble. Suit toutes les positions, le P&L,
-et surveille les positions ouvertes pour détecter TP/SL touchés.
+PortfolioManager — la vue d'ensemble : positions, gains et pertes.
 
-Rôle: maintenir l'état complet du portefeuille en temps réel, publier
-des snapshots réguliers pour le dashboard, et fermer les positions
-quand un prix touche son stop-loss ou take-profit.
+Il DEMANDE une fermeture (stop, objectif ou signal de sortie) mais n'enregistre
+le résultat que lorsque l'ExecutionAgent confirme que la position est
+vraiment fermée. Si la fermeture échoue, il la redemande au prix suivant.
 """
 
 from core.base_agent import BaseAgent
-from core.message_bus import MessageBus, Message
+from core.message_bus import Message, MessageBus
 
 
 class PortfolioManager(BaseAgent):
@@ -19,68 +18,83 @@ class PortfolioManager(BaseAgent):
         self.positions: dict[str, dict] = {}
         self.closed_trades: list[dict] = []
         self._last_prices: dict[str, float] = {}
+        self._wanted_exits: dict[str, str] = {}    # symbol -> motif, gardé tant que non confirmé
 
     async def setup(self) -> None:
         self.bus.subscribe("trade.filled", self._on_trade_filled)
         self.bus.subscribe("market.tick", self._on_tick)
+        self.bus.subscribe("signal.exit", self._on_exit_signal)
+        self.bus.subscribe("position.closed", self._on_position_closed)
 
     async def _on_trade_filled(self, msg: Message) -> None:
         p = msg.payload
+        self._wanted_exits.pop(p["symbol"], None)
         self.positions[p["symbol"]] = {
-            "side": p["side"],
-            "size": p["size"],
-            "entry_price": p["fill_price"],
-            "stop_loss": p["stop_loss"],
-            "take_profit": p["take_profit"],
+            "side": p["side"], "size": p["size"], "entry_price": p["fill_price"],
+            "stop_loss": p["stop_loss"], "take_profit": p["take_profit"],
+            "quote_rate": p.get("quote_rate", 1.0),
         }
         await self._publish_snapshot()
 
-    async def _on_tick(self, msg: Message) -> None:
+    async def _on_exit_signal(self, msg: Message) -> None:
         symbol = msg.payload["symbol"]
-        price = msg.payload["price"]
+        if symbol in self.positions:
+            self._wanted_exits[symbol] = msg.payload.get("reason", "signal_sortie")
+            await self._request_close(symbol)
+
+    async def _on_tick(self, msg: Message) -> None:
+        symbol, price = msg.payload["symbol"], msg.payload["price"]
         self._last_prices[symbol] = price
         position = self.positions.get(symbol)
         if not position:
             return
 
-        hit_sl = (position["side"] == "buy" and price <= position["stop_loss"]) or \
-                 (position["side"] == "sell" and price >= position["stop_loss"])
-        hit_tp = (position["side"] == "buy" and price >= position["take_profit"]) or \
-                 (position["side"] == "sell" and price <= position["take_profit"])
+        buy = position["side"] == "buy"
+        stop, target = position["stop_loss"], position["take_profit"]
+        if stop is not None and (price <= stop if buy else price >= stop):
+            self._wanted_exits[symbol] = "stop_loss"
+        elif target is not None and (price >= target if buy else price <= target):
+            self._wanted_exits.setdefault(symbol, "take_profit")
 
-        if hit_sl or hit_tp:
-            await self._close_position(symbol, price, reason="take_profit" if hit_tp else "stop_loss")
+        if symbol in self._wanted_exits:
+            await self._request_close(symbol)
 
-    async def _close_position(self, symbol: str, exit_price: float, reason: str) -> None:
-        position = self.positions.pop(symbol, None)
+    async def _request_close(self, symbol: str) -> None:
+        await self.emit("position.close_request", {
+            "symbol": symbol, "reason": self._wanted_exits[symbol], "price": self._last_prices.get(symbol),
+        })
+
+    async def _on_position_closed(self, msg: Message) -> None:
+        p = msg.payload
+        position = self.positions.pop(p["symbol"], None)
+        self._wanted_exits.pop(p["symbol"], None)
         if not position:
             return
 
-        direction = 1 if position["side"] == "buy" else -1
-        pnl = direction * (exit_price - position["entry_price"]) * position["size"]
+        pnl = p.get("pnl")
+        if pnl is None:
+            pnl = self._pnl(position, p["exit_price"])
         self.cash += pnl
-
-        trade_record = {
-            "symbol": symbol, "side": position["side"], "size": position["size"],
-            "entry_price": position["entry_price"], "exit_price": exit_price,
-            "pnl": pnl, "reason": reason,
+        record = {
+            "symbol": p["symbol"], "side": position["side"], "size": position["size"],
+            "entry_price": position["entry_price"], "exit_price": p["exit_price"],
+            "pnl": pnl, "reason": p["reason"],
         }
-        self.closed_trades.append(trade_record)
-
-        await self.emit("trade.closed", trade_record)
+        self.closed_trades.append(record)
+        await self.emit("trade.closed", record)
         await self._publish_snapshot()
 
+    @staticmethod
+    def _pnl(position: dict, price: float) -> float:
+        direction = 1 if position["side"] == "buy" else -1
+        return direction * (price - position["entry_price"]) * position["size"] * position["quote_rate"]
+
     async def _publish_snapshot(self) -> None:
-        unrealized = 0.0
-        for symbol, p in self.positions.items():
-            current_price = self._last_prices.get(symbol, p["entry_price"])
-            direction = 1 if p["side"] == "buy" else -1
-            unrealized += direction * (current_price - p["entry_price"]) * p["size"]
+        unrealized = sum(
+            self._pnl(p, self._last_prices.get(s, p["entry_price"])) for s, p in self.positions.items())
         await self.emit("portfolio.snapshot", {
-            "cash": self.cash,
-            "equity": self.cash + unrealized,
-            "open_positions": len(self.positions),
-            "positions": dict(self.positions),
+            "cash": self.cash, "equity": self.cash + unrealized,
+            "open_positions": len(self.positions), "positions": dict(self.positions),
             "total_closed_trades": len(self.closed_trades),
             "realized_pnl": self.cash - self.starting_capital,
         })

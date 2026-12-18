@@ -114,5 +114,21 @@
     "donnees_test": "20% les plus récents de GC=F daily, verrouillés",
     "date_creation": "2026-08-23T21:52:13.493072+00:00",
     "statut": "REJETEE"
+  },
+  {
+    "id": "trend_vol_multi_v1",
+    "nom": "Suivi de tendance MM 20/50 en marché agité, achat et vente, 6 marchés",
+    "raison": "Les gros acteurs ajustent leurs positions lentement et les investisseurs réagissent en retard aux nouvelles : les tendances durent. Cet effet devrait être plus fort quand le marché est agité, car c'est là que les positions se réajustent. En marché calme, les croisements de moyennes sont surtout du bruit payé en frais. Plusieurs marchés peu liés réduisent le risque qu'un seul mouvement chanceux fasse tout le résultat.",
+    "prediction": "Net de frais, profit factor d'au moins 1,2 sur les 20% de données les plus récentes, jamais regardées, avec au moins 40 trades au total et un résultat qui tient quand on change légèrement les réglages.",
+    "criteres_echec": {
+      "profit_factor_min": 1.2,
+      "min_trades": 40,
+      "max_drawdown_max": 15.0,
+      "coherence_min": 60.0,
+      "max_degradation_pct": 50.0
+    },
+    "donnees_test": "20% les plus récents de GBP/USD, AUD/USD, NZD/USD, XAG/USD, COPPER/USD, SP500/USD en journalier, arrêtés au 14/06/2026. L'or, l'euro et le bitcoin sont exclus : leurs données de test ont déjà servi. L'argent a servi à un test de cointégration avec l'or (rejeté), pas à un test de tendance.",
+    "date_creation": "2026-12-18T23:13:25.096678+00:00",
+    "statut": "PROPOSEE"
   }
 ]

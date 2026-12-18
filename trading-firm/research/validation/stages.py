@@ -20,13 +20,18 @@ from research.validation.stress_tester import DEFAULT_MAX_DRAWDOWN_THRESHOLD_PCT
 MIN_PROFIT_FACTOR_ROBUSTNESS = 1.0
 MAX_PARAM_DEGRADATION_PCT = 50.0
 MAX_COST_DEPENDENCY_PCT = 80.0
+# En dessous, un profit factor n'est que du hasard : on ne valide jamais une
+# stratégie sur une poignée de trades. Une hypothèse peut exiger PLUS via
+# criteres_echec["min_trades"], jamais moins.
+MIN_TRADES = 30
 
 
 def stage_in_sample(hypothesis: Hypothesis, result: BacktestResult) -> tuple[bool, dict, str]:
     """Le signal existe-t-il seulement ? Rien de plus exigeant à ce stade —
     si même l'échantillon d'entraînement ne montre aucun edge, inutile
     d'aller plus loin."""
-    passed = result.profit_factor > 1.0
+    enough_trades = len(result.trades) >= MIN_TRADES
+    passed = result.profit_factor > 1.0 and enough_trades
     metrics = {
         "profit_factor": round(result.profit_factor, 3),
         "return_pct": round(result.total_return_pct, 2),
@@ -38,6 +43,8 @@ def stage_in_sample(hypothesis: Hypothesis, result: BacktestResult) -> tuple[boo
         f"Aucun signal en in-sample (profit_factor={result.profit_factor:.2f} <= 1.0) — "
         "inutile de continuer, il n'y a rien à valider."
     )
+    if not enough_trades:
+        message = f"Pas assez de trades en in-sample ({len(result.trades)} < {MIN_TRADES}) pour conclure quoi que ce soit."
     return passed, metrics, message
 
 
@@ -60,7 +67,11 @@ def stage_out_of_sample(hypothesis: Hypothesis, result_test: BacktestResult) -> 
         "max_drawdown_max": (result_test.max_drawdown_pct, "<="),
         "return_pct_min": (result_test.total_return_pct, ">="),
     }
+    min_trades = max(MIN_TRADES, criteres.get("min_trades", MIN_TRADES))
+    metrics["min_trades"] = min_trades
     failed_criteria = []
+    if len(result_test.trades) < min_trades:
+        failed_criteria.append(f"min_trades (obtenu={len(result_test.trades)}, requis >= {min_trades})")
     evaluated_any = False
     for key, (actual, op) in comparisons.items():
         if key not in criteres:
@@ -71,7 +82,7 @@ def stage_out_of_sample(hypothesis: Hypothesis, result_test: BacktestResult) -> 
         if not ok:
             failed_criteria.append(f"{key} (obtenu={actual:.2f}, requis {op} {threshold})")
 
-    passed = (not failed_criteria) if evaluated_any else (result_test.profit_factor > 1.0)
+    passed = not failed_criteria and (evaluated_any or result_test.profit_factor > 1.0)
     message = (
         "Hors-échantillon: tous les critères d'échec pré-définis de l'hypothèse sont respectés."
         if passed else

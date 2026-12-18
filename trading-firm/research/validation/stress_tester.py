@@ -233,9 +233,15 @@ class StressTester:
                     })
                 last_close = extended[-1]["close"]
 
+            resume_ratio = extended[-1]["close"] / bars[worst_end]["close"]
             time_shift = extended[-1]["timestamp"] - bars[worst_end]["timestamp"]
             for bar in bars[worst_end + 1:]:
-                extended.append({**dict(bar), "timestamp": bar["timestamp"] + time_shift})
+                # Remis à l'échelle comme la baisse répétée : sinon le prix
+                # ferait un bond artificiel (parfois x10) vers son ancien niveau.
+                extended.append({
+                    **{key: bar[key] * resume_ratio for key in ("open", "high", "low", "close")},
+                    "timestamp": bar["timestamp"] + time_shift,
+                })
 
             stressed[symbol] = extended
         return stressed
@@ -257,6 +263,7 @@ class StressTester:
         self, base_price_series: dict[str, list[dict]], risk_config: RiskConfig,
         starting_capital: float = 10_000.0, spread_cost_pct: float = 0.0002,
     ) -> StressTestReport:
+        random.seed(20261219)   # même choc à chaque lancement : verdict reproductible
         engine = self.engine_class(risk_config, starting_capital, spread_cost_pct, **self.strategy_params)
         baseline = self._to_scenario_result("baseline", engine.run(base_price_series), starting_capital)
 

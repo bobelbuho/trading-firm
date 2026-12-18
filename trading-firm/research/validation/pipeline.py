@@ -153,6 +153,10 @@ class ValidationPipeline:
         results = []
         for symbol, bars in price_series.items():
             for start, end in walk_forward._make_windows(bars, window_days):
+                # La dernière fenêtre est souvent tronquée : la juger sur
+                # quelques semaines serait du bruit, on l'ignore.
+                if (min(end, bars[-1]["timestamp"]) - start).days < window_days / 2:
+                    continue
                 window_bars = walk_forward._slice_bars(bars, start, end)
                 if window_bars:
                     results.append(engine.run({symbol: window_bars}))
