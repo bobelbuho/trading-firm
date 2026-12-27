@@ -70,3 +70,37 @@ Hypothèse `trois_baisses_v1`, règle de H8 SANS AUCUN changement.
 Frais : 0,03 % par achat et par vente, financement 6 %/an (3 % de taux court moyen + 3 % de marge).
 Dividendes étrangers non comptés (prudent, sauf DAX qui les inclut).
 VALIDÉE pour la DÉMO si 1 et 2 réussissent. PROUVÉE seulement si en plus p corrigée (20 essais) < 0,05.
+
+Résultat vague 3 (27/12/2026, 17h01) : `trois_baisses_v1` REJETÉE. Sharpe étranger 0,324 pour 0,40 requis.
+Les autres critères passaient (5 indices sur 5 positifs, p 0,0075, S&P 500 récent +3,37 %/an). On ne la repêche pas.
+
+---
+
+# Vague 5 — tendance crypto, figée le 27/12/2026 AVANT d'avoir ouvert 2023-2026
+
+Hypothèse `tendance_crypto_v1`. Règle et code : `research/labo/tendance_crypto.py`. (La vague 4 du 19/12, dont le code
+est perdu, n'a jamais été lancée ; ceci remplace son H12.)
+
+**Idée** : « Catching Crypto Trends » (Zarattini, Pagani, Barbon, avril 2025), Sharpe supérieur à 1,5 annoncé sur 2015-2025.
+**Changements par rapport à l'étude, décidés d'avance** : pas de levier ; 10 monnaies fixes, les plus grosses au 31/12/2017,
+au lieu d'une rotation sur 20 ; frais de 0,50 % par achat ou vente (petit compte) au lieu de 0,10 %.
+
+**Mise au point, 2018-2022** (prix Coin Metrics, 9 monnaies car IOTA manque), 2 variantes seulement :
+
+| Durées | Sharpe à 0,5 % de frais | Sharpe à 0,9 % | Rendement/an | Pire baisse | Achats et ventes/an |
+|---|---|---|---|---|---|
+| 5 à 360 jours (étude) | 0,82 | 0,65 | 6,9 % | 15,1 % | 368 % du capital |
+| **20 à 360 jours (retenue)** | **0,87** | **0,80** | **7,1 %** | **12,7 %** | **144 % du capital** |
+
+Même exposition gardée constante : Sharpe 0,33. Variante lente retenue car elle paie moins de frais.
+
+**Épreuve unique, sur le PC** : Yahoo, 10 monnaies, 01/01/2023 → 26/12/2026. Réussite si TOUT est vrai :
+Sharpe ≥ 0,60 ; pire baisse ≤ 20 % ; p < 0,05 ; gain positif avec 0,90 % de frais ; Sharpe supérieur à la même exposition constante.
+Essais n° 21 et 22. VALIDÉE = pour la DÉMO seulement. PROUVÉE si p corrigée (22 essais) < 0,05.
+Une monnaie absente ou incomplète annule l'épreuve : écarter une perdante gonflerait le résultat.
+
+**Limites connues d'avance**
+- 2023-avril 2025 fait partie de la période de l'étude : seul l'après-publication (depuis mai 2025) est vraiment neuf. Il est affiché, sans être un critère, car trop court.
+- p < 0,05 sur 4 ans demande un Sharpe d'environ 0,82 : une vraie stratégie de cette qualité échouerait près d'une fois sur deux.
+- L'argent est investi à 6 % en moyenne : le gain annuel est donc faible sans agrandir les positions (décision de Bob).
+- Ordre minimum de 5 € chez Kraken, part médiane de 1,2 % par monnaie : il faut environ 430 € pour copier la règle.
