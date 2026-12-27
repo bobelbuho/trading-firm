@@ -261,5 +261,44 @@
       ]
     },
     "date_enterrement": "2026-12-18T23:55:20.176830+00:00"
+  },
+  {
+    "hypothesis": {
+      "id": "trois_baisses_v1",
+      "nom": "Trois baisses : achat après 3 baisses de suite en marché haussier",
+      "raison": "Celui qui achète quand les autres doivent vendre est payé pour ce service ; l'effet se corrige en quelques jours.",
+      "prediction": "La règle, inchangée, reste gagnante après frais sur 5 indices étrangers et sur le S&P 500 de 2023 à 2026.",
+      "criteres_echec": {
+        "sharpe_etranger_min": 0.4,
+        "indices_positifs_min": 4,
+        "p_max": 0.05,
+        "gain_recent_min": 0.0
+      },
+      "donnees_test": "DAX, CAC 40, FTSE 100, Euro Stoxx 50, Nikkei depuis 1990 et S&P 500 2023-18/12/2026 : jamais regardés.",
+      "date_creation": "2026-12-27T15:59:25.929287+00:00",
+      "statut": "REJETEE"
+    },
+    "raison_rejet": "Sharpe étranger 0.324, requis 0,40",
+    "metriques_finales": {
+      "par_indice": {
+        "DAX": 0.45,
+        "CAC 40": 1.31,
+        "FTSE 100": 0.69,
+        "Euro Stoxx 50": 1.0,
+        "Nikkei": 0.49
+      },
+      "sharpe_etranger": 0.324,
+      "gain_etranger_an": 0.81,
+      "baisse_etranger": 7.8,
+      "p": 0.0075,
+      "gain_recent_an": 3.37,
+      "baisse_recent": 6.9,
+      "trades_recents": 47,
+      "p_corrigee": 0.15,
+      "echecs": [
+        "Sharpe étranger 0.324, requis 0,40"
+      ]
+    },
+    "date_enterrement": "2026-12-27T15:59:37.112484+00:00"
   }
 ]

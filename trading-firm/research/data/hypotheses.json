@@ -145,5 +145,20 @@
     "donnees_test": "Période B, du 01/01/2019 au 14/06/2026, ouverte une seule fois si la période A réussit. Réserve : la forte hausse récente de l'or et des actions US est connue, d'où la comparaison à des choix au hasard parmi les mêmes actifs.",
     "date_creation": "2026-12-18T23:43:45.775558+00:00",
     "statut": "REJETEE"
+  },
+  {
+    "id": "trois_baisses_v1",
+    "nom": "Trois baisses : achat après 3 baisses de suite en marché haussier",
+    "raison": "Celui qui achète quand les autres doivent vendre est payé pour ce service ; l'effet se corrige en quelques jours.",
+    "prediction": "La règle, inchangée, reste gagnante après frais sur 5 indices étrangers et sur le S&P 500 de 2023 à 2026.",
+    "criteres_echec": {
+      "sharpe_etranger_min": 0.4,
+      "indices_positifs_min": 4,
+      "p_max": 0.05,
+      "gain_recent_min": 0.0
+    },
+    "donnees_test": "DAX, CAC 40, FTSE 100, Euro Stoxx 50, Nikkei depuis 1990 et S&P 500 2023-18/12/2026 : jamais regardés.",
+    "date_creation": "2026-12-27T15:59:25.929287+00:00",
+    "statut": "REJETEE"
   }
 ]
