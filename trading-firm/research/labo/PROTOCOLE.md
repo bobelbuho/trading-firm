@@ -104,3 +104,25 @@ Une monnaie absente ou incomplète annule l'épreuve : écarter une perdante gon
 - p < 0,05 sur 4 ans demande un Sharpe d'environ 0,82 : une vraie stratégie de cette qualité échouerait près d'une fois sur deux.
 - L'argent est investi à 6 % en moyenne : le gain annuel est donc faible sans agrandir les positions (décision de Bob).
 - Ordre minimum de 5 € chez Kraken, part médiane de 1,2 % par monnaie : il faut environ 430 € pour copier la règle.
+
+---
+
+# Vague 5 bis — tendance crypto sans bitcoin, figée le 27/12/2026 AVANT d'avoir ouvert 2023-2026
+
+`tendance_crypto_v1` est ABANDONNÉE sans avoir été passée, sur objection du Contrôle : les prix 2023-2026 du bitcoin
+avaient déjà servi à `btc_momentum_ma_cross` le 23/08/2026. Elle ne doit jamais être inscrite dans `epreuves.json`.
+
+`tendance_crypto_v2` : même règle, mêmes durées, mêmes frais, **9 monnaies sans bitcoin**.
+L'éther reste : `PAIRS-COINT-BTC-ETH-001` n'a lu que BTC/USDT (voir son champ `donnees_test`), jamais les prix de l'éther.
+
+Mise au point 2018-2022 sans bitcoin (8 monnaies, IOTA manque), frais 0,5 % : Sharpe 0,76, +6,0 %/an, pire baisse 12,4 % ;
+frais 0,9 % : Sharpe 0,70. C'est moins bon qu'avec le bitcoin. Sans bitcoin ni éther, mesuré pour information : Sharpe 0,58.
+Ces deux mesures comptent : essais n° 23 et 24. La version retenue l'est pour la raison ci-dessus, pas pour son chiffre.
+
+**Critères : ceux de la vague 5, aucun adouci, et deux exigences de plus**
+- gain net positif depuis mai 2025, après la publication de l'étude ;
+- p = la plus sévère de deux méthodes (bootstrap par blocs et calcul simple), car le Contrôle juge la première optimiste.
+
+**Ce qui est neuf** : 48 mois jamais ouverts chez nous pour ces 9 monnaies, dont 28 mois déjà dans l'étude copiée et 20 mois vraiment neufs.
+**Ce que VALIDÉE veut dire** : autorisée en démo, sans argent. Ce n'est PAS une preuve : la preuve viendra du suivi en direct.
+**Limite** : ces monnaies suivent souvent le bitcoin. Savoir qu'il a monté de 2023 à 2025 enlève une part de surprise.
