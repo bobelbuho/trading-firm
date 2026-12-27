@@ -1,0 +1,9 @@
+# Bibliothèques libres que la Technique peut ajouter sur le PC sans redemander à Bob.
+# Règle de Bob du 27/12/2026 : la porte est ouverte aux outils libres utiles à la mission.
+# Pour entrer ici : dépôt officiel, licence libre lue, version de moins de 12 mois, essayé dans le cloud,
+# aucune clé demandée. AJOUTER un nom ici passe par une demande de fusion.
+ccxt
+quantstats
+statsmodels
+scikit-learn
+pyarrow
