@@ -74,3 +74,13 @@ def test_ligne_deja_ecrite_jamais_modifiee(tmp_path):
     observation.mettre_a_jour(p * 1.5, f, m)
     assert f.read_bytes() == avant
     assert observation.lire(f)[0]["type"] == "rattrape"
+
+
+@pytest.mark.parametrize("ajout, ouvert", [
+    ("ccxt>=4.5", True), ("quantstats", True), ("inconnu>=1", False), ("ccxt @ https://ailleurs.example/x.zip", False),
+    ("--index-url https://ailleurs.example", False), ("git+https://github.com/x/y", False), ("ccxt>=4.5; import os", False),
+])
+def test_seuls_les_outils_approuves_passent(ajout, ouvert):
+    avant = ["pandas>=2.2"]
+    assert porte.ajouts_approuves(avant, avant + [ajout], ["ccxt", "quantstats"]) is ouvert
+    assert not porte.ajouts_approuves(avant, [ajout], ["ccxt", "quantstats"])
