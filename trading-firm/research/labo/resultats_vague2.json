@@ -1,0 +1,54 @@
+{
+  "H7": {
+    "mise_au_point": {
+      "gain_net_an": 5.137,
+      "sharpe": 0.899,
+      "baisse": 23.55,
+      "trades": 456,
+      "jours_investis_pct": 23.9,
+      "p": 0.0005
+    },
+    "reserve": {
+      "gain_net_an": 1.953,
+      "sharpe": 0.289,
+      "baisse": 22.56,
+      "trades": 407,
+      "jours_investis_pct": 23.8,
+      "p": 0.04198
+    },
+    "verdict": "REJETÉE",
+    "p_corrigee": 0.7556
+  },
+  "H8": {
+    "mise_au_point": {
+      "gain_net_an": 2.07,
+      "sharpe": 0.524,
+      "baisse": 7.65,
+      "trades": 175,
+      "jours_investis_pct": 9.3,
+      "p": 0.001
+    },
+    "reserve": {
+      "gain_net_an": 1.833,
+      "sharpe": 0.435,
+      "baisse": 13.48,
+      "trades": 120,
+      "jours_investis_pct": 9.2,
+      "p": 0.02449
+    },
+    "verdict": "PROMETTEUSE",
+    "p_corrigee": 0.4653
+  },
+  "H9": {
+    "mise_au_point": {
+      "gain_net_an": 2.739,
+      "sharpe": 0.274,
+      "baisse": 40.14,
+      "trades": 18,
+      "jours_investis_pct": 17.8,
+      "p": 0.06247
+    },
+    "reserve": null,
+    "verdict": "REJETÉE"
+  }
+}

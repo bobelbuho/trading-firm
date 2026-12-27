@@ -1,0 +1,6 @@
+# Labo de recherche (séries longues)
+-r requirements.txt
+numpy>=1.26
+pandas>=2.2
+arch>=7.0
+skfolio>=0.10

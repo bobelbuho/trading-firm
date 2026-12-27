@@ -1,0 +1,92 @@
+{
+  "H1": {
+    "mise_au_point": {
+      "rendement": 11.3737,
+      "sharpe": 0.6084,
+      "baisse": 32.9462,
+      "garder_rendement": 11.6212,
+      "garder_sharpe": 0.5066,
+      "garder_baisse": 47.416,
+      "p": 0.1594
+    },
+    "reussie": false,
+    "reserve": null,
+    "verdict": "REJETÉE"
+  },
+  "H2": {
+    "mise_au_point": {
+      "rendement": 16.1432,
+      "sharpe": 0.5991,
+      "baisse": 58.8341,
+      "garder_rendement": 10.9298,
+      "garder_sharpe": 0.4733,
+      "garder_baisse": 55.261,
+      "p": 0.1034
+    },
+    "reussie": false,
+    "reserve": null,
+    "verdict": "REJETÉE"
+  },
+  "H3": {
+    "mise_au_point": {
+      "rendement": 9.8834,
+      "sharpe": 0.5439,
+      "baisse": 30.4921,
+      "garder_rendement": 10.8922,
+      "garder_sharpe": 0.4765,
+      "garder_baisse": 55.261,
+      "p": 0.069
+    },
+    "reussie": false,
+    "reserve": null,
+    "verdict": "REJETÉE"
+  },
+  "H4": {
+    "mise_au_point": {
+      "rendement": 10.7855,
+      "sharpe": 0.92,
+      "baisse": 13.4786,
+      "garder_rendement": 11.512,
+      "garder_sharpe": 0.5011,
+      "garder_baisse": 44.9616,
+      "p": 0.015
+    },
+    "reussie": false,
+    "reserve": null,
+    "verdict": "REJETÉE"
+  },
+  "H5": {
+    "mise_au_point": {
+      "rendement": 2.533,
+      "sharpe": 0.4393,
+      "baisse": 16.6388,
+      "p": 0.021
+    },
+    "reussie": true,
+    "reserve": {
+      "rendement": -0.8136,
+      "sharpe": -0.0942,
+      "baisse": 43.9985,
+      "p": 0.6902
+    },
+    "verdict": "REJETÉE"
+  },
+  "H6": {
+    "mise_au_point": {
+      "fenetres": 347,
+      "victoires": 78.1,
+      "mediane": 2.02,
+      "pire": -9.75,
+      "meilleur": 4.26
+    },
+    "reussie": true,
+    "reserve": {
+      "fenetres": 251,
+      "victoires": 0.0,
+      "mediane": -6.34,
+      "pire": -30.19,
+      "meilleur": -0.49
+    },
+    "verdict": "REJETÉE"
+  }
+}

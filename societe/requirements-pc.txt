@@ -1,0 +1,8 @@
+python-dotenv>=1.0.0
+tzdata>=2024.1
+pytest>=8.0
+yfinance>=0.2.40
+numpy>=1.26
+pandas>=2.2
+arch>=7.0
+skfolio>=0.10

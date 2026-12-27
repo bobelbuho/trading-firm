@@ -15,3 +15,10 @@ venv/
 # Fichiers locaux
 .claude/scheduled_tasks.lock
 trading-firm/journal/
+
+# Routine du PC
+journal/
+prix.zip
+prix.tmp
+*.zip
+trading-firm/research/data/cache/

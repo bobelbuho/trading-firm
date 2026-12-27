@@ -1,5 +1,5 @@
 """
-DailyStrategyAgent — transforme les règles de core/trend_vol_logic.py en
+DailyStrategyAgent — transforme une règle journalière (fonction `decide`) en
 entrées et sorties automatiques, à l'achat comme à la vente.
 
 VERROU : si `orders_allowed` est False (stratégie pas encore VALIDÉE), les
@@ -35,12 +35,14 @@ def entry_deadline(bar_start: datetime) -> datetime:
 
 class DailyStrategyAgent(BaseAgent):
     def __init__(self, bus: MessageBus, client, symbols: list[str], orders_allowed: bool,
-                 params: TrendVolParams = TrendVolParams(), poll_seconds: float = 300.0, clock=None) -> None:
+                 params=TrendVolParams(), decide=decide, name: str = "trend_vol", poll_seconds: float = 300.0, clock=None) -> None:
         super().__init__(name="DailyStrategyAgent", bus=bus)
         self.client = client
         self.symbols = symbols
         self.orders_allowed = orders_allowed
         self.params = params
+        self.decide = decide
+        self.strategy_name = name
         self.poll_seconds = poll_seconds
         self._clock = clock or (lambda: datetime.now(timezone.utc))
         self._sides: dict[str, str] = {}
@@ -84,7 +86,7 @@ class DailyStrategyAgent(BaseAgent):
         if bars and self._done.get(symbol) != bars[-1]["timestamp"]:
             self._done[symbol] = bars[-1]["timestamp"]
             self._pending.pop(symbol, None)
-            decision = decide(bars, self._sides.get(symbol), self.params)
+            decision = self.decide(bars, self._sides.get(symbol), self.params)
             if decision["exit"]:
                 await self.emit("signal.exit", {"symbol": symbol, "reason": "signal_inverse"})
             if decision["entry"]:
@@ -105,7 +107,7 @@ class DailyStrategyAgent(BaseAgent):
         price = self._last_prices.get(symbol, entry["price"])
         distance = entry["stop_distance"]
         payload = {
-            **entry, "symbol": symbol, "strategy": "trend_vol", "price": price,
+            **entry, "symbol": symbol, "strategy": self.strategy_name, "price": price,
             "stop_loss": price - distance if entry["side"] == "buy" else price + distance,
         }
         if self.orders_allowed:

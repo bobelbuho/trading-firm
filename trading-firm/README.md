@@ -5,11 +5,13 @@
 > restent fermés : il refuse un compte réel, et tant que la stratégie n'est
 > pas VALIDÉE il note ses signaux sans passer d'ordre.
 
+Recherche : `research/labo/PROTOCOLE.md` (règles figées avant chaque test) et `requirements-labo.txt`.
+
 ## Les 4 commandes utiles
 
 ```bash
 python -m pytest                              # vérifie que tout marche
-python research/validate_trend_vol.py         # LE test de la stratégie (une seule fois)
+python research/validate_trois_baisses.py     # épreuve finale de la stratégie en cours (une seule fois)
 python brokers/check_demo.py                  # contrôle le compte démo, sans ordre
 python main.py                                # lance le robot
 ```
@@ -33,7 +35,7 @@ news_agent ──────────┘                           ▲      
 
 - **MarketDataAgent** : flux de prix + indicateurs techniques
 - **NewsAgent** : calendrier macro, blackout automatique avant/après news à fort impact
-- **DailyStrategyAgent** : tendance + volatilité (`core/trend_vol_logic.py`), une décision par jour et par marché
+- **DailyStrategyAgent** : trois baisses (`core/dip_logic.py`), une décision par jour et par marché
 - **RiskManager** : seul agent qui peut approuver un trade. Calcule le sizing, applique les limites d'exposition, gère le kill-switch de perte journalière
 - **ExecutionAgent** : envoie l'ordre au broker (paper ou live selon `FIRM_MODE`)
 - **PortfolioManager** : suit les positions, détecte TP/SL touchés, calcule le P&L

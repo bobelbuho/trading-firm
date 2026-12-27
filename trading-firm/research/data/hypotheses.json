@@ -129,6 +129,21 @@
     },
     "donnees_test": "20% les plus récents de GBP/USD, AUD/USD, NZD/USD, XAG/USD, COPPER/USD, SP500/USD en journalier, arrêtés au 14/06/2026. L'or, l'euro et le bitcoin sont exclus : leurs données de test ont déjà servi. L'argent a servi à un test de cointégration avec l'or (rejeté), pas à un test de tendance.",
     "date_creation": "2026-12-18T23:13:25.096678+00:00",
-    "statut": "PROPOSEE"
+    "statut": "REJETEE"
+  },
+  {
+    "id": "rotation_versements_v1",
+    "nom": "Rotation par versements : le versement mensuel va vers l'actif le plus fort, sans vente",
+    "raison": "Les actifs qui montent depuis plusieurs mois ont tendance à continuer, car les grands investisseurs se repositionnent lentement. Diriger seulement l'argent neuf vers le plus fort profite de cet effet sans payer de frais de vente, ce qui compte avec 50 € par mois.",
+    "prediction": "Avec les mêmes versements, rendement annuel supérieur d'au moins 0,5 point au portefeuille monde, sans baisse maximale plus forte, et meilleur que 90% de choix au hasard.",
+    "criteres_echec": {
+      "excess_return_min": 0.5,
+      "random_beaten_min": 90.0,
+      "max_drawdown": "pas pire que le portefeuille monde",
+      "variations": "les 4 réglages voisins battent aussi le portefeuille monde (période A)"
+    },
+    "donnees_test": "Période B, du 01/01/2019 au 14/06/2026, ouverte une seule fois si la période A réussit. Réserve : la forte hausse récente de l'or et des actions US est connue, d'où la comparaison à des choix au hasard parmi les mêmes actifs.",
+    "date_creation": "2026-12-18T23:43:45.775558+00:00",
+    "statut": "REJETEE"
   }
 ]

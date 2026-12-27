@@ -202,5 +202,64 @@
       "trades": 86
     },
     "date_enterrement": "2026-08-23T21:52:13.974803+00:00"
+  },
+  {
+    "hypothesis": {
+      "id": "trend_vol_multi_v1",
+      "nom": "Suivi de tendance MM 20/50 en marché agité, achat et vente, 6 marchés",
+      "raison": "Les gros acteurs ajustent leurs positions lentement et les investisseurs réagissent en retard aux nouvelles : les tendances durent. Cet effet devrait être plus fort quand le marché est agité, car c'est là que les positions se réajustent. En marché calme, les croisements de moyennes sont surtout du bruit payé en frais. Plusieurs marchés peu liés réduisent le risque qu'un seul mouvement chanceux fasse tout le résultat.",
+      "prediction": "Net de frais, profit factor d'au moins 1,2 sur les 20% de données les plus récentes, jamais regardées, avec au moins 40 trades au total et un résultat qui tient quand on change légèrement les réglages.",
+      "criteres_echec": {
+        "profit_factor_min": 1.2,
+        "min_trades": 40,
+        "max_drawdown_max": 15.0,
+        "coherence_min": 60.0,
+        "max_degradation_pct": 50.0
+      },
+      "donnees_test": "20% les plus récents de GBP/USD, AUD/USD, NZD/USD, XAG/USD, COPPER/USD, SP500/USD en journalier, arrêtés au 14/06/2026. L'or, l'euro et le bitcoin sont exclus : leurs données de test ont déjà servi. L'argent a servi à un test de cointégration avec l'or (rejeté), pas à un test de tendance.",
+      "date_creation": "2026-12-18T23:13:25.096678+00:00",
+      "statut": "REJETEE"
+    },
+    "raison_rejet": "Échec du stage 'in_sample': Aucun signal en in-sample (profit_factor=0.73 <= 1.0) — inutile de continuer, il n'y a rien à valider.",
+    "metriques_finales": {
+      "profit_factor": 0.729,
+      "return_pct": -18.71,
+      "trades": 260
+    },
+    "date_enterrement": "2026-12-18T23:33:34.998051+00:00"
+  },
+  {
+    "hypothesis": {
+      "id": "rotation_versements_v1",
+      "nom": "Rotation par versements : le versement mensuel va vers l'actif le plus fort, sans vente",
+      "raison": "Les actifs qui montent depuis plusieurs mois ont tendance à continuer, car les grands investisseurs se repositionnent lentement. Diriger seulement l'argent neuf vers le plus fort profite de cet effet sans payer de frais de vente, ce qui compte avec 50 € par mois.",
+      "prediction": "Avec les mêmes versements, rendement annuel supérieur d'au moins 0,5 point au portefeuille monde, sans baisse maximale plus forte, et meilleur que 90% de choix au hasard.",
+      "criteres_echec": {
+        "excess_return_min": 0.5,
+        "random_beaten_min": 90.0,
+        "max_drawdown": "pas pire que le portefeuille monde",
+        "variations": "les 4 réglages voisins battent aussi le portefeuille monde (période A)"
+      },
+      "donnees_test": "Période B, du 01/01/2019 au 14/06/2026, ouverte une seule fois si la période A réussit. Réserve : la forte hausse récente de l'or et des actions US est connue, d'où la comparaison à des choix au hasard parmi les mêmes actifs.",
+      "date_creation": "2026-12-18T23:43:45.775558+00:00",
+      "statut": "REJETEE"
+    },
+    "raison_rejet": "Échec en période A (2006-2018) : écart de rendement -3.59 point, requis +0.5 ; bat 0% des choix au hasard, requis 90% ; réglages voisins moins bons que le monde : -3.15, -4.17, -3.45, -3.86",
+    "metriques_finales": {
+      "rendement_pct": 3.35,
+      "monde_pct": 6.94,
+      "final": 9750,
+      "monde_final": 12484,
+      "baisse_pct": 38.3,
+      "monde_baisse_pct": 55.7,
+      "hasard_battu_pct": 0.2,
+      "variations": [
+        -3.15,
+        -4.17,
+        -3.45,
+        -3.86
+      ]
+    },
+    "date_enterrement": "2026-12-18T23:55:20.176830+00:00"
   }
 ]

@@ -43,7 +43,7 @@ async def main() -> None:
     await broker.connect()
     try:
         print(f"Compte DÉMO connecté, capital {broker.account_equity():.2f}\n")
-        for symbol in ["XAU/USD", *STRATEGY_SYMBOLS]:
+        for symbol in ["XAU/USD", "EUR/USD", *STRATEGY_SYMBOLS]:
             try:
                 name = broker.broker_name(symbol)
             except ValueError as e:

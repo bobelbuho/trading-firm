@@ -74,7 +74,9 @@ def test_risque_par_trade_borne():
 def test_verrou_strategie(tmp_path):
     registry = HypothesisRegistry(path=tmp_path / "h.json")
     assert not strategy_is_validated(registry)
-    registry.register(build_hypothesis())
+    hypothesis = build_hypothesis()
+    hypothesis.id = STRATEGY_ID
+    registry.register(hypothesis)
     assert not strategy_is_validated(registry)
     registry.update_statut(STRATEGY_ID, Statut.VALIDEE)
     assert strategy_is_validated(registry)

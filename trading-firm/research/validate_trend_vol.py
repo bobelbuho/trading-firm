@@ -22,13 +22,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from backtesting.trend_vol_engine import TrendVolBacktestEngine
 from config.settings import FirmConfig
-from config.strategy import STRATEGY_ID, STRATEGY_SYMBOLS
 from research.hypotheses.graveyard import Graveyard
 from research.hypotheses.hypothesis import Hypothesis, Statut
 from research.hypotheses.registry import HypothesisRegistry
 from research.reports.research_log import ResearchLog
 from research.validation.data_split import DataSplit
 from research.validation.pipeline import ValidationPipeline
+
+STRATEGY_ID = "trend_vol_multi_v1"
+STRATEGY_SYMBOLS = ["GBP/USD", "AUD/USD", "NZD/USD", "XAG/USD", "COPPER/USD", "SP500/USD"]
 
 # Les prix de l'or postérieurs à cette date ont été regardés le 19/12/2026 :
 # rien d'après ne doit entrer dans le test.

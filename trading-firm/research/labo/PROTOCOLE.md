@@ -1,0 +1,72 @@
+# Protocole du labo — figé le 19/12/2026, AVANT tout calcul de résultat
+
+6 hypothèses testées d'un bloc. Chacune est comparée à « garder un fonds actions US »,
+dividendes compris, après frais. Plus on teste d'idées, plus le hasard en fait
+réussir une : les probabilités sont donc corrigées (méthode de Holm, 6 essais).
+
+| # | Idée | Pourquoi ça pourrait marcher | Mise au point | Période réservée |
+|---|---|---|---|---|
+| H1 | Sortir des actions quand l'indice passe sous sa moyenne 200 jours (contrôle mensuel) | Les krachs longs se construisent lentement | 1951-2006 | 2007-2022 (après publication de Faber) |
+| H2 | Levier x2 au-dessus de la moyenne 200 jours, liquidités en dessous | Le levier coûte surtout en marché agité, donc sous la moyenne | 1951-10/2015 | 11/2015-2022 (après publication) |
+| H3 | Réduire l'exposition quand la volatilité monte, jamais plus de 100 % | La volatilité dure, le gain attendu n'augmente pas autant | 1951-2016 | 2017-2022 |
+| H4 | Être investi seulement autour de la fin du mois (dernier jour + 3 premiers) | Salaires et fonds investissent à ces dates | 1951-1988 | 1989-2022 |
+| H5 | Suivre la tendance à 12 mois de 8 devises contre le dollar | Banques centrales et entreprises ajustent lentement | 1975-1999 | 2000-12/2026 |
+| H6 | Garder les versements de côté et n'investir qu'après une baisse de 10 % | Acheter moins cher | 1951-1990 | 1991-2022 |
+
+## Réussite sur la mise au point (toutes les conditions)
+- H1, H3 : Sharpe supérieur à « garder », pire baisse réduite d'au moins 25 %, rendement pas plus de 1 point/an en dessous, p < 0,10.
+- H2, H4 : rendement ET Sharpe supérieurs à « garder », p < 0,10.
+- H5 : gain net positif, Sharpe d'au moins 0,30, p < 0,10.
+- H6 : sur toutes les fenêtres de 10 ans, gagne contre le versement immédiat dans au moins 60 % des cas, médiane positive.
+
+La période réservée n'est ouverte que si la mise au point réussit, une seule fois.
+- PROUVÉE : mêmes conditions, avec p corrigée (Holm) < 0,05.
+- PROMETTEUSE : mêmes conditions hors p. Pas d'argent dessus, seulement un suivi en démo.
+- REJETÉE : sinon.
+
+## Frais
+Achat ou vente d'actions 0,05 %. Fonds x2 : 0,45 %/an de frais, emprunt au taux court + 0,60 %.
+Devises : 0,03 % par changement, 1,5 %/an de marge de financement. Le différentiel de taux
+d'intérêt entre pays n'est PAS disponible et n'est pas compté (limite de H5).
+
+## Limites connues d'avance
+Les États-Unis sont un des marchés les plus performants de l'histoire : résultats optimistes
+pour un fonds monde. Idées H1 à H4 déjà publiées : la mise au point ne prouve rien seule.
+Taux courts 2019-2022 approchés par an (2,1 ; 0,4 ; 0,05 ; 2,0 %). p = bootstrap par blocs
+de 21 jours, 2 000 tirages, graine fixe 20261219.
+
+---
+
+# Vague 2 — figée le 19/12/2026, après la vague 1 et AVANT tout calcul de la vague 2
+
+La vague 1 a rejeté ses 6 hypothèses (H3 pour 0,009 point de rendement et H2 pour p = 0,103
+contre 0,10 : un seuil manqué est manqué, on ne les repêche pas).
+
+But différent : des positions courtes sur l'indice américain, pour le ROBOT. Le résultat compté
+est celui d'un CFD : variation de l'indice, moins financement (taux court + 3 %/an, jours
+calendaires), moins 0,03 % par achat et par vente. L'argent non utilisé ne rapporte rien.
+
+| # | Règle (achat seulement) | Raison | Mise au point | Période réservée |
+|---|---|---|---|---|
+| H7 | Dernier jour de bourse du mois et 3 premiers | Versements de salaires et de fonds. Idée née de H4, dont la période réservée n'a jamais été ouverte | 1951-1988 | 1989-2022 |
+| H8 | Indice au-dessus de sa moyenne 200 jours ET 3 baisses de suite : achat, sortie à la 1re hausse ou après 5 jours | Celui qui achète quand les autres doivent vendre est payé pour ce service | 1990-2008 | 2009-2022 |
+| H9 | VIX au-dessus de 30 en clôture : achat, gardé 20 jours | La peur fait baisser les prix plus que nécessaire | 1990-2008 | 2009-2022 |
+
+Réussite (mise au point) : gain net positif, Sharpe ≥ 0,40, p < 0,10.
+Réserve : PROUVÉE si gain net positif, Sharpe ≥ 0,40 et p corrigée < 0,05, en comptant 19 essais
+(10 anciens du projet + 6 de la vague 1 + 3). PROMETTEUSE si tout sauf p. Sinon REJETÉE.
+
+Résultat vague 2 : H7 et H9 REJETÉES, H8 PROMETTEUSE (Sharpe 0,44 en réserve, p corrigée 0,47).
+Elle casse avec 2 baisses au lieu de 3 ou des frais x4 (voir casser_h8.py).
+
+---
+
+# Vague 3 — épreuve finale de H8, figée le 19/12/2026 AVANT d'avoir vu ces prix
+
+Hypothèse `trois_baisses_v1`, règle de H8 SANS AUCUN changement.
+1. **Étranger** : DAX, CAC 40, FTSE 100, Euro Stoxx 50, Nikkei, à parts égales, de 1990 (ou leur
+   début) au 18/12/2026. Réussite si Sharpe net ≥ 0,40, au moins 4 indices sur 5 positifs et p < 0,05.
+2. **Récent** : S&P 500 du 01/01/2023 au 18/12/2026. Réussite si gain net positif.
+Frais : 0,03 % par achat et par vente, financement 6 %/an (3 % de taux court moyen + 3 % de marge).
+Dividendes étrangers non comptés (prudent, sauf DAX qui les inclut).
+VALIDÉE pour la DÉMO si 1 et 2 réussissent. PROUVÉE seulement si en plus p corrigée (20 essais) < 0,05.

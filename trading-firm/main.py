@@ -31,7 +31,7 @@ from agents.supervisor import Supervisor
 from agents.validation_agent import ValidationAgent
 from brokers.simulated import SimulatedMarketDataClient, SimulatedNewsClient, SimulatedBroker
 from config.settings import FirmConfig
-from config.strategy import STRATEGY_ID, STRATEGY_SYMBOLS, strategy_is_validated
+from config.strategy import DECIDE, PARAMS, STRATEGY_ID, STRATEGY_SYMBOLS, strategy_is_validated
 
 load_dotenv()
 
@@ -107,7 +107,8 @@ async def main() -> None:
         blackout_before=config.risk.news_blackout_minutes_before,
         blackout_after=config.risk.news_blackout_minutes_after,
     )
-    strategy_agent = DailyStrategyAgent(bus, market_client, all_symbols, orders_allowed)
+    strategy_agent = DailyStrategyAgent(
+        bus, market_client, all_symbols, orders_allowed, params=PARAMS, decide=DECIDE, name=STRATEGY_ID)
     risk_manager = RiskManager(bus, config.risk, capital)
     execution_agent = ExecutionAgent(bus, broker, mode=config.mode)
     portfolio_manager = PortfolioManager(bus, capital)

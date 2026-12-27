@@ -1,0 +1,376 @@
+{
+ "placements_reels": {
+  "100 % actions (1871-2026)": {
+   "3": {
+    "departs": 1833,
+    "perte_pct": 23.4,
+    "verse": 1850,
+    "pire": 749,
+    "bas_10": 1666,
+    "mediane": 2106,
+    "haut_10": 2560
+   },
+   "5": {
+    "departs": 1809,
+    "perte_pct": 18.6,
+    "verse": 3050,
+    "pire": 1228,
+    "bas_10": 2802,
+    "mediane": 3707,
+    "haut_10": 4859
+   },
+   "10": {
+    "departs": 1749,
+    "perte_pct": 11.4,
+    "verse": 6050,
+    "pire": 3733,
+    "bas_10": 5772,
+    "mediane": 8850,
+    "haut_10": 12485
+   },
+   "15": {
+    "departs": 1689,
+    "perte_pct": 9.8,
+    "verse": 9050,
+    "pire": 6328,
+    "bas_10": 9100,
+    "mediane": 15621,
+    "haut_10": 25626
+   },
+   "20": {
+    "departs": 1629,
+    "perte_pct": 5.2,
+    "verse": 12050,
+    "pire": 9105,
+    "bas_10": 14154,
+    "mediane": 25339,
+    "haut_10": 44578
+   }
+  },
+  "100 % actions, gains futurs réduits de 2 points/an": {
+   "3": {
+    "departs": 1833,
+    "perte_pct": 28.0,
+    "verse": 1850,
+    "pire": 729,
+    "bas_10": 1614,
+    "mediane": 2040,
+    "haut_10": 2475
+   },
+   "5": {
+    "departs": 1809,
+    "perte_pct": 25.2,
+    "verse": 3050,
+    "pire": 1168,
+    "bas_10": 2667,
+    "mediane": 3511,
+    "haut_10": 4604
+   },
+   "10": {
+    "departs": 1749,
+    "perte_pct": 17.2,
+    "verse": 6050,
+    "pire": 3379,
+    "bas_10": 5234,
+    "mediane": 7924,
+    "haut_10": 11106
+   },
+   "15": {
+    "departs": 1689,
+    "perte_pct": 15.3,
+    "verse": 9050,
+    "pire": 5427,
+    "bas_10": 7828,
+    "mediane": 13147,
+    "haut_10": 21172
+   },
+   "20": {
+    "departs": 1629,
+    "perte_pct": 12.1,
+    "verse": 12050,
+    "pire": 7412,
+    "bas_10": 11383,
+    "mediane": 19962,
+    "haut_10": 34764
+   }
+  },
+  "60 % actions, 40 % obligations (1871-2026)": {
+   "3": {
+    "departs": 1833,
+    "perte_pct": 21.8,
+    "verse": 1850,
+    "pire": 1171,
+    "bas_10": 1712,
+    "mediane": 2035,
+    "haut_10": 2340
+   },
+   "5": {
+    "departs": 1809,
+    "perte_pct": 18.5,
+    "verse": 3050,
+    "pire": 2008,
+    "bas_10": 2870,
+    "mediane": 3528,
+    "haut_10": 4270
+   },
+   "10": {
+    "departs": 1749,
+    "perte_pct": 11.8,
+    "verse": 6050,
+    "pire": 4138,
+    "bas_10": 5806,
+    "mediane": 7975,
+    "haut_10": 10389
+   },
+   "15": {
+    "departs": 1689,
+    "perte_pct": 9.3,
+    "verse": 9050,
+    "pire": 6330,
+    "bas_10": 9427,
+    "mediane": 13952,
+    "haut_10": 18995
+   },
+   "20": {
+    "departs": 1629,
+    "perte_pct": 7.5,
+    "verse": 12050,
+    "pire": 8972,
+    "bas_10": 13273,
+    "mediane": 21148,
+    "haut_10": 28518
+   }
+  },
+  "100 % actions (1971-2026)": {
+   "3": {
+    "departs": 634,
+    "perte_pct": 21.5,
+    "verse": 1850,
+    "pire": 1114,
+    "bas_10": 1668,
+    "mediane": 2118,
+    "haut_10": 2472
+   },
+   "5": {
+    "departs": 610,
+    "perte_pct": 18.4,
+    "verse": 3050,
+    "pire": 1871,
+    "bas_10": 2868,
+    "mediane": 3830,
+    "haut_10": 4697
+   },
+   "10": {
+    "departs": 550,
+    "perte_pct": 7.1,
+    "verse": 6050,
+    "pire": 3733,
+    "bas_10": 6420,
+    "mediane": 9662,
+    "haut_10": 12358
+   },
+   "15": {
+    "departs": 490,
+    "perte_pct": 3.3,
+    "verse": 9050,
+    "pire": 6761,
+    "bas_10": 10635,
+    "mediane": 18083,
+    "haut_10": 24665
+   },
+   "20": {
+    "departs": 430,
+    "perte_pct": 0.2,
+    "verse": 12050,
+    "pire": 12020,
+    "bas_10": 17676,
+    "mediane": 27800,
+    "haut_10": 48706
+   }
+  },
+  "80 % actions, 20 % or (1971-2026)": {
+   "3": {
+    "departs": 634,
+    "perte_pct": 16.6,
+    "verse": 1850,
+    "pire": 1297,
+    "bas_10": 1756,
+    "mediane": 2080,
+    "haut_10": 2395
+   },
+   "5": {
+    "departs": 610,
+    "perte_pct": 12.0,
+    "verse": 3050,
+    "pire": 2262,
+    "bas_10": 2990,
+    "mediane": 3671,
+    "haut_10": 4392
+   },
+   "10": {
+    "departs": 550,
+    "perte_pct": 2.7,
+    "verse": 6050,
+    "pire": 4783,
+    "bas_10": 6923,
+    "mediane": 8805,
+    "haut_10": 10925
+   },
+   "15": {
+    "departs": 490,
+    "perte_pct": 0.6,
+    "verse": 9050,
+    "pire": 8315,
+    "bas_10": 12367,
+    "mediane": 16034,
+    "haut_10": 20382
+   },
+   "20": {
+    "departs": 430,
+    "perte_pct": 0.0,
+    "verse": 12050,
+    "pire": 13699,
+    "bas_10": 20085,
+    "mediane": 24217,
+    "haut_10": 34210
+   }
+  },
+  "100 % or (1971-2026)": {
+   "3": {
+    "departs": 634,
+    "perte_pct": 45.9,
+    "verse": 1850,
+    "pire": 1159,
+    "bas_10": 1529,
+    "mediane": 1887,
+    "haut_10": 2619
+   },
+   "5": {
+    "departs": 610,
+    "perte_pct": 46.1,
+    "verse": 3050,
+    "pire": 1942,
+    "bas_10": 2422,
+    "mediane": 3135,
+    "haut_10": 4866
+   },
+   "10": {
+    "departs": 550,
+    "perte_pct": 45.8,
+    "verse": 6050,
+    "pire": 3877,
+    "bas_10": 4451,
+    "mediane": 6382,
+    "haut_10": 12618
+   },
+   "15": {
+    "departs": 490,
+    "perte_pct": 37.8,
+    "verse": 9050,
+    "pire": 5203,
+    "bas_10": 6007,
+    "mediane": 10580,
+    "haut_10": 19717
+   },
+   "20": {
+    "departs": 430,
+    "perte_pct": 40.9,
+    "verse": 12050,
+    "pire": 6155,
+    "bas_10": 7206,
+    "mediane": 17343,
+    "haut_10": 28236
+   }
+  }
+ },
+ "levier_nominal": {
+  "5": {
+   "x1": {
+    "departs": 817,
+    "perte_pct": 7.7,
+    "verse": 3050,
+    "pire": 1896,
+    "bas_10": 3152,
+    "mediane": 4102,
+    "haut_10": 5166
+   },
+   "x2": {
+    "departs": 817,
+    "perte_pct": 14.1,
+    "verse": 3050,
+    "pire": 897,
+    "bas_10": 2729,
+    "mediane": 4656,
+    "haut_10": 7442
+   },
+   "x2_gagne_pct": 73.3
+  },
+  "10": {
+   "x1": {
+    "departs": 757,
+    "perte_pct": 2.8,
+    "verse": 6050,
+    "pire": 4069,
+    "bas_10": 7389,
+    "mediane": 10688,
+    "haut_10": 14721
+   },
+   "x2": {
+    "departs": 757,
+    "perte_pct": 9.2,
+    "verse": 6050,
+    "pire": 1801,
+    "bas_10": 6150,
+    "mediane": 13730,
+    "haut_10": 26052
+   },
+   "x2_gagne_pct": 68.0
+  },
+  "15": {
+   "x1": {
+    "departs": 697,
+    "perte_pct": 0.3,
+    "verse": 9050,
+    "pire": 8145,
+    "bas_10": 12644,
+    "mediane": 19830,
+    "haut_10": 33179
+   },
+   "x2": {
+    "departs": 697,
+    "perte_pct": 6.5,
+    "verse": 9050,
+    "pire": 3790,
+    "bas_10": 9942,
+    "mediane": 24470,
+    "haut_10": 65763
+   },
+   "x2_gagne_pct": 71.0
+  },
+  "20": {
+   "x1": {
+    "departs": 637,
+    "perte_pct": 0.0,
+    "verse": 12050,
+    "pire": 16260,
+    "bas_10": 22386,
+    "mediane": 35612,
+    "haut_10": 66784
+   },
+   "x2": {
+    "departs": 637,
+    "perte_pct": 0.6,
+    "verse": 12050,
+    "pire": 9245,
+    "bas_10": 18267,
+    "mediane": 50902,
+    "haut_10": 129445
+   },
+   "x2_gagne_pct": 69.4
+  },
+  "pire_baisse_pct": {
+   "x1": 55.3,
+   "x2": 87.8
+  }
+ }
+}
