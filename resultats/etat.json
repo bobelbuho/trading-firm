@@ -1,8 +1,8 @@
 {
-  "debut": "2026-12-27T15:59+00:00",
+  "debut": "2026-12-27T18:26+00:00",
   "tests": "réussis",
   "epreuves": {
-    "trois_baisses_v1": "REJETEE"
+    "tendance_crypto_v2": "PROPOSEE"
   },
   "observation": {
     "dernier_jour": "2026-12-24",
@@ -15,6 +15,8 @@
   },
   "prix": "90 marchés enregistrés dans prix.zip",
   "argent_reel": false,
-  "erreurs": [],
-  "fin": "2026-12-27T16:01+00:00"
+  "erreurs": [
+    "épreuve tendance_crypto_v2 : ice\", key.stop, \"getitem\")\n  File \"<projet>\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 7196, in _validate_indexer\n    self._raise_invalid_indexer(form, key)\n  File \"<projet>\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 4317, in _raise_invalid_indexer\n    raise TypeError(msg)\nTypeError: cannot do slice indexing on RangeIndex with these indexers [2026-12-26] of type str"
+  ],
+  "fin": "2026-12-27T18:29+00:00"
 }

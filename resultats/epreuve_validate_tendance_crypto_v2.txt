@@ -1,0 +1,30 @@
+Hypothèse enregistrée, critères figés.
+Chargement des prix...
+  XRP-USD    3335 jours, 2017-11-09 -> 2026-12-26, 0.21749 -> 0.80385, empreinte 75e5543295ff
+  ETH-USD    3335 jours, 2017-11-09 -> 2026-12-26, 320.88 -> 1578.1, empreinte 23692574c9d9
+  BCH-USD    3335 jours, 2017-11-09 -> 2026-12-26, 654.3 -> 185.43, empreinte 7fcd258b8d7f
+  ADA-USD    3335 jours, 2017-11-09 -> 2026-12-26, 0.032053 -> 0.12695, empreinte 9b61b3e73adf
+  LTC-USD    4484 jours, 2014-09-17 -> 2026-12-26, 5.0585 -> 42.149, empreinte 3eadbe220149
+$MIOTA-USD: possibly delisted; no timezone found
+Traceback (most recent call last):
+  File "<projet>\trading-firm\research\validate_tendance_crypto_v2.py", line 132, in <module>
+    main()
+  File "<projet>\trading-firm\research\validate_tendance_crypto_v2.py", line 118, in main
+    r = juger(charger())
+              ^^^^^^^^^
+  File "<projet>\trading-firm\research\validate_tendance_crypto_v2.py", line 90, in charger
+    s = pd.Series({pd.Timestamp(b["timestamp"].date()): b["close"] for b in bougies}, dtype=float).sort_index()[:FIN]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<projet>\.venv\Lib\site-packages\pandas\core\series.py", line 1127, in __getitem__
+    return self._getitem_slice(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projet>\.venv\Lib\site-packages\pandas\core\generic.py", line 4343, in _getitem_slice
+    slobj = self.index._convert_slice_indexer(key, kind="getitem")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<projet>\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 4265, in _convert_slice_indexer
+    self._validate_indexer("slice", key.stop, "getitem")
+  File "<projet>\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 7196, in _validate_indexer
+    self._raise_invalid_indexer(form, key)
+  File "<projet>\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 4317, in _raise_invalid_indexer
+    raise TypeError(msg)
+TypeError: cannot do slice indexing on RangeIndex with these indexers [2026-12-26] of type str

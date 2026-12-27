@@ -160,5 +160,22 @@
     "donnees_test": "DAX, CAC 40, FTSE 100, Euro Stoxx 50, Nikkei depuis 1990 et S&P 500 2023-18/12/2026 : jamais regardés.",
     "date_creation": "2026-12-27T15:59:25.929287+00:00",
     "statut": "REJETEE"
+  },
+  {
+    "id": "tendance_crypto_v2",
+    "nom": "Tendance sur 9 cryptos au comptant, sans bitcoin, durées de 20 à 360 jours",
+    "raison": "Marché jeune, porté par l'arrivée lente de nouveaux acheteurs et par l'imitation : les mouvements durent.",
+    "prediction": "La règle figée sur 2018-2022 reste gagnante après frais de 2023 à 2026, y compris après la publication de l'étude.",
+    "criteres_echec": {
+      "sharpe_min": 0.6,
+      "baisse_max": 0.2,
+      "p_max": 0.05,
+      "gain_frais_forts_min": 0.0,
+      "sharpe_doit_battre": "même exposition, constante",
+      "gain_apres_publication_min": 0.0
+    },
+    "donnees_test": "Yahoo, 9 cryptos parmi les 10 plus grosses au 31/12/2017 (sans BTC, déjà vu), 01/01/2023 au 26/12/2026. Neuf pour nous sur 48 mois, mais seuls les 20 mois depuis mai 2025 sont postérieurs à l'étude copiée.",
+    "date_creation": "2026-12-27T18:27:36.669401+00:00",
+    "statut": "PROPOSEE"
   }
 ]
