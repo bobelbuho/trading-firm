@@ -1,0 +1,31 @@
+Chargement des prix...
+  XRP   Yahoo XRP-USD : 3335 jours, 2017-11-09 -> 2026-12-26, empreinte 75e5543295ff
+  ETH   Yahoo ETH-USD : 3335 jours, 2017-11-09 -> 2026-12-26, empreinte 23692574c9d9
+  BCH   Yahoo BCH-USD : 3335 jours, 2017-11-09 -> 2026-12-26, empreinte 7fcd258b8d7f
+  ADA   Yahoo ADA-USD : 3335 jours, 2017-11-09 -> 2026-12-26, empreinte 9b61b3e73adf
+  LTC   Yahoo LTC-USD : 4484 jours, 2014-09-17 -> 2026-12-26, empreinte 3eadbe220149
+  IOTA  Yahoo IOTA-USD : incomplet (1184 jours, 2023-09-30 -> 2026-12-26)
+  IOTA  Yahoo MIOTA-USD : incomplet (0 jours)
+  IOTA  Binance : 3132 jours, 2018-05-31 -> 2026-12-26, empreinte 1decaa59c636
+  XEM   Yahoo XEM-USD : 3335 jours, 2017-11-09 -> 2026-12-26, empreinte 40f26da67d16
+  DASH  Yahoo DASH-USD : 3335 jours, 2017-11-09 -> 2026-12-26, empreinte 6e7eeaa5cd3e
+  XLM   Yahoo XLM-USD : 3335 jours, 2017-11-09 -> 2026-12-26, empreinte e21b5a460ba3
+
+rendement_an : 0.0464
+sharpe : 0.599
+volatilite : 0.0813
+baisse : 0.1093
+sharpe_reference : 0.4299
+exposition : 0.0744
+echange_an : 2.1262
+rendement_an_frais_forts : 0.0376
+p_blocs : 0.18541
+p_simple : 0.11576
+p : 0.18541
+exposition_max : 0.318
+gain_total_apres_publication : -0.0181
+sharpe_apres_publication : -0.2
+p_corrigee : 1.0
+
+VERDICT : REJETÉE — Sharpe 0.599, requis 0.6 ; p = 0.18541, requis moins de 0.05 ; perd depuis la publication de l'étude (-1.8%)
+$MIOTA-USD: possibly delisted; no timezone found

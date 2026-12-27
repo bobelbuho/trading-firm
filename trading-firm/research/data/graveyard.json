@@ -300,5 +300,48 @@
       ]
     },
     "date_enterrement": "2026-12-27T15:59:37.112484+00:00"
+  },
+  {
+    "hypothesis": {
+      "id": "tendance_crypto_v2",
+      "nom": "Tendance sur 9 cryptos au comptant, sans bitcoin, durées de 20 à 360 jours",
+      "raison": "Marché jeune, porté par l'arrivée lente de nouveaux acheteurs et par l'imitation : les mouvements durent.",
+      "prediction": "La règle figée sur 2018-2022 reste gagnante après frais de 2023 à 2026, y compris après la publication de l'étude.",
+      "criteres_echec": {
+        "sharpe_min": 0.6,
+        "baisse_max": 0.2,
+        "p_max": 0.05,
+        "gain_frais_forts_min": 0.0,
+        "sharpe_doit_battre": "même exposition, constante",
+        "gain_apres_publication_min": 0.0
+      },
+      "donnees_test": "Yahoo, 9 cryptos parmi les 10 plus grosses au 31/12/2017 (sans BTC, déjà vu), 01/01/2023 au 26/12/2026. Neuf pour nous sur 48 mois, mais seuls les 20 mois depuis mai 2025 sont postérieurs à l'étude copiée.",
+      "date_creation": "2026-12-27T18:27:36.669401+00:00",
+      "statut": "REJETEE"
+    },
+    "raison_rejet": "Sharpe 0.599, requis 0.6 ; p = 0.18541, requis moins de 0.05 ; perd depuis la publication de l'étude (-1.8%)",
+    "metriques_finales": {
+      "rendement_an": 0.0464,
+      "sharpe": 0.599,
+      "volatilite": 0.0813,
+      "baisse": 0.1093,
+      "sharpe_reference": 0.4299,
+      "exposition": 0.0744,
+      "echange_an": 2.1262,
+      "rendement_an_frais_forts": 0.0376,
+      "p_blocs": 0.18541,
+      "p_simple": 0.11576,
+      "p": 0.18541,
+      "exposition_max": 0.318,
+      "gain_total_apres_publication": -0.0181,
+      "sharpe_apres_publication": -0.2,
+      "p_corrigee": 1.0,
+      "echecs": [
+        "Sharpe 0.599, requis 0.6",
+        "p = 0.18541, requis moins de 0.05",
+        "perd depuis la publication de l'étude (-1.8%)"
+      ]
+    },
+    "date_enterrement": "2026-12-27T18:46:34.926795+00:00"
   }
 ]
