@@ -1,4 +1,4 @@
 [
   {"id": "trois_baisses_v1", "script": "research/validate_trois_baisses.py"},
-  {"id": "tendance_crypto_v2", "script": "research/validate_tendance_crypto_v2.py"}
+  {"id": "tendance_crypto_v2", "script": "research/validate_tendance_crypto_v2_sources.py"}
 ]
