@@ -1,9 +1,7 @@
 {
-  "debut": "2026-12-27T18:45+00:00",
+  "debut": "2026-12-27T21:47+00:00",
   "tests": "réussis",
-  "epreuves": {
-    "tendance_crypto_v2": "REJETEE"
-  },
+  "epreuves": {},
   "observation": {
     "dernier_jour": "2026-12-24",
     "position_voulue": 0,
@@ -16,5 +14,5 @@
   "prix": "90 marchés enregistrés dans prix.zip",
   "argent_reel": false,
   "erreurs": [],
-  "fin": "2026-12-27T18:47+00:00"
+  "fin": "2026-12-27T21:49+00:00"
 }
