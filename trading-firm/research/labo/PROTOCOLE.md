@@ -133,3 +133,6 @@ et des prix isolés d'IOTA en cherchant une autre source. Rien n'a été changé
 `validate_tendance_crypto_v2_sources.py` ne remplace que le chargement : Yahoo d'abord, sinon Binance (prix publics en USDT).
 IOTA n'est PAS retirée : c'est une grande perdante, l'écarter gonflerait le résultat. Pas de nouvel essai compté : 24.
 Les prix IOTA de Binance sont dans une autre devise (USDT) et une autre place que Yahoo : écart attendu faible, non mesuré.
+
+Résultat vague 5 bis (27/12/2026, 19h47) : `tendance_crypto_v2` REJETÉE. Sharpe 0,599 pour 0,60 requis ; p 0,185 pour moins
+de 0,05 ; −1,8 % depuis la publication de l'étude (Sharpe −0,20). +4,6 %/an, pire baisse 10,9 %. On ne la repêche pas.
