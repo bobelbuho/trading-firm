@@ -126,3 +126,10 @@ Ces deux mesures comptent : essais n° 23 et 24. La version retenue l'est pour l
 **Ce qui est neuf** : 48 mois jamais ouverts chez nous pour ces 9 monnaies, dont 28 mois déjà dans l'étude copiée et 20 mois vraiment neufs.
 **Ce que VALIDÉE veut dire** : autorisée en démo, sans argent. Ce n'est PAS une preuve : la preuve viendra du suivi en direct.
 **Limite** : ces monnaies suivent souvent le bitcoin. Savoir qu'il a monté de 2023 à 2025 enlève une part de surprise.
+
+**Reprise du 27/12/2026.** Le passage de 19h29 s'est arrêté pendant le chargement : Yahoo n'a pas l'historique complet d'IOTA.
+Aucun résultat de la stratégie n'a été calculé. Ont été vus seulement le premier et le dernier prix de XRP, ETH, BCH, ADA et LTC,
+et des prix isolés d'IOTA en cherchant une autre source. Rien n'a été changé à la règle, aux frais ni aux critères.
+`validate_tendance_crypto_v2_sources.py` ne remplace que le chargement : Yahoo d'abord, sinon Binance (prix publics en USDT).
+IOTA n'est PAS retirée : c'est une grande perdante, l'écarter gonflerait le résultat. Pas de nouvel essai compté : 24.
+Les prix IOTA de Binance sont dans une autre devise (USDT) et une autre place que Yahoo : écart attendu faible, non mesuré.
