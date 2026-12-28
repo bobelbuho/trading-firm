@@ -157,3 +157,20 @@ Cours introuvable : gain « non mesuré », compté 0. **Lectures annexes** : sa
 
 **Déjà vu avant cette mesure** (articles de presse) : MBB 94,10 € ; All for One 37,10 € ; Aumann 2026 14,60 €, 15,65 € et 14,80 € ;
 Aumann 13,26 € le 02/05/2025 ; SVB 116 € ; moyennes d'avant l'offre d'edding, Funkwerk et Aumann 2025. Ces offres ne pourront plus servir de preuve neuve.
+
+**Résultat (28/12/2026), règle inchangée** : 75,9 €/an pour 30 requis, donc la piste RESTE OUVERTE. Ce n'est ni une validation ni une preuve.
+| Offre | Cours d'achat | Payé | Gain net |
+|---|---|---|---|
+| MBB 2024 | 95,00 | 96,00 | pas d'achat, ne paie pas les frais |
+| edding 2024 | 41,40 | 39,00 | pas d'achat, cours au-dessus de l'offre |
+| Aumann 2025 | 12,06 | 14,25 | 106,68 € |
+| All for One 2026 | 37,30 | 38,60 | 12,76 € |
+| Aumann 2026 | 15,00 | 17,80 | 108,30 € |
+| DEFAMA 2026 | 18,05 | 18,00 | pas d'achat, cours au-dessus de l'offre |
+| Funkwerk 2026, SVB 2021 | non mesuré, pas de cours | | |
+
+Lectures annexes : sans les hausses de prix en cours d'offre, **24,5 €/an, sous le seuil** ; sans la meilleure offre, 39,8.
+Calcul ajouté APRÈS avoir vu le résultat : Aumann fait 94 % du gain ; sans cette société, il reste 4,3 €/an.
+Hors calcul : impôt français, risque que le cours baisse avant la fin si l'offre est annulée, volumes très faibles (edding : 518 titres la semaine d'achat).
+Séries lues (Alpha Vantage, cours de fin de semaine, historique entier reçu) : AAG.DEX, MBB.DEX, DEF.DEX, A1OS.DEX, EDD3.FRK, FEW.FRK.
+Ces 6 actions sont donc déjà vues, y compris 2023-2026. Total : 25 essais comptés.
