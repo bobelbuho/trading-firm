@@ -1,12 +1,12 @@
 {
-  "debut": "2026-12-27T21:47+00:00",
+  "debut": "2026-12-28T21:47+00:00",
   "tests": "réussis",
   "epreuves": {},
   "observation": {
-    "dernier_jour": "2026-12-24",
+    "dernier_jour": "2026-12-28",
     "position_voulue": 0,
-    "jours_suivis": 0,
-    "jours_en_direct": 0,
+    "jours_suivis": 1,
+    "jours_en_direct": 1,
     "entrees": 0,
     "gain_net_pct": 0.0,
     "argent_reel": false
@@ -14,5 +14,5 @@
   "prix": "90 marchés enregistrés dans prix.zip",
   "argent_reel": false,
   "erreurs": [],
-  "fin": "2026-12-27T21:49+00:00"
+  "fin": "2026-12-28T21:48+00:00"
 }
