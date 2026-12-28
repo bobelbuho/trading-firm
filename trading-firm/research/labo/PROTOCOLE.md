@@ -136,3 +136,24 @@ Les prix IOTA de Binance sont dans une autre devise (USDT) et une autre place qu
 
 Résultat vague 5 bis (27/12/2026, 19h47) : `tendance_crypto_v2` REJETÉE. Sharpe 0,599 pour 0,60 requis ; p 0,185 pour moins
 de 0,05 ; −1,8 % depuis la publication de l'étude (Sharpe −0,20). +4,6 %/an, pire baisse 10,9 %. On ne la repêche pas.
+
+---
+
+# Mesure de faisabilité — offres de rachat allemandes, priorité jusqu'à 100 actions, figée le 28/12/2026 AVANT lecture des cours
+
+**Ce n'est PAS une hypothèse ni une épreuve** : une seule question, « peut-on espérer au moins 30 €/an net avec 650 € ? ».
+Si non, la piste est classée. Si oui, elle reste seulement ouverte. Essai n° 25 (mesure principale) ; les lectures annexes ci-dessous
+sont affichées avec elle et ne servent pas à choisir une règle.
+
+**Offres** : les 8 trouvées où le document ou le résultat confirme la priorité. SVB 05/2021, MBB 02/2024, edding 06/2024, Aumann 03/2025,
+All for One 02/2026, Funkwerk 03/2026, Aumann 06/2026, DEFAMA 11/2026. Liste INCOMPLÈTE et trouvée en cherchant la clause : biais favorable.
+
+**Règle** : achat au premier cours de fin de semaine tombant le premier jour d'acceptation ou après, plus 1 % d'écart ; 650 € au plus,
+100 actions au plus, nombre entier ; 3 € de frais d'achat, apport gratuit (Interactive Brokers). On n'achète que si le gain net calculé
+avec le prix offert CE JOUR-LÀ est positif. On apporte tout, payé au prix final de l'offre.
+
+**Seuil** : somme des gains de 2024, 2025 et 2026 divisée par 3. Moins de 30 €/an : piste classée.
+Cours introuvable : gain « non mesuré », compté 0. **Lectures annexes** : sans les hausses de prix en cours d'offre ; sans la meilleure offre.
+
+**Déjà vu avant cette mesure** (articles de presse) : MBB 94,10 € ; All for One 37,10 € ; Aumann 2026 14,60 €, 15,65 € et 14,80 € ;
+Aumann 13,26 € le 02/05/2025 ; SVB 116 € ; moyennes d'avant l'offre d'edding, Funkwerk et Aumann 2025. Ces offres ne pourront plus servir de preuve neuve.
