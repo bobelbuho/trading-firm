@@ -71,6 +71,10 @@ async def build_connectors(all_symbols: list[str]):
 
 
 async def main() -> None:
+    if STRATEGY_ID is None:
+        logging.warning("Aucune stratégie en vie : le robot ne démarre pas et ne contacte pas le courtier.")
+        return
+
     config = FirmConfig.default()
     logging.info(f"Démarrage de la firme en mode: {config.mode.upper()}")
 

@@ -4,8 +4,7 @@ from datetime import timezone
 import pytest
 
 from research.labo.strategies import h8_position
-from research.rejouer_robot import replay
-from config.strategy import PARAMS
+from research.rejouer_robot import PARAMS, replay
 from tests.test_trois_baisses import bougies, serie
 
 

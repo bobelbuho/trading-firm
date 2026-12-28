@@ -16,9 +16,11 @@ from agents.portfolio_manager import PortfolioManager
 from agents.risk_manager import RiskManager
 from agents.supervisor import Supervisor
 from config.settings import RiskConfig
-from config.strategy import DECIDE, PARAMS, STRATEGY_ID
+from core.dip_logic import DipParams, decide
 from core.message_bus import MessageBus
 
+# Règle rejetée, gardée ici seulement pour vérifier la mécanique du robot.
+STRATEGY_ID, PARAMS = "trois_baisses_v1", DipParams()
 SYMBOL = "SP500/USD"
 
 
@@ -73,7 +75,7 @@ async def replay(bars: list[dict], panne: float = 0.0, redemarrage: int = 0, see
     async def start():
         bus, now = MessageBus(), lambda: clock["now"]
         execution = ExecutionAgent(bus, broker)
-        agent = DailyStrategyAgent(bus, client, [SYMBOL], True, params=PARAMS, decide=DECIDE, name=STRATEGY_ID, clock=now)
+        agent = DailyStrategyAgent(bus, client, [SYMBOL], True, params=PARAMS, decide=decide, name=STRATEGY_ID, clock=now)
         portfolio = PortfolioManager(bus, 10_000)
         for a in (Supervisor(bus), portfolio, RiskManager(bus, RiskConfig(), 10_000, clock=now), execution, agent):
             await a.start()
