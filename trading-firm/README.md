@@ -7,13 +7,12 @@
 
 Recherche : `research/labo/PROTOCOLE.md` (règles figées avant chaque test) et `requirements-labo.txt`.
 
-## Les 4 commandes utiles
+## Les 3 commandes utiles
 
 ```bash
 python -m pytest                              # vérifie que tout marche
-python research/validate_trois_baisses.py     # épreuve finale de la stratégie en cours (une seule fois)
 python brokers/check_demo.py                  # contrôle le compte démo, sans ordre
-python main.py                                # lance le robot
+python main.py                                # lance le robot (s'arrête aussitôt : aucune stratégie en vie)
 ```
 
 Chaque décision du robot est écrite dans `journal/`. Une fois par an, compléter
@@ -35,7 +34,7 @@ news_agent ──────────┘                           ▲      
 
 - **MarketDataAgent** : flux de prix + indicateurs techniques
 - **NewsAgent** : calendrier macro, blackout automatique avant/après news à fort impact
-- **DailyStrategyAgent** : trois baisses (`core/dip_logic.py`), une décision par jour et par marché
+- **DailyStrategyAgent** : applique la règle choisie dans `config/strategy.py` (aucune aujourd'hui), une décision par jour et par marché
 - **RiskManager** : seul agent qui peut approuver un trade. Calcule le sizing, applique les limites d'exposition, gère le kill-switch de perte journalière
 - **ExecutionAgent** : envoie l'ordre au broker (paper ou live selon `FIRM_MODE`)
 - **PortfolioManager** : suit les positions, détecte TP/SL touchés, calcule le P&L
@@ -48,8 +47,9 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Tourne immédiatement avec des prix simulés — utile pour valider la logique
-de bout en bout avant de brancher un vrai broker.
+Avec une stratégie dans `config/strategy.py`, tourne avec des prix simulés — utile
+pour valider la logique de bout en bout avant de brancher un vrai broker.
+Sans stratégie (cas actuel), le robot l'écrit et s'arrête.
 
 ## Brancher un vrai broker
 

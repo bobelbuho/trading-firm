@@ -1,5 +1,6 @@
 """Le backtest et la validation ne doivent pas mentir."""
 
+import asyncio
 import random
 from datetime import datetime, timedelta, timezone
 
@@ -10,7 +11,8 @@ from backtesting.engine import BacktestResult, BacktestTrade
 from backtesting.trend_vol_engine import TrendVolBacktestEngine
 from brokers.check_demo import compare_closes
 from config.settings import RiskConfig
-from config.strategy import STRATEGY_ID, strategy_is_validated
+from config import strategy
+from config.strategy import strategy_is_validated
 from core.costs import overnight_cost
 from research.hypotheses.hypothesis import Statut
 from research.hypotheses.registry import HypothesisRegistry
@@ -71,15 +73,41 @@ def test_risque_par_trade_borne():
     assert worst > -10_000 * 0.005 * 1.5        # 0,5 % visé, marge pour sauts et frais
 
 
-def test_verrou_strategie(tmp_path):
+def test_verrou_strategie(tmp_path, monkeypatch):
+    monkeypatch.setattr(strategy, "STRATEGY_ID", "essai")
     registry = HypothesisRegistry(path=tmp_path / "h.json")
     assert not strategy_is_validated(registry)
     hypothesis = build_hypothesis()
-    hypothesis.id = STRATEGY_ID
+    hypothesis.id = "essai"
     registry.register(hypothesis)
     assert not strategy_is_validated(registry)
-    registry.update_statut(STRATEGY_ID, Statut.VALIDEE)
+    registry.update_statut("essai", Statut.VALIDEE)
     assert strategy_is_validated(registry)
+
+
+def test_sans_strategie_le_verrou_reste_ferme(tmp_path, monkeypatch):
+    monkeypatch.setattr(strategy, "STRATEGY_ID", None)
+    registry = HypothesisRegistry(path=tmp_path / "h.json")
+    hypothesis = build_hypothesis()
+    hypothesis.id, hypothesis.statut = None, Statut.VALIDEE
+    registry.register(hypothesis)
+    assert not strategy_is_validated(registry)
+
+
+def test_sans_strategie_le_robot_ne_contacte_pas_le_courtier(monkeypatch):
+    import main
+
+    async def interdit(_):
+        raise AssertionError("le courtier ne doit pas être contacté")
+
+    monkeypatch.setattr(main, "STRATEGY_ID", None)
+    monkeypatch.setattr(main, "build_connectors", interdit)
+    asyncio.run(main.main())
+
+
+def test_la_strategie_du_robot_n_est_pas_rejetee():
+    h = HypothesisRegistry().get(strategy.STRATEGY_ID)
+    assert h is None or h.statut != Statut.REJETEE
 
 
 def test_donnees_invalides_ecartees():

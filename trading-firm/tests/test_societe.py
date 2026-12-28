@@ -31,6 +31,29 @@ def test_une_epreuve_jugee_ne_repasse_pas():
     assert [x["id"] for x in journee.en_attente(e, connus)] == ["b", "d"]
 
 
+def test_suivi_arrete_seulement_si_rejetee():
+    assert not journee.suivre({journee.SUIVI: Statut.REJETEE.value})
+    assert journee.suivre({journee.SUIVI: Statut.EN_TEST.value}) and journee.suivre({})
+
+
+@pytest.mark.parametrize("statut, lance", [("REJETEE", False), ("EN_TEST", True)])
+def test_la_journee_suit_ou_non(monkeypatch, statut, lance):
+    commandes = []
+
+    def faux_lancer(commande, *_, **__):
+        commandes.append(commande)
+        return True, '{"jours_suivis": 1}'
+
+    monkeypatch.setattr(journee, "lancer", faux_lancer)
+    monkeypatch.setattr(journee, "en_attente", lambda *_: [])
+    monkeypatch.setattr(journee, "statuts", lambda: {journee.SUIVI: statut})
+    etat = {"epreuves": {}, "erreurs": []}
+    journee.travailler(etat)
+    assert any("societe/observation.py" in c for c in commandes) is lance
+    assert any("research/collecter_prix.py" in c for c in commandes) and not etat["erreurs"]
+    assert ("arrêté" in etat["observation"]) is not lance
+
+
 @pytest.mark.parametrize("script", ["../societe/porte.py", "main.py", "research/collecter_prix.py", "research/validate_absent.py"])
 def test_seuls_les_scripts_d_epreuve_sont_lances(script):
     assert not journee.script_valide(script)

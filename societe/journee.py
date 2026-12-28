@@ -2,7 +2,7 @@
 La journée de la société sur le PC de Bob. Lancée chaque soir par Windows.
 
 1. récupère la dernière version   2. lance les tests   3. passe les épreuves en attente
-4. note le suivi fictif           5. télécharge les prix   6. envoie les résultats sur GitHub
+4. note le suivi fictif, s'il en reste un   5. télécharge les prix   6. envoie les résultats sur GitHub
 
 Aucun ordre au courtier, aucun argent, aucun mot de passe lu. Si les tests ratent,
 rien d'autre n'est lancé et l'erreur est envoyée.
@@ -20,6 +20,7 @@ RACINE = Path(__file__).resolve().parent.parent
 RESULTATS = RACINE / "resultats"
 VERROU = RACINE / ".git" / "journee.verrou"
 ENV = {**os.environ, "PYTHONUTF8": "1", "GIT_TERMINAL_PROMPT": "0"}
+SUIVI = "trois_baisses_v1"      # hypothèse suivie sans argent par observation.py
 A_ENVOYER = ["resultats", "trading-firm/research/data/hypotheses.json",
              "trading-firm/research/data/graveyard.json", "trading-firm/research/data/research_log.jsonl"]
 
@@ -51,6 +52,11 @@ def statuts() -> dict[str, str]:
 def en_attente(epreuves: list[dict], connus: dict[str, str]) -> list[dict]:
     """Une épreuve ne se passe qu'une fois : seules les absentes et les PROPOSEE restent."""
     return [e for e in epreuves if connus.get(e["id"], "PROPOSEE").upper() == "PROPOSEE"]
+
+
+def suivre(connus: dict[str, str]) -> bool:
+    """Une hypothèse rejetée n'est plus suivie : ses lignes ne prouveraient plus rien."""
+    return connus.get(SUIVI, "").upper() != "REJETEE"
 
 
 def script_valide(script: str) -> bool:
@@ -89,11 +95,14 @@ def travailler(etat: dict) -> None:
         if not ok:
             etat["erreurs"].append(f"épreuve {e['id']} : " + fin(sortie))
 
-    ok, sortie = lancer([python, "societe/observation.py"])
-    if ok:
-        etat["observation"] = json.loads(sortie.splitlines()[-1])
+    if suivre(statuts()):
+        ok, sortie = lancer([python, "societe/observation.py"])
+        if ok:
+            etat["observation"] = json.loads(sortie.splitlines()[-1])
+        else:
+            etat["erreurs"].append("suivi fictif : " + fin(sortie))
     else:
-        etat["erreurs"].append("suivi fictif : " + fin(sortie))
+        etat["observation"] = f"arrêté, {SUIVI} est REJETEE"
 
     ok, sortie = lancer([python, "research/collecter_prix.py"], RACINE / "trading-firm", 30)
     etat["prix"] = fin(sortie, 200).splitlines()[-1] if ok and sortie else "échec"
