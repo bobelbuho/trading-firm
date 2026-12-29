@@ -206,3 +206,27 @@ plafond « comme si toutes les offres mesurables avaient la priorité ». Aucune
 
 **Déjà vu avant** : prix offerts figurant dans les titres ; hausse du prix d'Elmos 2021 ; SVB 2021 (cours de 116 €, clause connue) ; 3U et audius 2023 (pas de priorité) ;
 Westag 11/2021 (pas de priorité) ; Datron 2024 et 2025 (pas de priorité). Aucun cours de ces offres n'a été lu chez Alpha Vantage.
+
+**Résultat (29/12/2026), règle inchangée : 23,0 €/an pour 30 requis. PISTE CLASSÉE selon la règle.** Mesure incomplète, voir plus bas.
+
+Les 35 lignes 2021-2023 font 33 vraies offres : Netfonds était un achat en bourse, et 3U du 08/11/2023 est le résultat de l'offre du 05/10.
+17 documents lus ou déjà connus : **4 donnent la priorité** (SVB, Elmos, Hövelrat, Amadeus Fire), 13 non. USU la disait seulement « possible » :
+le résultat publié montre 36,96 % pour tout le monde. **Une clause « possible » ne vaut donc rien.**
+
+| Offre avec priorité | Cours d'achat | Payé | Gain net |
+|---|---|---|---|
+| Elmos 2021 | 34,65 | 39,00 (36,00 au départ) | 69,06 € |
+| Amadeus Fire 2023 | 111,80 | 112,50 | pas d'achat, ne paie pas les frais |
+| SVB 2021, Hövelrat 2021 | non mesuré, pas de cours | | compté 0 |
+
+Lectures annexes : sans la hausse de prix **5,0 €/an** ; avec 3 % d'écart 18,9 ; sans la meilleure offre 0 ; plafond « priorité partout » 40,9.
+**Trous de la mesure**
+- 16 documents non lus (adresse trop longue pour l'outil, ou page introuvable). 5 ont un cours : Scout24 aurait donné 24,00 €, KST 5,48 €,
+  Bavaria 02/2021, Datron et Advanced Blockchain 0. Les 11 autres n'ont ni document lu ni cours : TLG, capsensixx 11/2021, Beta Systems 2022,
+  Westag 02/2022 et 03/2023, Prostep 2022 et 2023, Bavaria 10/2022, Deutsche Balaton 2022, Centrotec 03 et 11/2023.
+- Il manque 20,9 € sur trois ans pour atteindre le seuil. SVB au cours de presse de 116 € ferait 11,2 € ; il faudrait alors 9,7 € sur Hövelrat,
+  soit un cours d'achat de 6,40 € environ ou moins. **Ces deux cours peuvent donc changer le verdict**, pas le fait que le gain dépend de rares hausses de prix.
+Calcul fait APRÈS avoir vu le résultat, 2021 à 2026 ensemble : 49,5 €/an, mais 14,8 sans les hausses de prix ; Elmos et Aumann font 96 % du gain.
+
+Séries lues (Alpha Vantage, historique entier reçu, donc déjà vues y compris 2023-2026) : AAD.DEX, ELG.DEX, G24.DEX, OSP2.DEX, B8A.DEX, DAR.DEX,
+KSW.FRK, ABX.DEX. Total : 26 essais comptés, plus les 1 430 de l'analyse des marchés.
