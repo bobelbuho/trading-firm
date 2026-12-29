@@ -174,3 +174,35 @@ Calcul ajouté APRÈS avoir vu le résultat : Aumann fait 94 % du gain ; sans ce
 Hors calcul : impôt français, risque que le cours baisse avant la fin si l'offre est annulée, volumes très faibles (edding : 518 titres la semaine d'achat).
 Séries lues (Alpha Vantage, cours de fin de semaine, historique entier reçu) : AAG.DEX, MBB.DEX, DEF.DEX, A1OS.DEX, EDD3.FRK, FEW.FRK.
 Ces 6 actions sont donc déjà vues, y compris 2023-2026. Total : 25 essais comptés.
+
+---
+
+# Essais à déclarer — analyse de 22 marchés du 27/12/2026 (inscrit le 29/12/2026, exigé par le Contrôle)
+
+65 schémas sur 22 marchés, soit **1 430 essais**, recherche jusqu'à fin 2012 (cryptos : 2019), confirmation jusqu'à fin 2022. 2023-2026 non ouvert.
+S'y ajoutent les variantes de la tendance lente (120/250 jours) : durées 90/180 et 60/250, un jour de retard, frais x3, financement 3 %.
+Le nombre exact de variantes essayées n'a pas été noté : c'est donc un minimum.
+**Toute hypothèse tirée de cette analyse, tendance lente comprise, corrige ses probabilités pour au moins 1 430 essais EN PLUS du compteur ordinaire.**
+Ce compteur ordinaire (25 au 28/12/2026) reste celui des idées qui n'en viennent pas.
+
+---
+
+# Mesure de faisabilité, suite — offres allemandes 2021-2023, figée le 29/12/2026 AVANT lecture des clauses et des cours
+
+Ni hypothèse ni épreuve. Essai n° 26. Même question et même seuil que le 28/12 : moins de 30 €/an net avec 650 €, piste CLASSÉE.
+
+**Liste** : `offres_allemandes_2015_2023.csv`, 59 offres, faite d'après les titres, sans ouvrir un document ni chercher la clause.
+- Origine DEAID : toutes les pages de résultats du site pour « Aktienrückkaufangebot » (12 pages), complétées par deux autres recherches.
+  Le site ne montre rien avant décembre 2020. Origine presse : moteurs de recherche.
+- **2021-2023 : 35 offres, liste systématique. 2015-2020 : 24 offres trouvées par la presse, liste sûrement incomplète.**
+
+**Période jugée : 2021, 2022 et 2023**, la seule où la liste ne dépend pas de ce que la presse a mis en avant. 2015-2020 n'entre pas dans le verdict.
+**Règle : celle du 28/12, inchangée** (`petits_porteurs.py`) : seulement les offres dont le document donne la priorité aux petits porteurs ;
+premier cours de fin de semaine le jour du début ou dans les 7 jours, plus 1 % ; 650 € et 100 actions au plus (moins si la clause fixe moins) ; 3 € de frais ;
+achat seulement si le prix offert ce jour-là paie les frais. Fourchette de prix : le bas compte pour décider, le prix payé pour le gain.
+**Seuil** : somme des gains de 2021 à 2023 divisée par 3. Document ou cours introuvable : « non mesuré », compté 0 et affiché.
+**Lectures annexes, fixées d'avance** : sans les hausses de prix ; avec 3 % d'écart ; sans la meilleure offre ;
+plafond « comme si toutes les offres mesurables avaient la priorité ». Aucune ne change le verdict.
+
+**Déjà vu avant** : prix offerts figurant dans les titres ; hausse du prix d'Elmos 2021 ; SVB 2021 (cours de 116 €, clause connue) ; 3U et audius 2023 (pas de priorité) ;
+Westag 11/2021 (pas de priorité) ; Datron 2024 et 2025 (pas de priorité). Aucun cours de ces offres n'a été lu chez Alpha Vantage.
