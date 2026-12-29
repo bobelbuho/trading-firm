@@ -1,0 +1,51 @@
+{
+  "argent_reel": false,
+  "debut": "2026-12-29T21:58+00:00",
+  "dernier_tour": "2026-12-29T22:04+00:00",
+  "tours": 3,
+  "portefeuille": 650.0,
+  "gain_net_pct": 0.0,
+  "arret": null,
+  "derniere_erreur": null,
+  "poches": {
+    "rebond_v1": {
+      "valeur": 325.0,
+      "gain_net_pct": 0.0,
+      "trades_finis": 0,
+      "gagnants": 0,
+      "frais_payes": 0.0,
+      "positions": {},
+      "pause": null
+    },
+    "cassure_v1": {
+      "valeur": 325.0,
+      "gain_net_pct": 0.0,
+      "trades_finis": 0,
+      "gagnants": 0,
+      "frais_payes": 0.0,
+      "positions": {},
+      "pause": null
+    },
+    "hasard": {
+      "valeur": 325.0,
+      "gain_net_pct": 0.0,
+      "trades_finis": 0,
+      "gagnants": 0,
+      "frais_payes": 0.0,
+      "positions": {},
+      "pause": null
+    },
+    "garder": {
+      "valeur": 319.36,
+      "gain_net_pct": -1.73,
+      "trades_finis": 0,
+      "gagnants": 0,
+      "frais_payes": 2.58,
+      "positions": {
+        "BTC": 162.5,
+        "ETH": 162.5
+      },
+      "pause": null
+    }
+  }
+}
