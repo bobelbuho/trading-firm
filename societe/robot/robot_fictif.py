@@ -31,6 +31,7 @@ MONNAIES = {"BTC": "XBTEUR", "ETH": "ETHEUR"}
 FRAIS = 0.008                 # Kraken Pro, ordre immédiat, premier palier (juillet 2026)
 POCHE = 325.0                 # deux stratégies x 325 = 650 €
 STRATEGIES = ("rebond_v1", "cassure_v1")    # le portefeuille
+ARRETEES = {"rebond_v1": "rejetée par l'épreuve sur prix passés le 29/12/2026"}     # plus d'achat ; la poche reste visible
 TEMOINS = ("hasard", "garder")              # pour comparer, hors portefeuille
 RISQUE = 0.005                # part de la poche perdue si le stop est touché, hors frais (limite de settings.py)
 PART_MAX = 0.125              # par monnaie et par poche : 25 % du portefeuille au plus, jamais de levier
@@ -156,6 +157,8 @@ def tour(etat: dict, marche: dict, maintenant: datetime) -> list[dict]:
                 ordres.append(vendre(etat, nom, m, marche, "arrêt de sécurité", maintenant))
     for nom in STRATEGIES:
         p = etat["poches"][nom]
+        if nom in ARRETEES:
+            p["pause"] = ARRETEES[nom]
         if not p["pause"] and p["trades"] >= JUGER_APRES and p["gain_trades"] <= 0:
             p["pause"] = f"perdante après {p['trades']} trades"
 

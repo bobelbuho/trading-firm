@@ -344,3 +344,14 @@ ces prix horaires » alors que le bitcoin horaire de 08/2024 à 08/2026 avait se
 - Les quatre prix sont gardés dans `resultats/prix_horaires_*.csv.gz` avec leur empreinte.
 - **Réserve** : le robot passe toutes les 5 minutes et fera sans doute un peu moins bien que l'épreuve.
 - Rien d'autre ne change : règle, frais, période, seuils.
+
+---
+
+# Résultats du 29/12/2026 au soir (passés seuls par le PC, 23h51)
+
+**`rebond_horaire_v2` : REJETÉE.** 787 trades, −1,764 % par trade après frais, p = 1,0, perd sur le bitcoin et sur l'éther, et depuis 2023.
+Sans aucun frais, il reste −0,18 % (0,02 % d'écart par ordre compté) : le rebond n'existe pas sous cette forme, des frais plus bas n'y changeraient rien.
+On ne la repêche pas. La poche `rebond_v1` du robot n'achète plus ; elle reste affichée.
+
+**Usine, 131 stratégies sur 07/2018-12/2020 : 0 candidate.** Les frais mangent le gain de 80, 32 perdent même sans frais, 5 ne gagnent que sur
+une moitié, 9 gagnent sans se distinguer du marché ou de la chance, 5 font trop peu de trades. Ces 9 ne sont PAS des candidates : pas d'épreuve.

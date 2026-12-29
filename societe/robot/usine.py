@@ -223,7 +223,11 @@ def charger(lire=lire_url) -> dict:
 
 
 def tour(lire=lire_url) -> str:
-    fichier = VIVANT / "usine.csv"
+    fichier, copie = VIVANT / "usine.csv", COPIE / "usine.csv"
+    # Compteur local effacé ou raccourci : on repart de la copie GitHub. Aucun essai ne disparaît.
+    if copie.exists() and (not fichier.exists() or fichier.stat().st_size < copie.stat().st_size):
+        VIVANT.mkdir(parents=True, exist_ok=True)
+        fichier.write_bytes(copie.read_bytes().replace(b"\r\n", b"\n"))
     faits = list(csv.DictReader(fichier.open(encoding="utf-8", newline=""))) if fichier.exists() else []
     connus = {x["id"] for x in faits}
     reste = [(f, p) for f, p in CATALOGUE if nom(f, p) not in connus][:PAR_TOUR]
@@ -234,12 +238,12 @@ def tour(lire=lire_url) -> str:
     for i, (f, p) in enumerate(reste, len(faits) + 1):
         neufs.append({"essai": i, "date": jour} | essayer(f, p, prix))
     with fichier.open("a", encoding="utf-8", newline="") as sortie:
-        w = csv.DictWriter(sortie, CHAMPS)
+        w = csv.DictWriter(sortie, CHAMPS, lineterminator="\n")
         if not faits:
             w.writeheader()
         w.writerows(neufs)
     COPIE.mkdir(exist_ok=True)
-    (COPIE / "usine.csv").write_text(fichier.read_text(encoding="utf-8"), encoding="utf-8")
+    copie.write_bytes(fichier.read_bytes())
     return f"{len(neufs)} stratégies essayées"
 
 

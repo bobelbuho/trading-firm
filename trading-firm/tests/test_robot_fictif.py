@@ -10,6 +10,11 @@ RACINE = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(RACINE / "societe" / "robot"))
 import robot_fictif as rf
 
+@pytest.fixture(autouse=True)
+def aucune_arretee(monkeypatch):
+    monkeypatch.setattr(rf, "ARRETEES", {})
+
+
 T0 = datetime(2027, 1, 4, tzinfo=timezone.utc)
 
 
@@ -163,3 +168,12 @@ def test_temps_sans_surveillance():
     for m in (0, 5, 65, 70):
         rf.tour(e, b, t + timedelta(minutes=m))
     assert rf.resume(e, b, t)["minutes_sans_surveillance"] == 60
+
+
+def test_une_regle_rejetee_n_achete_plus(monkeypatch):
+    c = calme()
+    b = bougies(c + [c[-1] * 0.95], T0)
+    t = b[-1][0] + timedelta(hours=1)
+    monkeypatch.setattr(rf, "ARRETEES", {"rebond_v1": "rejetée"})
+    e = rf.neuf(t)
+    assert not seul(rf.tour(e, marche(b), t), "rebond_v1") and e["poches"]["rebond_v1"]["pause"] == "rejetée"

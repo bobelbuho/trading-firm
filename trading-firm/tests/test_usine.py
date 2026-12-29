@@ -71,3 +71,6 @@ def test_tour_compte_tout_ne_refait_rien_et_ne_demande_rien_apres_2020(tmp_path,
     assert usine.tour(lire).startswith("2 ") and usine.tour(lire) == "catalogue fini" and len(urls) == n
     lignes = list(csv.DictReader((tmp_path / "r" / "usine.csv").open(encoding="utf-8")))
     assert [x["essai"] for x in lignes] == list("12345") and len({x["id"] for x in lignes}) == 5
+    (tmp_path / "v" / "usine.csv").unlink()                    # journal effacé : rien n'est refait ni perdu
+    assert usine.tour(lire) == "catalogue fini"
+    assert len((tmp_path / "v" / "usine.csv").read_text(encoding="utf-8").splitlines()) == 6
