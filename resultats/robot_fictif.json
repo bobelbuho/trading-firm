@@ -1,8 +1,8 @@
 {
   "argent_reel": false,
   "debut": "2026-12-29T21:58+00:00",
-  "dernier_tour": "2026-12-29T22:04+00:00",
-  "tours": 3,
+  "dernier_tour": "2026-12-29T22:09+00:00",
+  "tours": 4,
   "portefeuille": 650.0,
   "gain_net_pct": 0.0,
   "arret": null,
@@ -36,8 +36,8 @@
       "pause": null
     },
     "garder": {
-      "valeur": 319.36,
-      "gain_net_pct": -1.73,
+      "valeur": 319.55,
+      "gain_net_pct": -1.68,
       "trades_finis": 0,
       "gagnants": 0,
       "frais_payes": 2.58,
@@ -46,6 +46,28 @@
         "ETH": 162.5
       },
       "pause": null
+    }
+  },
+  "bilan": {
+    "rebond_v1": {
+      "trades": 0,
+      "net_par_trade_pct": null,
+      "avant_frais_par_trade_pct": null,
+      "solidite_t": 0.0,
+      "avis": "trop tôt : 0/30 trades, 0/90 jours"
+    },
+    "cassure_v1": {
+      "trades": 0,
+      "net_par_trade_pct": null,
+      "avant_frais_par_trade_pct": null,
+      "solidite_t": 0.0,
+      "avis": "trop tôt : 0/30 trades, 0/90 jours"
+    },
+    "hasard": {
+      "trades": 0,
+      "net_par_trade_pct": null,
+      "avant_frais_par_trade_pct": null,
+      "solidite_t": 0.0
     }
   }
 }
