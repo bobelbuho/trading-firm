@@ -266,3 +266,24 @@ KSW.FRK, ABX.DEX. Total : 26 essais comptés, plus les 1 430 de l'analyse des ma
 **H11 (S&P 500 seulement si VIX < VIX3M) : CLASSÉE sans test.** Une étude de 2019 (Fassas et Hourvouliades, 2010-2017) trouve l'inverse :
 quand la courbe est inversée, les gains suivants du S&P 500 sont plutôt PLUS hauts. H11 vendrait donc au mauvais moment.
 Limites : une seule étude, sans test hors échantillon, lue par un outil qui résume ; elle porte sur les contrats VIX, pas sur l'indice VIX3M.
+
+---
+
+# Robot de day trading FICTIF — règles figées le 29/12/2026, avant le premier tour
+
+**Suivi en direct, argent inventé.** Ni épreuve ni validation : aucun prix passé n'a été utilisé pour choisir ces règles.
+Code : `societe/robot/robot_fictif.py`. BTC et ETH en euros, prix publics de Kraken, achat seulement, sans levier.
+Deux règles de plus sont comptées comme essais n° 27 et 28. Une réussite ici ne dispense PAS de l'épreuve unique et du Contrôle.
+
+| Poche (325 €) | Achat | Sortie | Études |
+|---|---|---|---|
+| `rebond_v1` | heure en baisse de plus de 3 écarts (168 h) | stop à 5 écarts, ou 24 h | pour : Miralles-Quirós 2022, De Nicola 2021 ; contre : Caporale et Plastun 2018 |
+| `cassure_v1` | 1re clôture au-dessus du plus haut des 2 premières heures UTC | stop au plus bas de ces 2 h, ou 23 h UTC | Zarattini et Aziz, sur actions ; gain net nul dans la reprise de 2026 sur 5 indices |
+| `hasard` (témoin) | tirage au sort, 1 heure sur 48 | comme `rebond_v1` | |
+| `garder` (témoin) | moitié BTC, moitié ETH au premier tour | jamais | |
+
+Frais 0,80 % par ordre, achat au prix vendeur, vente au prix acheteur. Risque 0,5 % par trade, 25 % investis au plus.
+Plus d'achat après −3 % dans la journée ; tout est vendu à −20 % ; pause d'une règle perdante après 30 trades.
+**Jugement** : au moins 90 jours ET 30 trades, gain net positif, et mieux que `hasard`. Alors seulement, épreuve sur prix passés.
+**Interdit** : changer une règle en cours de route. Toute amélioration = nouveau nom, nouvelle poche, un essai de plus, une par semaine au plus.
+**Attente honnête** : un aller-retour coûte 1,6 %. Sans avantage réel, les deux règles perdent.
