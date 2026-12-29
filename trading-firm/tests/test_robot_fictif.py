@@ -131,3 +131,26 @@ def test_aucun_moyen_de_passer_un_ordre_reel():
     code = Path(rf.__file__).read_text(encoding="utf-8")
     assert code.count("https://") == 1 and rf.API.endswith("/0/public/")
     assert not any(x in code for x in ("/private", "API-Key", "API-Sign", "getenv", "environ", "dotenv", "brokers"))
+
+
+def ventes(nom, bruts):
+    """Trades de 100 € engagés, frais compris ; bruts = variation du prix en %."""
+    r = []
+    for x in bruts:
+        recu = 100 / (1 + rf.FRAIS) * (1 + x / 100)
+        r.append({"poche": nom, "action": "VENTE", "montant": recu * (1 - rf.FRAIS), "frais": recu * rf.FRAIS,
+                  "gain_net": recu * (1 - rf.FRAIS) - 100})
+    return r
+
+
+@pytest.mark.parametrize("bruts, jours, avis", [
+    ([3.0, 4.0] * 15, 89, "trop tôt"), ([3.0, 4.0] * 14, 200, "trop tôt"), ([-1.0, 0.5] * 15, 90, "perd même sans"),
+    ([0.5, 1.5] * 15, 90, "gagne avant frais"), ([-20.0, 25.0] * 15, 90, "la chance"), ([3.0, 4.0] * 15, 90, "candidate")])
+def test_jugement_automatique(bruts, jours, avis):
+    o = ventes("rebond_v1", bruts) + ventes("hasard", [-1.0, 1.0] * 15)
+    assert avis in rf.bilan(o, T0.isoformat(), T0 + timedelta(days=jours))["rebond_v1"]["avis"]
+
+
+def test_jugement_pas_mieux_que_le_hasard():
+    o = ventes("rebond_v1", [3.0, 4.0] * 15) + ventes("hasard", [5.0, 6.0] * 15)
+    assert "hasard" in rf.bilan(o, T0.isoformat(), T0 + timedelta(days=90))["rebond_v1"]["avis"]

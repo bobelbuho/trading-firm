@@ -37,6 +37,7 @@ PART_MAX = 0.125              # par monnaie et par poche : 25 % du portefeuille 
 ORDRE_MIN = 5.0
 PERTE_JOUR = 0.03             # au-delà, plus d'achat jusqu'au lendemain (UTC)
 BAISSE_MAX = 0.20             # au-delà, tout est vendu et le robot attend Bob
+JOURS_MIN = 90                # jours de suivi avant tout jugement
 JUGER_APRES = 30              # trades avant de pouvoir mettre une stratégie en pause
 FRAICHEUR = timedelta(minutes=20)           # un signal plus vieux est perdu, jamais rejoué
 CHAMPS = ["heure", "poche", "monnaie", "action", "prix", "montant", "frais", "gain_net", "raison"]
@@ -214,6 +215,38 @@ def ecrire(chemin: Path, texte: str) -> None:
     os.replace(tmp, chemin)
 
 
+def bilan(ordres: list[dict], debut: str, maintenant: datetime) -> dict:
+    """Juge chaque règle sur ses trades finis, en % de l'argent engagé. Ne change jamais une règle."""
+    jours = (maintenant - datetime.fromisoformat(debut)).days
+    r = {}
+    for nom in REGLES:
+        net, brut = [], []
+        for o in ordres:
+            if o["poche"] == nom and o["action"] == "VENTE":
+                gain, cout = float(o["gain_net"]), float(o["montant"]) - float(o["gain_net"])
+                net.append(gain / cout * 100)
+                brut.append((gain + float(o["frais"]) + cout - cout / (1 + FRAIS)) / cout * 100)
+        n = len(net)
+        t = statistics.mean(net) / statistics.stdev(net) * n ** .5 if n > 1 and statistics.stdev(net) > 0 else 0.0
+        r[nom] = {"trades": n, "net_par_trade_pct": round(statistics.mean(net), 3) if n else None,
+                  "avant_frais_par_trade_pct": round(statistics.mean(brut), 3) if n else None, "solidite_t": round(t, 2)}
+    for nom in STRATEGIES:
+        x, h = r[nom], r["hasard"]
+        if x["trades"] < JUGER_APRES or jours < JOURS_MIN or h["trades"] < JUGER_APRES:
+            x["avis"] = f"trop tôt : {x['trades']}/{JUGER_APRES} trades, {jours}/{JOURS_MIN} jours"
+        elif x["avant_frais_par_trade_pct"] <= 0:
+            x["avis"] = "à arrêter : perd même sans les frais"
+        elif x["net_par_trade_pct"] <= 0:
+            x["avis"] = "gagne avant frais, perd après : chercher une exécution moins chère"
+        elif x["net_par_trade_pct"] <= h["net_par_trade_pct"]:
+            x["avis"] = "à arrêter : pas mieux que le hasard"
+        elif x["solidite_t"] < 2:
+            x["avis"] = "gagne, mais la chance peut suffire à l'expliquer : continuer"
+        else:
+            x["avis"] = "candidate à l'épreuve sur prix passés (pas une validation)"
+    return r
+
+
 def resume(etat: dict, marche: dict, maintenant: datetime) -> dict:
     lignes = {}
     for nom, p in etat["poches"].items():
@@ -243,6 +276,7 @@ table{{border-collapse:collapse;width:100%;margin:1rem 0 2rem}}td,th{{text-align
 <p class="v">{r['portefeuille']:.2f} € ({r['gain_net_pct']:+.2f} %)</p>
 <p>Départ : {POCHE * len(STRATEGIES):.0f} €. {e('ARRÊTÉ : ' + r['arret'] if r['arret'] else 'En marche.')}</p>
 <table><tr><th>Poche</th><th>Valeur</th><th>Gain net</th><th>Trades finis</th><th>Gagnants</th><th>Frais</th><th>Positions</th></tr>{rangs}</table>
+<h2>Jugement automatique</h2><ul>{''.join(f"<li>{noms[n]} : {e(r['bilan'][n]['avis'])}</li>" for n in STRATEGIES)}</ul>
 <h2>Derniers ordres fictifs</h2><table><tr>{''.join(f'<th>{c}</th>' for c in CHAMPS)}</tr>{hist}</table></html>"""
 
 
@@ -275,12 +309,13 @@ def main() -> int:
                 w.writerows(ordres)
         ecrire(f_etat, json.dumps(etat, ensure_ascii=False, indent=1))
         r = resume(etat, marche, maintenant)
-        ecrire(COPIE / "robot_fictif.json", json.dumps(r, ensure_ascii=False, indent=2) + "\n")
         tous = []
         if f_ordres.exists():
             texte = f_ordres.read_text(encoding="utf-8")
             ecrire(COPIE / "robot_fictif_ordres.csv", texte)
             tous = list(csv.DictReader(texte.splitlines()))
+        r["bilan"] = bilan(tous, etat["debut"], maintenant)
+        ecrire(COPIE / "robot_fictif.json", json.dumps(r, ensure_ascii=False, indent=2) + "\n")
         if "--sans-page" not in sys.argv:
             ecrire(VIVANT / "tableau.html", page(r, tous))
         return 0

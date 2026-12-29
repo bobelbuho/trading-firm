@@ -287,3 +287,7 @@ Plus d'achat après −3 % dans la journée ; tout est vendu à −20 % ; pause 
 **Jugement** : au moins 90 jours ET 30 trades, gain net positif, et mieux que `hasard`. Alors seulement, épreuve sur prix passés.
 **Interdit** : changer une règle en cours de route. Toute amélioration = nouveau nom, nouvelle poche, un essai de plus, une par semaine au plus.
 **Attente honnête** : un aller-retour coûte 1,6 %. Sans avantage réel, les deux règles perdent.
+
+**Jugement automatisé (29/12/2026, 23 h, avant lecture de tout résultat).** Le robot calcule lui-même le gain par trade avant et après frais,
+et donne un avis. Une exigence de plus que ci-dessus, aucune de moins : solidité t d'au moins 2 pour devenir candidate à l'épreuve.
+L'avis « gagne avant frais, perd après » n'autorise qu'une chose : essayer une exécution moins chère, sous un nouveau nom.
