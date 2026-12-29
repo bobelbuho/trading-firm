@@ -10,6 +10,8 @@ import time
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -61,7 +63,9 @@ def main() -> None:
                 print(f"  {ticker:10s} {len(df)} jours, {df.index[0]} -> {df.index[-1]}", flush=True)
                 time.sleep(0.4)
     temporaire.replace(SORTIE)
-    print(f"\n{ok} marchés enregistrés dans prix.zip" + (f", introuvables : {', '.join(ko)}" if ko else ""))
+    from research import garder_iota      # après l'enregistrement : une panne ici ne perd pas prix.zip
+    print(f"\n{ok} marchés enregistrés dans prix.zip" + (f", introuvables : {', '.join(ko)}" if ko else "")
+          + f" ; IOTA : {garder_iota.garder()}")
 
 
 if __name__ == "__main__":
