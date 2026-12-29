@@ -343,5 +343,72 @@
       ]
     },
     "date_enterrement": "2026-12-27T18:46:34.926795+00:00"
+  },
+  {
+    "hypothesis": {
+      "id": "rebond_horaire_v2",
+      "nom": "Rebond après une chute horaire de plus de 3 écarts, bitcoin et éther, 24 h au plus",
+      "raison": "Les ventes forcées (positions à levier liquidées) font tomber le prix trop bas ; celui qui achète est payé pour ce service.",
+      "prediction": "Achetée une heure de chute, la monnaie remonte assez en 24 h pour payer 1,6 % de frais.",
+      "criteres_echec": {
+        "trades_min": 100,
+        "net_par_trade_min": 0.0,
+        "p_max": 0.05,
+        "net_apres_publication_min": 0.0,
+        "chaque_monnaie": "net positif"
+      },
+      "donnees_test": "Binance, BTCUSDT et ETHUSDT heure par heure, 01/01/2021 au 28/12/2026, SANS les achats de bitcoin du 01/07/2024 au 31/08/2026. Déjà vus avant : bitcoin horaire sur 730 jours (Turtle Soup, 08/2026) et en 5 minutes sur 60 jours (cointégration, 07/2026), tous deux dans la partie exclue ; éther journalier jusqu'à fin 2022 avec « acheter après un choc de baisse » (analyse du 27/12/2026) ; bitcoin et éther journaliers avec des règles de tendance.",
+      "date_creation": "2026-12-29T22:45:48.929316+00:00",
+      "statut": "REJETEE"
+    },
+    "raison_rejet": "perd 1.764 % par trade après frais ; p = 1.0, requis moins de 0.05 ; ne gagne pas depuis la publication de l'étude ; perd sur BTC ; perd sur ETH",
+    "metriques_finales": {
+      "trades": 787,
+      "net_par_trade_pct": -1.764,
+      "gagnants_pct": 24.0,
+      "p": 1.0,
+      "p_corrigee": 1.0,
+      "net_apres_publication_pct": -1.651,
+      "net_BTC_pct": -1.729,
+      "net_ETH_pct": -1.785,
+      "info_hasard_battu_pct": 3.2,
+      "info_net_frais_0.4%": -0.975,
+      "info_net_frais_0.1%": -0.379,
+      "info_net_frais_0.0%": -0.18,
+      "info_par_an": {
+        "2021": [
+          125,
+          -1.847
+        ],
+        "2022": [
+          179,
+          -2.01
+        ],
+        "2023": [
+          159,
+          -1.178
+        ],
+        "2024": [
+          123,
+          -1.54
+        ],
+        "2025": [
+          76,
+          -2.155
+        ],
+        "2026": [
+          125,
+          -2.057
+        ]
+      },
+      "echecs": [
+        "perd 1.764 % par trade après frais",
+        "p = 1.0, requis moins de 0.05",
+        "ne gagne pas depuis la publication de l'étude",
+        "perd sur BTC",
+        "perd sur ETH"
+      ]
+    },
+    "date_enterrement": "2026-12-29T22:50:37.622392+00:00"
   }
 ]

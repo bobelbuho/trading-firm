@@ -1,0 +1,21 @@
+Hypothèse enregistrée, critères figés.
+  BTC : 53213 heures, 19 manquantes, empreinte fecd14e20ad6
+  ETH : 53213 heures, 19 manquantes, empreinte 94481f8dbc4a
+  BTC : ouverture, haut, bas, clôture gardés, empreinte 077ff4f87706
+  ETH : ouverture, haut, bas, clôture gardés, empreinte e8a36b2ad1d0
+
+trades : 787
+net_par_trade_pct : -1.764
+gagnants_pct : 24.0
+p : 1.0
+p_corrigee : 1.0
+net_apres_publication_pct : -1.651
+net_BTC_pct : -1.729
+net_ETH_pct : -1.785
+info_hasard_battu_pct : 3.2
+info_net_frais_0.4% : -0.975
+info_net_frais_0.1% : -0.379
+info_net_frais_0.0% : -0.18
+info_par_an : {2021: [125, -1.847], 2022: [179, -2.01], 2023: [159, -1.178], 2024: [123, -1.54], 2025: [76, -2.155], 2026: [125, -2.057]}
+
+VERDICT : REJETÉE — perd 1.764 % par trade après frais ; p = 1.0, requis moins de 0.05 ; ne gagne pas depuis la publication de l'étude ; perd sur BTC ; perd sur ETH

@@ -177,5 +177,21 @@
     "donnees_test": "Yahoo, 9 cryptos parmi les 10 plus grosses au 31/12/2017 (sans BTC, déjà vu), 01/01/2023 au 26/12/2026. Neuf pour nous sur 48 mois, mais seuls les 20 mois depuis mai 2025 sont postérieurs à l'étude copiée.",
     "date_creation": "2026-12-27T18:27:36.669401+00:00",
     "statut": "REJETEE"
+  },
+  {
+    "id": "rebond_horaire_v2",
+    "nom": "Rebond après une chute horaire de plus de 3 écarts, bitcoin et éther, 24 h au plus",
+    "raison": "Les ventes forcées (positions à levier liquidées) font tomber le prix trop bas ; celui qui achète est payé pour ce service.",
+    "prediction": "Achetée une heure de chute, la monnaie remonte assez en 24 h pour payer 1,6 % de frais.",
+    "criteres_echec": {
+      "trades_min": 100,
+      "net_par_trade_min": 0.0,
+      "p_max": 0.05,
+      "net_apres_publication_min": 0.0,
+      "chaque_monnaie": "net positif"
+    },
+    "donnees_test": "Binance, BTCUSDT et ETHUSDT heure par heure, 01/01/2021 au 28/12/2026, SANS les achats de bitcoin du 01/07/2024 au 31/08/2026. Déjà vus avant : bitcoin horaire sur 730 jours (Turtle Soup, 08/2026) et en 5 minutes sur 60 jours (cointégration, 07/2026), tous deux dans la partie exclue ; éther journalier jusqu'à fin 2022 avec « acheter après un choc de baisse » (analyse du 27/12/2026) ; bitcoin et éther journaliers avec des règles de tendance.",
+    "date_creation": "2026-12-29T22:45:48.929316+00:00",
+    "statut": "REJETEE"
   }
 ]
