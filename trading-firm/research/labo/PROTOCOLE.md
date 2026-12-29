@@ -314,3 +314,19 @@ VALIDÉE = démo seulement, après relecture du Contrôle. REJETÉE = la règle 
 - 2021-2022 peut faire partie de la période des études lues ; seul 2023-2026 est sûrement postérieur à leur publication.
 - Binance en USDT remplace Kraken en euros. Frais de 1,6 % l'aller-retour : l'échec est l'issue la plus probable.
 - Contrôle au hasard pur : 0 réussite sur 40 tirages inventés.
+
+---
+
+# Usine à tri — figée le 29/12/2026 AVANT le premier passage (demande de Bob : au moins 20 stratégies essayées par jour)
+
+**But : aller vite sur le TRI, sans toucher à la preuve.** Code : `societe/robot/usine.py`. 131 stratégies de 18 familles au départ.
+- **Prix de tri** : Binance, heure par heure, BTC, ETH, XRP, LTC, ADA, du 01/07/2018 au 31/12/2020. 2021 et la suite ne sont pas téléchargés par l'usine.
+- **Candidate** si TOUT est vrai : 50 trades ; net positif sur chaque moitié (07/2018-09/2019 et 10/2019-12/2020) ; p < 0,01 pour le gain
+  au-dessus de la même exposition constante. Frais 0,82 % par ordre.
+- **Au hasard, environ 1 stratégie sur 100 peut passer ce tri** : une candidate n'est PAS une stratégie validée, ni « gagnante ».
+- **Ensuite** : au plus une candidate par semaine va à l'épreuve unique sur 2021 et après, avec règle et critères figés et relecture du Contrôle.
+  Si plusieurs, la plus petite p passe d'abord. La p de l'épreuve est corrigée pour toutes les épreuves ouvertes sur cette période.
+- **Compteur séparé** : `resultats/usine.csv` garde chaque essai, raté compris. Un essai ne se refait pas et ne s'efface pas.
+- **Ajouter des idées** : nouvelles familles ou réglages dans `CATALOGUE`, avant de voir leur résultat. Changer un critère de tri est interdit.
+- **Limites** : 5 monnaies encore connues aujourd'hui (biais favorable) ; forte hausse fin 2020 ; achat seulement.
+  Les tendances crypto de 20 à 360 jours restent exclues, déjà rejetées.

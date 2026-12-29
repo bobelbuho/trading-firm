@@ -1,0 +1,258 @@
+"""
+Usine à tri : essaie toutes les stratégies du catalogue sur d'ANCIENS prix (07/2018 à 12/2020), sur le PC, sans clic.
+
+C'est un tri, jamais une validation. 2021 et la suite ne sont NI téléchargés NI lus ici : ils servent à l'épreuve finale,
+une seule candidate par semaine, après relecture du Contrôle. Chaque essai est compté dans resultats/usine.csv,
+raté compris, et n'est jamais refait. Achat seulement, sans levier, frais du petit compte. Aucun ordre.
+"""
+
+import csv
+import json
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+from math import erfc
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent.parent
+VIVANT, COPIE = RACINE / "journal" / "robot", RACINE / "resultats"
+API = "https://data-api.binance.vision/api/v3/klines"
+MONNAIES = ("BTC", "ETH", "XRP", "LTC", "ADA")
+CHARGE, DEBUT, MILIEU, FIN = "2018-05-01", "2018-07-01", "2019-10-01", "2021-01-01"     # FIN exclue
+COUT = 0.0082                   # par ordre : 0,80 % de frais et 0,02 % d'écart
+PAR_TOUR = 60                   # Windows arrête un tour après 5 minutes
+TRADES_MIN, P_MAX = 50, 0.01
+CHAMPS = ["essai", "date", "id", "trades", "investi_pct", "sans_frais_an_pct", "net_an_pct", "net_1re_moitie_pct",
+          "net_2e_moitie_pct", "p", "avis"]
+
+
+# ---------- Familles : décision à la clôture i, avec les prix jusqu'à i seulement ----------
+def _np():
+    import numpy as np
+    import pandas as pd
+    return np, pd
+
+
+def tenir(entree, sortie):
+    """1 dès une entrée, 0 dès une sortie (la sortie gagne si les deux arrivent ensemble)."""
+    np, pd = _np()
+    x = np.where(sortie, 0.0, np.where(entree, 1.0, np.nan))
+    return pd.Series(x).ffill().fillna(0).to_numpy()
+
+
+def garder(entree, heures):
+    np, pd = _np()
+    return pd.Series(np.asarray(entree, float)).rolling(heures, min_periods=1).max().to_numpy()
+
+
+def rsi(c, n):
+    d = c.diff()
+    h, b = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean(), (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 * h / (h + b)
+
+
+def ecarts(c, n=168):
+    r = c.pct_change()
+    return r / r.rolling(n).std().shift(1)
+
+
+def elan(d, n, seuil):
+    return d.c.pct_change(n) > seuil / 100
+
+
+def moyennes(d, a, b):
+    return d.c.rolling(a).mean() > d.c.rolling(b).mean()
+
+
+def cassure(d, n, m):
+    return tenir(d.c > d.h.rolling(n).max().shift(1), d.c < d.l.rolling(m).min().shift(1))
+
+
+def survente(d, n, bas, haut):
+    r = rsi(d.c, n)
+    return tenir(r < bas, r > haut)
+
+
+def bande_basse(d, n, k):
+    m, s = d.c.rolling(n).mean(), d.c.rolling(n).std()
+    return tenir(d.c < m - k * s, d.c >= m)
+
+
+def bande_haute(d, n, k):
+    m, s = d.c.rolling(n).mean(), d.c.rolling(n).std()
+    return tenir(d.c > m + k * s, d.c <= m)
+
+
+def hausse_brutale(d, k, heures):
+    return garder(ecarts(d.c) > k, heures)
+
+
+def heures_du_jour(d, debut, duree):
+    # La position voulue à la clôture i vaut pour l'heure i+1, connue d'avance.
+    return ((d.index.hour + 1 - debut) % 24) < duree
+
+
+def jour_de_semaine(d, jour):
+    _, pd = _np()
+    return (d.index + pd.Timedelta(hours=1)).dayofweek == jour
+
+
+def volume_et_hausse(d, k, heures):
+    return garder((d.v > k * d.v.rolling(168).mean().shift(1)) & (d.c > d.o), heures)
+
+
+def volume_et_baisse(d, k, heures):
+    return garder((d.v > k * d.v.rolling(168).mean().shift(1)) & (d.c < d.o), heures)
+
+
+def calme_puis_cassure(d, n, heures):
+    large = (d.h.rolling(n).max() - d.l.rolling(n).min()) / d.c
+    return garder((large.shift(1) < large.shift(1).rolling(720).quantile(0.2)) & (d.c > d.h.rolling(n).max().shift(1)), heures)
+
+
+def creux_en_hausse(d, long, n, bas):
+    r, m = rsi(d.c, n), d.c.rolling(long).mean()
+    return tenir((d.c > m) & (r < bas), (r > 55) | (d.c < m))
+
+
+def baisses_de_suite(d, n, heures):
+    return garder((d.c < d.c.shift(1)).rolling(n).sum() == n, heures)
+
+
+def macd(d, a, b, s):
+    x = d.c.ewm(span=a, adjust=False).mean() - d.c.ewm(span=b, adjust=False).mean()
+    return x > x.ewm(span=s, adjust=False).mean()
+
+
+def meche_basse(d, k, heures):
+    corps = (d.c - d.o).abs()
+    bas = d[["o", "c"]].min(axis=1) - d.l
+    return garder((bas > k * corps) & (bas / d.c > 2 * d.c.pct_change().rolling(168).std().shift(1)), heures)
+
+
+# Tendances de 10 jours au plus : les tendances de 20 à 360 jours en crypto sont déjà REJETÉES (tendance_crypto_v2).
+CATALOGUE = [(elan, (n, s)) for n in (6, 12, 24, 72, 168) for s in (0, 2, 5)]
+CATALOGUE += [(moyennes, x) for x in ((6, 24), (12, 48), (24, 72), (24, 120), (48, 168), (72, 240))]
+CATALOGUE += [(cassure, x) for x in ((12, 6), (24, 12), (48, 24), (72, 24), (120, 48), (168, 72), (240, 120))]
+CATALOGUE += [(survente, (n, b, h)) for n in (6, 14, 24) for b in (15, 25, 30) for h in (50, 65)]
+CATALOGUE += [(bande_basse, (n, k)) for n in (24, 72, 168) for k in (2, 2.5, 3)]
+CATALOGUE += [(bande_haute, (n, k)) for n in (24, 72, 168) for k in (1, 2, 3)]
+CATALOGUE += [(hausse_brutale, (k, h)) for k in (2, 3, 4) for h in (6, 24, 72)]
+CATALOGUE += [(heures_du_jour, (d, n)) for d in (0, 4, 8, 12, 16, 20) for n in (6, 12)]
+CATALOGUE += [(jour_de_semaine, (j,)) for j in range(7)]
+CATALOGUE += [(f, (k, h)) for f in (volume_et_hausse, volume_et_baisse) for k in (3, 6) for h in (6, 24, 72)]
+CATALOGUE += [(calme_puis_cassure, (n, h)) for n in (12, 24, 72) for h in (24, 72)]
+CATALOGUE += [(creux_en_hausse, (m, 14, b)) for m in (72, 168, 240) for b in (30, 40)]
+CATALOGUE += [(baisses_de_suite, (n, h)) for n in (4, 6, 8) for h in (6, 24)]
+CATALOGUE += [(macd, x) for x in ((12, 26, 9), (24, 52, 18), (48, 104, 36))]
+CATALOGUE += [(meche_basse, (k, h)) for k in (2, 4) for h in (6, 24, 72)]
+
+
+def nom(f, p) -> str:
+    return f.__name__ + "_" + "_".join(str(x) for x in p)
+
+
+# ---------- Mesure ----------
+def essayer(f, p, prix: dict) -> dict:
+    np, pd = _np()
+    net, brut, ecart, trades, investi = [], [], [], 0, []
+    for d in prix.values():
+        voulu = np.nan_to_num(np.asarray(f(d, *p), float))
+        pos = np.r_[0.0, voulu[:-1]]                          # décidé à la clôture, tenu dès l'ouverture suivante
+        o = d.o.to_numpy()
+        r = np.r_[o[1:] / o[:-1] - 1, 0.0]
+        garde = d.index >= DEBUT
+        pos = np.where(garde, pos, 0.0)
+        ordres = np.abs(np.diff(pos, prepend=0.0))
+        g = pos * r
+        n = g - ordres * COUT
+        trades += int(((np.diff(pos, prepend=0.0)) > 0).sum())
+        investi.append(pos[garde].mean())
+        for liste, x in ((net, n), (brut, g), (ecart, n - investi[-1] * r)):
+            liste.append(pd.Series(x[garde], index=d.index[garde]))
+    net, brut, ecart = (pd.concat(x, axis=1).mean(axis=1) for x in (net, brut, ecart))
+    annees = len(net) / 8766
+    s = ecart.resample("W").sum()
+    t = s.mean() / s.std() * len(s) ** 0.5 if s.std() > 0 else 0.0
+    m1, m2 = net[:pd.Timestamp(MILIEU) - pd.Timedelta(hours=1)].sum(), net[MILIEU:].sum()
+    p_val = 0.5 * erfc(t / 2 ** 0.5)
+    ok = trades >= TRADES_MIN and m1 > 0 and m2 > 0 and p_val < P_MAX
+    avis = ("CANDIDATE à l'épreuve" if ok else "trop peu de trades" if trades < TRADES_MIN else
+            "perd même sans frais" if brut.sum() <= 0 else "les frais mangent le gain" if net.sum() <= 0 else
+            "gagne sur une moitié seulement" if min(m1, m2) <= 0 else "gain explicable par le marché ou la chance")
+    pc = lambda x: round(float(x) * 100, 1)
+    return {"id": nom(f, p), "trades": trades, "investi_pct": pc(np.mean(investi)), "sans_frais_an_pct": pc(brut.sum() / annees),
+            "net_an_pct": pc(net.sum() / annees), "net_1re_moitie_pct": pc(m1), "net_2e_moitie_pct": pc(m2),
+            "p": round(p_val, 5), "avis": avis}
+
+
+# ---------- Prix et fichiers ----------
+def lire_url(url: str):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "bacame"}), timeout=30) as r:
+        return json.loads(r.read())
+
+
+def charger(lire=lire_url) -> dict:
+    """Téléchargés une fois, gardés sur le PC. Aucune heure de 2021 ou après n'est demandée."""
+    _, pd = _np()
+    ms = lambda j: int(pd.Timestamp(j).timestamp() * 1000)
+    prix, heures = {}, pd.date_range(CHARGE, FIN, freq="h", inclusive="left")
+    for m in MONNAIES:
+        chemin = VIVANT / "prix_tri" / f"{m}.csv"
+        if not chemin.exists():
+            lignes, debut = {}, ms(CHARGE)
+            while debut < ms(FIN):
+                lot = lire(f"{API}?symbol={m}USDT&interval=1h&limit=1000&startTime={debut}&endTime={ms(FIN) - 1}")
+                if not lot:
+                    break
+                lignes |= {x[0]: [float(v) for v in x[1:6]] for x in lot if x[0] < ms(FIN)}
+                debut = lot[-1][0] + 3_600_000
+            if len(lignes) < 0.99 * len(heures):
+                raise OSError(f"{m} : {len(lignes)} heures sur {len(heures)}")
+            chemin.parent.mkdir(parents=True, exist_ok=True)
+            tmp = chemin.with_suffix(".tmp")
+            pd.DataFrame.from_dict(lignes, orient="index", columns=list("ohlcv")).to_csv(tmp)
+            tmp.replace(chemin)
+        d = pd.read_csv(chemin, index_col=0)
+        d.index = pd.to_datetime(d.index, unit="ms")
+        d = d.sort_index().reindex(heures)
+        c = d.c.ffill()
+        prix[m] = d.assign(c=c, o=d.o.fillna(c), h=d.h.fillna(c), l=d.l.fillna(c), v=d.v.fillna(0))
+    return prix
+
+
+def tour(lire=lire_url) -> str:
+    fichier = VIVANT / "usine.csv"
+    faits = list(csv.DictReader(fichier.open(encoding="utf-8", newline=""))) if fichier.exists() else []
+    connus = {x["id"] for x in faits}
+    reste = [(f, p) for f, p in CATALOGUE if nom(f, p) not in connus][:PAR_TOUR]
+    if not reste:
+        return "catalogue fini"
+    prix = charger(lire)
+    jour, neufs = datetime.now(timezone.utc).date().isoformat(), []
+    for i, (f, p) in enumerate(reste, len(faits) + 1):
+        neufs.append({"essai": i, "date": jour} | essayer(f, p, prix))
+    with fichier.open("a", encoding="utf-8", newline="") as sortie:
+        w = csv.DictWriter(sortie, CHAMPS)
+        if not faits:
+            w.writeheader()
+        w.writerows(neufs)
+    COPIE.mkdir(exist_ok=True)
+    (COPIE / "usine.csv").write_text(fichier.read_text(encoding="utf-8"), encoding="utf-8")
+    return f"{len(neufs)} stratégies essayées"
+
+
+def sans_risque() -> None:
+    """Une panne ici ne gêne jamais le robot. Après une panne, nouvel essai une heure plus tard."""
+    if sys.platform != "win32":
+        return
+    panne = VIVANT / "usine_erreur.txt"
+    if panne.exists() and time.time() - panne.stat().st_mtime < 3600:
+        return
+    try:
+        tour()
+        panne.unlink(missing_ok=True)
+    except Exception as e:
+        VIVANT.mkdir(parents=True, exist_ok=True)
+        panne.write_text(f"{time.ctime()} {type(e).__name__} {e}", encoding="utf-8")
