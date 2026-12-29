@@ -291,3 +291,26 @@ Plus d'achat après −3 % dans la journée ; tout est vendu à −20 % ; pause 
 **Jugement automatisé (29/12/2026, 23 h, avant lecture de tout résultat).** Le robot calcule lui-même le gain par trade avant et après frais,
 et donne un avis. Une exigence de plus que ci-dessus, aucune de moins : solidité t d'au moins 2 pour devenir candidate à l'épreuve.
 L'avis « gagne avant frais, perd après » n'autorise qu'une chose : essayer une exécution moins chère, sous un nouveau nom.
+
+---
+
+# Vague 6 — la règle `rebond_v1` du robot, sur prix horaires passés, figée le 29/12/2026 AVANT d'avoir vu ces prix
+
+Hypothèse `rebond_horaire_v1`, essai n° 27 (déjà compté avec le robot). **Seule nouvelle hypothèse de la semaine du 28/12/2026.**
+But : une première réponse en un soir au lieu de 90 jours. Script : `research/validate_rebond_horaire.py`, passé une seule fois, sur le PC.
+
+**Règle** : celle du robot, sans aucun réglage (un test vérifie que le signal, le stop et la durée sont identiques). Heure en baisse de plus
+de 3 écarts des 168 heures d'avant ; achat à l'ouverture suivante ; stop à 5 écarts ; sortie après 24 h ; une position à la fois par monnaie.
+**Prix** : Binance, BTCUSDT et ETHUSDT heure par heure, 01/01/2021 au 28/12/2026. Plus de 0,5 % d'heures absentes annule l'épreuve.
+**Frais** : 0,80 % par ordre plus 0,02 % d'écart. Un stop sauté est payé au prix d'ouverture, plus bas.
+
+**Réussite si TOUT est vrai** : au moins 100 trades ; gain net moyen par trade positif ; p < 0,05 (semaines entières tirées ensemble) ;
+bat au moins 95 % de 1 000 tirages d'entrées au hasard ; net positif depuis 2023, après la publication de l'étude ; net positif sur chaque monnaie.
+PROUVÉE seulement si en plus p corrigée (27 essais) < 0,05. Les lignes « info » ne comptent pas dans le verdict.
+VALIDÉE = démo seulement, après relecture du Contrôle. REJETÉE = la règle s'arrête aussi dans le robot, on ne la repêche pas.
+
+**Limites connues d'avance**
+- Les prix JOURNALIERS du bitcoin (tendance, 08/2026) et de l'éther (`tendance_crypto_v2`) ont déjà servi. Règle et pas de temps différents, mais ce n'est pas du neuf complet.
+- 2021-2022 peut faire partie de la période des études lues ; seul 2023-2026 est sûrement postérieur à leur publication.
+- Binance en USDT remplace Kraken en euros. Frais de 1,6 % l'aller-retour : l'échec est l'issue la plus probable.
+- Contrôle au hasard pur : 0 réussite sur 40 tirages inventés.
