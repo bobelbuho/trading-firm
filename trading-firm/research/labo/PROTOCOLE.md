@@ -330,3 +330,17 @@ VALIDÉE = démo seulement, après relecture du Contrôle. REJETÉE = la règle 
 - **Ajouter des idées** : nouvelles familles ou réglages dans `CATALOGUE`, avant de voir leur résultat. Changer un critère de tri est interdit.
 - **Limites** : 5 monnaies encore connues aujourd'hui (biais favorable) ; forte hausse fin 2020 ; achat seulement.
   Les tendances crypto de 20 à 360 jours restent exclues, déjà rejetées.
+
+---
+
+# Vague 6 bis — `rebond_horaire_v2`, corrigée le 29/12/2026 après l'objection du Contrôle, AVANT lecture de tout prix de l'épreuve
+
+`rebond_horaire_v1` est ABANDONNÉE sans avoir été passée : ne jamais l'inscrire. L'objection est acceptée : j'avais écrit « règle fixée sans voir
+ces prix horaires » alors que le bitcoin horaire de 08/2024 à 08/2026 avait servi à Turtle Soup. C'est toujours l'hypothèse de la semaine du 28/12.
+- **Exclus** : les achats de bitcoin du 01/07/2024 au 31/08/2026 (Turtle Soup horaire, cointégration en 5 minutes).
+- **Déclaré** : éther journalier jusqu'à fin 2022 avec une règle « acheter après un choc de baisse » (analyse des 22 marchés, ses 1 430 essais).
+- **28 essais**, `cassure_v1` comprise.
+- **« Bat 95 % du hasard » n'est plus un critère**, seulement une information : le Contrôle a mesuré qu'il laissait passer 54 % du hasard pur. Tous les autres critères restent.
+- Les quatre prix sont gardés dans `resultats/prix_horaires_*.csv.gz` avec leur empreinte.
+- **Réserve** : le robot passe toutes les 5 minutes et fera sans doute un peu moins bien que l'épreuve.
+- Rien d'autre ne change : règle, frais, période, seuils.

@@ -154,3 +154,12 @@ def test_jugement_automatique(bruts, jours, avis):
 def test_jugement_pas_mieux_que_le_hasard():
     o = ventes("rebond_v1", [3.0, 4.0] * 15) + ventes("hasard", [5.0, 6.0] * 15)
     assert "hasard" in rf.bilan(o, T0.isoformat(), T0 + timedelta(days=90))["rebond_v1"]["avis"]
+
+
+def test_temps_sans_surveillance():
+    b = marche(bougies(calme(), T0))
+    t = T0 + timedelta(days=10)
+    e = rf.neuf(t)
+    for m in (0, 5, 65, 70):
+        rf.tour(e, b, t + timedelta(minutes=m))
+    assert rf.resume(e, b, t)["minutes_sans_surveillance"] == 60

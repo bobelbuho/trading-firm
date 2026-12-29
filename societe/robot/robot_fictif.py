@@ -132,6 +132,11 @@ def tour(etat: dict, marche: dict, maintenant: datetime) -> list[dict]:
     """Un tour complet : sorties d'abord, sécurités ensuite, achats en dernier."""
     ordres = []
     etat["tours"] += 1
+    if etat.get("dernier"):         # plus de 15 minutes sans tour : PC éteint ou en veille, les stops n'étaient pas surveillés
+        trou = (maintenant - datetime.fromisoformat(etat["dernier"])).total_seconds() / 60
+        if trou > 15:
+            etat["minutes_sans_surveillance"] = etat.get("minutes_sans_surveillance", 0) + round(trou)
+    etat["dernier"] = maintenant.isoformat()
     if etat["jour"] != maintenant.date().isoformat():
         etat["jour"], etat["valeur_debut_jour"] = maintenant.date().isoformat(), total(etat, marche)
 
@@ -256,7 +261,7 @@ def resume(etat: dict, marche: dict, maintenant: datetime) -> dict:
                        "positions": {m: round(q["cout"], 2) for m, q in p["positions"].items()}, "pause": p["pause"]}
     t, depart = total(etat, marche), POCHE * len(STRATEGIES)
     return {"argent_reel": False, "debut": etat["debut"], "dernier_tour": maintenant.isoformat(timespec="minutes"),
-            "tours": etat["tours"], "portefeuille": round(t, 2), "gain_net_pct": round((t / depart - 1) * 100, 2),
+            "tours": etat["tours"], "minutes_sans_surveillance": etat.get("minutes_sans_surveillance", 0), "portefeuille": round(t, 2), "gain_net_pct": round((t / depart - 1) * 100, 2),
             "arret": etat["arret"], "derniere_erreur": etat["derniere_erreur"], "poches": lignes}
 
 
