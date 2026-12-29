@@ -230,3 +230,39 @@ Calcul fait APRÈS avoir vu le résultat, 2021 à 2026 ensemble : 49,5 €/an, m
 
 Séries lues (Alpha Vantage, historique entier reçu, donc déjà vues y compris 2023-2026) : AAD.DEX, ELG.DEX, G24.DEX, OSP2.DEX, B8A.DEX, DAR.DEX,
 KSW.FRK, ABX.DEX. Total : 26 essais comptés, plus les 1 430 de l'analyse des marchés.
+
+---
+
+# Correction du 29/12/2026 — offres allemandes 2021-2023 (exigée par le Contrôle, l'ancien résultat reste écrit plus haut)
+
+**À citer désormais : 29,8 €/an pour 30 requis, dont 11,8 sans la hausse de prix d'Elmos. Classée DE JUSTESSE. Ne plus citer 23,0.**
+- **La liste n'était pas « systématique »** : elle oubliait SGT German Private Equity (10/2022, priorité jusqu'à 100 actions, achat 1,75,
+  payé 2,00, gain 20,25 €) et Rocket Internet (02/2022, aucune priorité trouvée). D'autres oublis sont possibles.
+- **SVB 2021** : cours trouvé, 119,00 le 14/05/2021. Avec 1 % d'écart, pas d'achat : 0 €, et non les 11,2 € espérés.
+- Autres lectures corrigées : 24,4 avec 3 % d'écart ; 6,7 sans la meilleure offre.
+- Séries de plus déjà vues : SVE.DEX et SGF.FRK. Total inchangé : 26 essais, plus les 1 430.
+
+**Dernier essai de lecture (Scout24 et KST) : aucun des deux documents d'offre n'a été trouvé. La piste reste classée.**
+- **KST 2022 — fait contraire, à ne pas cacher** : tous les petits actionnaires ONT été servis en entier. Mais ce fut parce qu'un gros
+  actionnaire (Q-Soft) a retiré 45 560 actions après coup. Aucune priorité n'est mentionnée dans les annonces lues.
+  La règle ne compte que les offres dont le DOCUMENT donne la priorité : KST compte donc 0. Si on la comptait (5,48 €), on aurait 31,6 €/an.
+- **Scout24 2021** : il fallait 7 droits de vente pour vendre 1 action. Avec 650 €, soit 9 actions, on n'en vend qu'une sans acheter d'autres droits.
+  Les 24,00 € du plafond supposaient de tout vendre : ils ne sont pas atteignables ainsi.
+- Il reste un seul point ouvert, le cours d'Hövelrat. Passer 30 € rouvrirait l'étude, ce ne serait pas une preuve.
+
+---
+
+# Décisions de tri du 29/12/2026 — aucun prix de marché lu, aucun essai de plus
+
+**Tendance lente sur 13 marchés : CLASSÉE pour 650 €.**
+- En ETF au comptant, on ne peut pas vendre à découvert : la moitié de la règle disparaît (9 devises et 2 pétroles sur 13 marchés).
+- Ordres par an, comptés sur des marchés inventés (`ordres_tendance_lente.py`, hasard pur ; de vraies tendances en feraient sans doute moins) :
+  règle complète, revue tous les 5 jours : 95 ; achat seulement, revue mensuelle : 24, dont 12 ventes.
+- Au moins cher (achats programmés gratuits, 1 € par vente) : 12 €/an de frais fixes, soit 1,9 % de 650 €.
+  La règle COMPLÈTE rapportait environ 18 €/an au rythme 2013-2022, son meilleur, et rien ne dit que l'achat seul en garde autant. Écarts de prix non comptés.
+- Réduire à quelques fonds redonne H1 ou `rotation_versements_v1`, déjà rejetées.
+- À rouvrir seulement avec environ 5 000 € au comptant (frais fixes à 0,24 %/an) ou 15 000 € en CFD. Ses 1 430 essais restent à déclarer.
+
+**H11 (S&P 500 seulement si VIX < VIX3M) : CLASSÉE sans test.** Une étude de 2019 (Fassas et Hourvouliades, 2010-2017) trouve l'inverse :
+quand la courbe est inversée, les gains suivants du S&P 500 sont plutôt PLUS hauts. H11 vendrait donc au mauvais moment.
+Limites : une seule étude, sans test hors échantillon, lue par un outil qui résume ; elle porte sur les contrats VIX, pas sur l'indice VIX3M.
