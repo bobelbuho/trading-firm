@@ -39,7 +39,11 @@ def lancer(commande: list[str], dossier: Path = RACINE, minutes: int = 20) -> tu
 def fin(texte: str, taille: int = 400) -> str:
     """Les dernières lignes, sans le chemin personnel : le dépôt est public."""
     texte = re.sub(r"//[^/@\s]+@", "//", texte)      # aucun identifiant dans une adresse
-    return texte.replace(str(RACINE), "<projet>").replace(str(Path.home()), "<perso>")[-taille:]
+    for chemin, nom in ((str(RACINE), "<projet>"), (str(Path.home()), "<perso>")):
+        # Le même dossier peut s'écrire C:\\Users, C:\\\\Users (message Python) ou C:/Users, en majuscules ou non.
+        motif = r"[\\/]+".join(re.escape(m) for m in re.split(r"[\\/]+", chemin) if m)
+        texte = re.sub(r"[\\/]*" + motif, nom, texte, flags=re.IGNORECASE) if motif else texte
+    return texte[-taille:]
 
 
 def statuts() -> dict[str, str]:

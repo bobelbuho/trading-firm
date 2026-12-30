@@ -13,6 +13,7 @@ import sys
 SENSIBLES = (
     ".env", ".github/", ".gitignore",
     "societe/porte.py", "societe/journee.py", "societe/journee.bat", "societe/installer.bat",
+    "societe/robot/mise_a_jour.py", "societe/robot/installer-robot.bat",
     "societe/requirements-pc.txt", "societe/outils-approuves.txt",
     "trading-firm/config/settings.py", "trading-firm/config/strategy.py",
     "trading-firm/core/risk_logic.py", "trading-firm/core/lot_sizing.py",
