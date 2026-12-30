@@ -355,3 +355,66 @@ On ne la repêche pas. La poche `rebond_v1` du robot n'achète plus ; elle reste
 
 **Usine, 131 stratégies sur 07/2018-12/2020 : 0 candidate.** Les frais mangent le gain de 80, 32 perdent même sans frais, 5 ne gagnent que sur
 une moitié, 9 gagnent sans se distinguer du marché ou de la chance, 5 font trop peu de trades. Ces 9 ne sont PAS des candidates : pas d'épreuve.
+
+---
+
+# Usine : réponse aux points 1, 2 et 5 du Contrôle — écrite le 30/12/2026, AVANT toute épreuve d'une candidate
+
+**Point 5, corrigé** : le catalogue du 29/12 a 16 familles, pas 18. Les 131 stratégies ne changent pas.
+
+**Point 1 : « 2021 et après » n'est pas entièrement neuf.** Prix déjà lus par une règle :
+| Prix | Lus par |
+|---|---|
+| Bitcoin journalier, tout | `btc_momentum_ma_cross` (tendance), Turtle Soup (faux plongeon) |
+| Bitcoin horaire, environ 08/2024 à 08/2026 | Turtle Soup |
+| Bitcoin et éther horaires, 01/2021 à 28/12/2026 | `rebond_horaire_v2` (achat après une chute) |
+| Éther, XRP, LTC, ADA journaliers, 2023 à 26/12/2026 | `tendance_crypto_v2` (tendance) |
+| Éther, XRP, LTC, ADA journaliers, jusqu'à fin 2022 | analyse des 22 marchés (séries, tendance, cassures, excès, chocs, calendrier) |
+
+Règle pour toute épreuve d'une candidate : les prix déjà lus par une règle de la MÊME famille sont exclus, les autres sont déclarés. Donc :
+- **Tendance et cassure** (`elan`, `moyennes`, `cassure`, `bande_haute`, `macd`, `hausse_brutale`, `volume_et_hausse`, `calme_puis_cassure`) :
+  il ne reste presque rien de neuf. Une candidate de ces familles ne pourra être prouvée que par un suivi en direct.
+- **Achat après une chute** (`survente`, `bande_basse`, `baisses_de_suite`, `meche_basse`, `volume_et_baisse`, `creux_en_hausse`) :
+  seulement XRP, LTC et ADA à partir de 2023.
+- **Calendrier** (`heures_du_jour`, `jour_de_semaine`) : quatre monnaies exclues jusqu'à fin 2022.
+- **Usage et `suiveuse`** (vague ci-dessous) : aucune règle de cette sorte trouvée dans le dépôt. Prix à déclarer, pas exclus.
+
+**Point 2 : correction de la p.** On multiplie par le compteur ordinaire du projet (28 au 30/12/2026, toutes épreuves comprises), plus 1 pour chaque
+épreuve d'une candidate déjà passée ou prévue, celle-ci comprise. Les 1 430 essais s'ajoutent si la famille vient de l'analyse des marchés.
+Le nombre d'essais de l'usine est affiché à côté : il a servi à choisir, sur d'autres années.
+
+---
+
+# Usine, vague du 30/12/2026 — 20 stratégies à peu de trades, figées AVANT leur premier passage
+
+**Pourquoi** : la vague du 29/12 perdait par les frais. Ici, une seule décision par semaine (dimanche, 23 h UTC). Critères de tri inchangés.
+| Famille | Achat pour la semaine si | Réglages | Étude |
+|---|---|---|---|
+| `adresses` | les adresses actives (moyenne 7 j) ont grandi de plus de 0 ou 10 % | sur 7, 28 j | Cong et al. ; Shelton 2024 |
+| `detenteurs` | les adresses qui possèdent la monnaie grandissent plus vite que leur médiane | 7, 28 j ; médiane 90, 180 j | Cong et al. |
+| `valeur` | adresses actives / valeur totale : au-dessus de 50 ou 70 % de son passé | 90, 180 j | Management Science 2024.05875 |
+| `usage_devant_prix` | les adresses actives grandissent plus vite que le prix | 28, 56 j | même idée, règle à nous |
+| `suiveuse` | les 4 autres montent de plus de 0 ou 5 %, et celle-ci est en retard | 24, 72, 168 h | Guo et al. 2024 |
+
+**Pourquoi quelqu'un paierait ce gain** : l'usage d'un réseau se lit lentement et demande un effort, le prix réagirait donc en retard.
+**Contre l'idée** : Shelton trouve que les adresses actives n'annoncent PAS mieux que la moyenne le mois suivant hors échantillon (117 mois, bitcoin).
+Cong et al. comparent des centaines de monnaies, acheteuses et vendeuses, sans compter de frais. Nous n'avons que 5 grosses monnaies, à l'achat.
+Ces études couvrent 2018-2020 : le tri n'est donc pas une preuve neuve, même réussi.
+
+**Données** : Coin Metrics, fichiers publics sur GitHub, sans clé. La lecture s'arrête à la première ligne de 2021. Le chiffre du jour J sert à partir de J+2.
+Regardé avant de figer : le nombre de jours présents et les dates, aucune valeur. Les chiffres sont ceux publiés aujourd'hui : une correction faite après coup ne se voit pas.
+**Limites** : licence CC BY-NC, donc non commerciale, à éclaircir avant tout argent réel. Série arrêtée au 23/05/2026 d'après le Contrôle :
+une épreuve s'arrêterait là, et un suivi en direct demanderait une autre source. Source en panne : les autres stratégies passent, celles-ci attendent.
+
+**Essai sur des mondes inventés** (`research/labo/puissance_usine.py`) :
+| Avantage ajouté à `adresses_28_0`, par semaine tenue | Mondes | Au moins une candidate | La bonne règle trouvée |
+|---|---|---|---|
+| aucun | 60 | 1 | 0 |
+| aucun, marché qui monte | 60 | 1 | 0 |
+| 1 % | 40 | 3 | 2 |
+| 2 % | 40 | 17 | 13 |
+| 3 % | 40 | 31 | 30 |
+| 4 % | 40 | 39 | 39 |
+
+Le tri ne voit donc bien que les gros avantages, 3 % par semaine ou plus. Zéro candidate ne prouvera pas que l'usage est inutile.
+Total de l'usine après ce passage : 151 essais, 21 familles. Compteur ordinaire inchangé : 28. **Aucune nouvelle hypothèse cette semaine.**

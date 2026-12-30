@@ -23,6 +23,17 @@ def marche(graine, rebond=0.0):
                          "v": rng.lognormal(0, 1, len(i))}, index=i)
 
 
+def activite(graine):
+    i = pd.date_range("2017-06-01", "2020-12-31")
+    rng = np.random.default_rng(100 + graine)
+    x = lambda s: np.exp(np.cumsum(rng.normal(0, s, len(i))))
+    return pd.DataFrame({"adr": 1e5 * x(0.05), "sol": 1e6 * x(0.002), "cap": 1e9 * x(0.04)}, index=i)
+
+
+def monde(rebond=0.0):
+    return usine.enrichir({m: marche(k, rebond) for k, m in enumerate("ABCDE")}, {m: activite(k) for k, m in enumerate("ABCDE")})
+
+
 def test_catalogue_sans_doublon():
     noms = [usine.nom(f, p) for f, p in usine.CATALOGUE]
     assert len(noms) == len(set(noms)) and len(noms) >= 100
@@ -30,10 +41,10 @@ def test_catalogue_sans_doublon():
 
 @pytest.mark.parametrize("f, p", {f: (f, p) for f, p in usine.CATALOGUE}.values(), ids=lambda x: getattr(x, "__name__", ""))
 def test_aucune_famille_ne_voit_le_futur(f, p):
-    d = marche(1).iloc[:3000]
+    d = monde()["B"].iloc[2000:8000]
     faux = d.copy()
-    faux.iloc[2000:] *= 3
-    a, b = np.asarray(f(d, *p), float)[:2000], np.asarray(f(faux, *p), float)[:2000]
+    faux.iloc[5000:] *= 3
+    a, b = np.asarray(f(d, *p), float)[:5000], np.asarray(f(faux, *p), float)[:5000]
     assert np.array_equal(a, b) and 0 <= a.min() and a.max() == 1
 
 
@@ -46,7 +57,7 @@ def test_comptes_exacts():
 
 
 def test_hasard_rejete_et_vrai_avantage_trouve():
-    faux = {m: marche(k) for k, m in enumerate("ABCDE")}
+    faux = monde()
     assert sum("CANDIDATE" in usine.essayer(f, p, faux)["avis"] for f, p in usine.CATALOGUE) <= 1
     vrai = {m: marche(k, 0.06) for k, m in enumerate("ABCDE")}
     assert "CANDIDATE" in usine.essayer(usine.hausse_brutale, (3, 24), vrai)["avis"]
@@ -74,3 +85,69 @@ def test_tour_compte_tout_ne_refait_rien_et_ne_demande_rien_apres_2020(tmp_path,
     (tmp_path / "v" / "usine.csv").unlink()                    # journal effacé : rien n'est refait ni perdu
     assert usine.tour(lire) == "catalogue fini"
     assert len((tmp_path / "v" / "usine.csv").read_text(encoding="utf-8").splitlines()) == 6
+
+
+def test_activite_connue_avec_un_jour_entier_de_retard():
+    prix, act = {m: marche(k) for k, m in enumerate("AB")}, {m: activite(k) for k, m in enumerate("AB")}
+    vrai = usine.enrichir(prix, act)["A"]
+    coupe = {m: a.copy() for m, a in act.items()}
+    for a in coupe.values():
+        a.loc["2019-06-10":] *= 7
+    faux = usine.enrichir(prix, coupe)["A"]
+    colonnes = [c for c in vrai if c[:4] in ("adr_", "sol_", "val_")]
+    pareil = (vrai[colonnes] == faux[colonnes]).all(axis=1)
+    assert len(colonnes) == 9 and vrai.loc[usine.DEBUT:, colonnes].notna().all().all()
+    assert pareil[usine.DEBUT:"2019-06-11 23:00"].all() and not pareil["2019-06-12 00:00"]
+
+
+def test_les_autres_ne_regardent_pas_le_futur():
+    prix = {m: marche(k) for k, m in enumerate("ABC")}
+    faux = {m: d.copy() for m, d in prix.items()}
+    for d in faux.values():
+        d.loc["2019-06-10":] *= 3
+    a, b = (usine.enrichir(x, None)["A"].autres_72[:"2019-06-09"] for x in (prix, faux))
+    assert a.equals(b)
+    attendu = np.mean([prix[m].c.pct_change(72)["2019-06-01 05:00"] for m in "BC"])
+    assert usine.enrichir(prix, None)["A"].autres_72["2019-06-01 05:00"] == pytest.approx(attendu)
+
+
+def test_une_decision_par_semaine():
+    m = monde()
+    for f, p in usine.CATALOGUE:
+        if f in usine.SUR_ACTIVITE or f is usine.suiveuse:
+            x = pd.Series(np.asarray(f(m["C"], *p), float), index=m["C"].index)
+            bouge = x.index[x.diff().fillna(0) != 0]
+            assert (len(bouge) > 5 or p[-1] == 5) and set(bouge.dayofweek) <= {6} and set(bouge.hour) <= {23}
+
+
+def source_activite(url, lues):
+    a = activite(len(url))
+    yield "time,AdrActCnt,AdrBalCnt,CapMrktCurUSD\n"
+    for j, x in zip(a.index.strftime("%Y-%m-%d"), a.to_numpy()):
+        yield f"{j},{x[0]},{x[1]},{x[2]}\n"
+    for j in ("2021-01-01", "2021-01-02"):
+        lues.append(j)
+        yield f"{j},1,1,1\n"
+
+
+def test_lecture_activite_arretee_en_2021(tmp_path, monkeypatch):
+    monkeypatch.setattr(usine, "VIVANT", tmp_path)
+    lues = []
+    r = usine.charger_activite(lambda u: source_activite(u, lues))
+    assert set(lues) == {"2021-01-01"} and all(str(a.index[-1].date()) == "2020-12-31" for a in r.values())
+    assert usine.charger_activite(None)["BTC"].equals(r["BTC"])            # gardé, pas redemandé
+
+
+def test_panne_activite_ne_bloque_pas_les_autres(tmp_path, monkeypatch):
+    monkeypatch.setattr(usine, "VIVANT", tmp_path / "v")
+    monkeypatch.setattr(usine, "COPIE", tmp_path / "r")
+    monkeypatch.setattr(usine, "charger", lambda lire: {m: marche(k) for k, m in enumerate(usine.MONNAIES)})
+    monkeypatch.setattr(usine, "CATALOGUE", [(usine.adresses, (7, 0)), (usine.suiveuse, (24, 0))])
+
+    def panne(url):
+        raise OSError("panne")
+    assert usine.tour(None, panne).startswith("1 ")
+    with pytest.raises(OSError):
+        usine.tour(None, panne)
+    assert usine.tour(None, lambda u: source_activite(u, [])).startswith("1 ")
+    assert usine.tour(None, panne) == "catalogue fini"

@@ -7,6 +7,7 @@ raté compris, et n'est jamais refait. Achat seulement, sans levier, frais du pe
 """
 
 import csv
+import io
 import json
 import sys
 import time
@@ -18,6 +19,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent.parent
 VIVANT, COPIE = RACINE / "journal" / "robot", RACINE / "resultats"
 API = "https://data-api.binance.vision/api/v3/klines"
+ACTIVITE = "https://raw.githubusercontent.com/coinmetrics/data/master/csv/{}.csv"     # Coin Metrics, usage non commercial
 MONNAIES = ("BTC", "ETH", "XRP", "LTC", "ADA")
 CHARGE, DEBUT, MILIEU, FIN = "2018-05-01", "2018-07-01", "2019-10-01", "2021-01-01"     # FIN exclue
 COUT = 0.0082                   # par ordre : 0,80 % de frais et 0,02 % d'écart
@@ -131,6 +133,42 @@ def meche_basse(d, k, heures):
     return garder((bas > k * corps) & (bas / d.c > 2 * d.c.pct_change().rolling(168).std().shift(1)), heures)
 
 
+# ---------- Vague du 30/12/2026 : une décision par semaine, pour payer peu de frais ----------
+def hebdo(signal, d):
+    """Décide le dimanche soir (clôture de 23 h UTC), puis ne change plus rien pendant une semaine."""
+    _, pd = _np()
+    x = pd.Series(signal, index=d.index).astype(float)
+    return x.where((d.index.dayofweek == 6) & (d.index.hour == 23)).ffill().fillna(0)
+
+
+def adresses(d, jours, seuil):
+    """Plus de monde utilise la monnaie."""
+    return hebdo(d[f"adr_{jours}"] > seuil / 100, d)
+
+
+def detenteurs(d, jours, base):
+    """Les adresses qui possèdent la monnaie augmentent plus vite que d'habitude."""
+    return hebdo(d[f"sol_{jours}_{base}"] > 0, d)
+
+
+def valeur(d, base, rang):
+    """Beaucoup d'utilisateurs pour le prix de la monnaie, comparé à son propre passé."""
+    return hebdo(d[f"val_{base}"] > rang / 100, d)
+
+
+def usage_devant_prix(d, jours):
+    return hebdo(d[f"adr_{jours}"] > d.c.pct_change(jours * 24), d)
+
+
+def suiveuse(d, heures, seuil):
+    """Les autres monnaies ont monté et celle-ci est en retard."""
+    autres = d[f"autres_{heures}"]
+    return hebdo((autres > seuil / 100) & (d.c.pct_change(heures) < autres), d)
+
+
+SUR_ACTIVITE = (adresses, detenteurs, valeur, usage_devant_prix)
+
+
 # Tendances de 10 jours au plus : les tendances de 20 à 360 jours en crypto sont déjà REJETÉES (tendance_crypto_v2).
 CATALOGUE = [(elan, (n, s)) for n in (6, 12, 24, 72, 168) for s in (0, 2, 5)]
 CATALOGUE += [(moyennes, x) for x in ((6, 24), (12, 48), (24, 72), (24, 120), (48, 168), (72, 240))]
@@ -147,6 +185,12 @@ CATALOGUE += [(creux_en_hausse, (m, 14, b)) for m in (72, 168, 240) for b in (30
 CATALOGUE += [(baisses_de_suite, (n, h)) for n in (4, 6, 8) for h in (6, 24)]
 CATALOGUE += [(macd, x) for x in ((12, 26, 9), (24, 52, 18), (48, 104, 36))]
 CATALOGUE += [(meche_basse, (k, h)) for k in (2, 4) for h in (6, 24, 72)]
+
+CATALOGUE += [(adresses, (n, s)) for n in (7, 28) for s in (0, 10)]
+CATALOGUE += [(detenteurs, (n, b)) for n in (7, 28) for b in (90, 180)]
+CATALOGUE += [(valeur, (b, q)) for b in (90, 180) for q in (50, 70)]
+CATALOGUE += [(usage_devant_prix, (n,)) for n in (28, 56)]
+CATALOGUE += [(suiveuse, (n, s)) for n in (24, 72, 168) for s in (0, 5)]
 
 
 def nom(f, p) -> str:
@@ -222,7 +266,63 @@ def charger(lire=lire_url) -> dict:
     return prix
 
 
-def tour(lire=lire_url) -> str:
+def lire_lignes(url: str):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "bacame"}), timeout=30) as r:
+        yield from io.TextIOWrapper(r, encoding="utf-8", newline="")
+
+
+def charger_activite(lire=lire_lignes) -> dict:
+    """Usage de chaque monnaie, jour par jour. La lecture s'arrête à la première ligne de 2021."""
+    _, pd = _np()
+    sortie = {}
+    for m in MONNAIES:
+        chemin = VIVANT / "prix_tri" / f"{m}_activite.csv"
+        if not chemin.exists():
+            lignes, source = [], lire(ACTIVITE.format(m.lower()))
+            for x in csv.DictReader(source):
+                if x["time"][:10] >= FIN:
+                    break
+                if x["time"][:10] >= "2017-06-01":
+                    lignes.append([x["time"][:10], x["AdrActCnt"], x["AdrBalCnt"], x["CapMrktCurUSD"]])
+            a = pd.DataFrame(lignes, columns=["jour", "adr", "sol", "cap"]).set_index("jour").replace("", None)
+            recent = a[a.index >= "2018-01-01"].dropna()
+            if len(recent) < 0.99 * len(pd.date_range("2018-01-01", FIN, inclusive="left")):
+                raise OSError(f"{m} : {len(recent)} jours d'activité seulement")
+            chemin.parent.mkdir(parents=True, exist_ok=True)
+            tmp = chemin.with_suffix(".tmp")
+            a.to_csv(tmp)
+            tmp.replace(chemin)
+        a = pd.read_csv(chemin, index_col=0, parse_dates=True).astype(float)
+        sortie[m] = a.reindex(pd.date_range(a.index[0], a.index[-1])).ffill()
+    return sortie
+
+
+def enrichir(prix: dict, activite: dict | None) -> dict:
+    """Ajoute à chaque monnaie ce que font les autres, et son usage connu avec un jour entier de retard."""
+    _, pd = _np()
+    sortie = {}
+    for m, d in prix.items():
+        plus = {f"autres_{n}": pd.concat([x.c.pct_change(n) for k, x in prix.items() if k != m], axis=1).mean(axis=1)
+                for n in (24, 72, 168)} if len(prix) > 1 else {}
+        if activite:
+            a, j = activite[m], {}
+            adr = a.adr.rolling(7).mean()
+            for n in (7, 28, 56):
+                j[f"adr_{n}"] = adr.pct_change(n)
+            for n in (7, 28):
+                g = a.sol.pct_change(n)
+                for b in (90, 180):
+                    j[f"sol_{n}_{b}"] = g - g.rolling(b).median()
+            for b in (90, 180):
+                j[f"val_{b}"] = (adr / a.cap).rolling(b).rank(pct=True)
+            j = pd.DataFrame(j)
+            j.index = j.index + pd.Timedelta(days=2)           # le jour J finit à J+1 minuit, et sert à partir de J+2 minuit
+            plus |= {k: x.reindex(d.index, method="ffill") for k, x in j.items()}
+        sortie[m] = d.assign(**plus)
+    return sortie
+
+
+def tour(lire=lire_url, lire_activite=lire_lignes) -> str:
     fichier, copie = VIVANT / "usine.csv", COPIE / "usine.csv"
     # Compteur local effacé ou raccourci : on repart de la copie GitHub. Aucun essai ne disparaît.
     if copie.exists() and (not fichier.exists() or fichier.stat().st_size < copie.stat().st_size):
@@ -230,10 +330,20 @@ def tour(lire=lire_url) -> str:
         fichier.write_bytes(copie.read_bytes().replace(b"\r\n", b"\n"))
     faits = list(csv.DictReader(fichier.open(encoding="utf-8", newline=""))) if fichier.exists() else []
     connus = {x["id"] for x in faits}
-    reste = [(f, p) for f, p in CATALOGUE if nom(f, p) not in connus][:PAR_TOUR]
+    reste = [(f, p) for f, p in CATALOGUE if nom(f, p) not in connus]
     if not reste:
         return "catalogue fini"
-    prix = charger(lire)
+    prix, activite = charger(lire), None
+    if any(f in SUR_ACTIVITE for f, _ in reste):
+        try:
+            activite = charger_activite(lire_activite)
+        except Exception:
+            # Source d'activité en panne : les autres stratégies passent quand même, celles-ci attendent.
+            reste = [(f, p) for f, p in reste if f not in SUR_ACTIVITE]
+            if not reste:
+                raise
+    prix, reste = enrichir(prix, activite), reste[:PAR_TOUR]
+    VIVANT.mkdir(parents=True, exist_ok=True)
     jour, neufs = datetime.now(timezone.utc).date().isoformat(), []
     for i, (f, p) in enumerate(reste, len(faits) + 1):
         neufs.append({"essai": i, "date": jour} | essayer(f, p, prix))
