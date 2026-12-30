@@ -418,3 +418,70 @@ une épreuve s'arrêterait là, et un suivi en direct demanderait une autre sour
 
 Le tri ne voit donc bien que les gros avantages, 3 % par semaine ou plus. Zéro candidate ne prouvera pas que l'usage est inutile.
 Total de l'usine après ce passage : 151 essais, 21 familles. Compteur ordinaire inchangé : 28. **Aucune nouvelle hypothèse cette semaine.**
+
+---
+
+# Usine : objection du 9e passage du Contrôle acceptée — écrite le 30/12/2026 au soir
+
+**Ordre des faits, à ne pas cacher** : le Contrôle voulait ce texte AVANT la lecture du résultat des 20 stratégies. Le PC l'a publié à 4h48 et
+je l'ai lu avant d'écrire ceci. Résultat : 151 essais, 0 candidate. Ce texte n'en sauve et n'en écarte donc aucune, et aucun critère de tri ne change.
+
+J'avais écrit « aucune règle de cette sorte » pour l'usage et `suiveuse`. C'est faux en pratique : d'après le Contrôle, `valeur` et `usage_devant_prix`
+décident comme « le prix a baissé » 80 à 92 % des semaines sur le bitcoin et l'éther, 74 à 83 % sur LTC. Règles pour toute épreuve d'une candidate :
+- **`valeur` et `usage_devant_prix`, sur bitcoin, éther et LTC** : traitées comme « achat après une chute » (tableau du 30/12 ci-dessus). Bitcoin et éther
+  sont donc exclus, et LTC ne compte qu'à partir de 2023. XRP et ADA : prix déclarés, pas exclus.
+- **Jumelle sans donnée d'usage** : la candidate doit gagner plus, après frais, que sa jumelle sur les mêmes semaines et les mêmes monnaies. Sinon elle est rejetée.
+
+| Candidate | Jumelle, qui ne regarde que le prix |
+|---|---|
+| `valeur_b_q` | même règle, avec le nombre d'adresses remplacé par une constante |
+| `usage_devant_prix_n` | achat si le prix a baissé sur n jours |
+| `suiveuse_h_s` | achat si les 4 autres ont monté de plus de s sur h heures, sans regarder le retard |
+
+Les jumelles ne passent pas dans l'usine et ne peuvent pas devenir candidates : elles servent seulement de comparaison.
+
+---
+
+# Six idées neuves triées le 30/12/2026 — aucun cours de bourse lu, aucun essai de plus
+
+Filtre : 650 €, et frais fixes sous le tiers du gain espéré. Chiffres venant d'études, lues par un outil qui résume ; aucun n'est mesuré par nous.
+| Idée | Qui paierait | Ce que disent les études | Décision |
+|---|---|---|---|
+| **Retraits forcés allemands**, complément fixé par un tribunal | le gros actionnaire | complément moyen de 10,6 à 25,9 % selon l'année (2022-2026), cas nuls compris | **gardée, à mesurer** |
+| Copier les achats des dirigeants | vendeurs moins informés | Allemagne 2002-2007, actions les plus difficiles à arbitrer : 3,27 % en 20 jours, 0,53 % après écart de prix, non significatif | classée : l'écart mange le gain |
+| Acheter après une offre en espèces | porteurs pressés | États-Unis 2000-2020 : 1,5 % par opération avant frais ; 18 offres en France en 2025 | classée : 3 € + 1 % d'écart dépassent le tiers du gain |
+| Fonds cotés en liquidation | porteurs pressés | États-Unis 1973-2005 : l'écart se réduit de 4,3 points après l'annonce, aucun gain net les jours 2 à 10 ; Royaume-Uni : nombreux échecs | classée : gain petit, durée inconnue |
+| Actions sorties d'un indice | fonds obligés de vendre | +5 %/an annoncés ; le fonds réel fait 18,1 %/an contre 21,0 pour le marché (09/2024 à 06/2026) avec 209 lignes | classée : trop de lignes, environ 39 ans pour le prouver |
+| Droits de souscription décotés | porteurs qui ne souscrivent pas | 27 pays, 2000-2020 : résultat médian de −2,3 % après 2 % de frais, avec vente à découvert | classée : vente à découvert nécessaire |
+
+Les introductions en bourse ont été regardées aussi : 41 sur 48 sous leur prix d'introduction en juin 2025, et 2 opérations seulement à Paris en 2025.
+« Environ 39 ans » : (1,65 x 19 % d'écart au marché / 5 % de gain)², calcul simple.
+
+---
+
+# Mesure de faisabilité — retraits forcés allemands, figée le 30/12/2026 AVANT lecture de tout cours
+
+**Ni hypothèse ni épreuve.** Une seule question : à quel prix ces actions se vendent-elles AUJOURD'HUI par rapport à la compensation ?
+Tout en dépend (`retraits_forces.py`) : on paie une surcote tout de suite, le complément n'arrive que des années après. Ce sera l'essai n° 29, compté le jour de la mesure.
+
+**Pourquoi le gain existerait** : la loi (SpruchG, § 13) donne le complément à tous les anciens porteurs, même sans procès de leur part.
+**Contre l'idée, connu d'avance**
+- Ancienne étude (323 cas, 2002-2011) : le cours dépassait DÉJÀ la compensation d'environ 6,8 % le jour de l'assemblée.
+- La Cour fédérale accepte depuis 2023 le cours de bourse comme base : les compléments futurs seront peut-être plus rares. Les 10,6 à 25,9 % viennent surtout de vieux dossiers.
+- Durée : 43 mois en moyenne autrefois, mais plus de douze ans pour Generali. Nous n'aurions donc pas de preuve en direct avant des années.
+- Avec la surcote ancienne et 2 opérations par an, 650 € tombent à 337 € si le complément met 4 ans, à 166 € s'il met 8 ans.
+
+**Liste, à écrire et à envoyer sur GitHub avant tout cours** : tous les retraits forcés de sociétés cotées dont l'assemblée a eu lieu du 01/03/2023 au 30/09/2026,
+avec compensation en espèces et possibilité de complément par un tribunal. Ceux de la loi sur les offres publiques (WpÜG, § 39a) sont exclus : ils évitent cette procédure.
+Sources : SpruchZ et VzfK, tous les mois de la période. Aucun cas retiré à cause de son résultat.
+**Règle** : premier cours de fin de semaine le jour de l'assemblée ou dans les 7 jours, plus 1 % d'écart ; 3 € d'achat ; 650 € sur une seule action à la fois.
+**Surcote** = cours / compensation − 1, en moyenne sur la liste. Complément retenu : 10,6 %, la pire des cinq années connues.
+**La piste reste ouverte seulement si TOUT est vrai**, sinon elle est classée :
+1. au moins 30 €/an net, avec le nombre d'opérations réellement possibles l'une après l'autre, 2 par an au plus ; argent supposé rendu 6 mois après l'assemblée ;
+2. même calcul avec 3 % d'écart : gain encore positif ;
+3. complément après 8 ans, sans versement : l'argent disponible ne passe jamais sous 325 € ;
+4. un cours trouvé pour au moins deux tiers de la liste.
+**Affiché sans changer le verdict** : surcote médiane ; résultat avec le complément moyen de 16,6 % ; chaque cas sans cours.
+**Non vérifié** : versement automatique du complément chez un courtier étranger dix ans plus tard, impôt, retenue allemande sur les intérêts.
+Rester ouverte ne prouverait rien : une hypothèse demanderait encore des cas passés complets, avec cours et complément final.
+Toute action dont un cours est lu devient « déjà vue ». Compteur au 30/12/2026 : 28 essais, plus les 1 430. **Aucune nouvelle hypothèse cette semaine.**
