@@ -1,11 +1,11 @@
 {
   "argent_reel": false,
   "debut": "2026-12-29T21:58+00:00",
-  "dernier_tour": "2026-12-30T03:44+00:00",
-  "tours": 70,
+  "dernier_tour": "2026-12-30T20:04+00:00",
+  "tours": 266,
   "minutes_sans_surveillance": 0,
-  "portefeuille": 650.0,
-  "gain_net_pct": 0.0,
+  "portefeuille": 648.09,
+  "gain_net_pct": -0.29,
   "arret": null,
   "derniere_erreur": null,
   "poches": {
@@ -19,12 +19,15 @@
       "pause": "rejetée par l'épreuve sur prix passés le 29/12/2026"
     },
     "cassure_v1": {
-      "valeur": 325.0,
-      "gain_net_pct": 0.0,
+      "valeur": 323.09,
+      "gain_net_pct": -0.59,
       "trades_finis": 0,
       "gagnants": 0,
-      "frais_payes": 0.0,
-      "positions": {},
+      "frais_payes": 0.64,
+      "positions": {
+        "BTC": 40.62,
+        "ETH": 40.54
+      },
       "pause": null
     },
     "hasard": {
@@ -37,8 +40,8 @@
       "pause": null
     },
     "garder": {
-      "valeur": 320.34,
-      "gain_net_pct": -1.43,
+      "valeur": 323.6,
+      "gain_net_pct": -0.43,
       "trades_finis": 0,
       "gagnants": 0,
       "frais_payes": 2.58,
