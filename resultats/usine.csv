@@ -130,3 +130,23 @@ essai,date,id,trades,investi_pct,sans_frais_an_pct,net_an_pct,net_1re_moitie_pct
 129,2026-12-29,meche_basse_4_6,477,2.7,13.3,-49.2,-67.9,-55.3,1.0,les frais mangent le gain
 130,2026-12-29,meche_basse_4_24,405,10.0,20.2,-32.8,-56.5,-25.6,1.0,les frais mangent le gain
 131,2026-12-29,meche_basse_4_72,318,25.6,31.2,-10.3,-34.7,8.9,0.97044,les frais mangent le gain
+132,2026-12-30,adresses_7_0,177,50.1,54.3,31.4,-0.2,78.7,0.47998,gagne sur une moitié seulement
+133,2026-12-30,adresses_7_10,104,20.3,19.6,6.1,-6.1,21.3,0.71353,gagne sur une moitié seulement
+134,2026-12-30,adresses_28_0,94,51.0,27.1,14.8,-22.4,59.6,0.87417,gagne sur une moitié seulement
+135,2026-12-30,adresses_28_10,74,30.8,16.5,6.8,-9.4,26.5,0.79744,gagne sur une moitié seulement
+136,2026-12-30,detenteurs_7_90,104,49.4,24.1,10.7,-40.8,67.5,0.89506,gagne sur une moitié seulement
+137,2026-12-30,detenteurs_7_180,90,44.0,38.5,26.9,12.8,54.5,0.48389,gain explicable par le marché ou la chance
+138,2026-12-30,detenteurs_28_90,54,47.5,30.5,23.6,-5.1,64.2,0.62313,gagne sur une moitié seulement
+139,2026-12-30,detenteurs_28_180,42,43.2,43.9,38.5,24.9,71.6,0.17356,trop peu de trades
+140,2026-12-30,valeur_90_50,75,53.4,11.4,1.7,-32.7,37.0,0.96723,gagne sur une moitié seulement
+141,2026-12-30,valeur_90_70,75,38.6,10.3,0.6,-22.7,24.2,0.88453,gagne sur une moitié seulement
+142,2026-12-30,valeur_180_50,53,60.9,13.9,7.0,-29.4,47.1,0.95629,gagne sur une moitié seulement
+143,2026-12-30,valeur_180_70,62,43.0,14.9,6.9,-31.0,48.2,0.83158,gagne sur une moitié seulement
+144,2026-12-30,usage_devant_prix_28,96,49.5,17.5,5.0,-6.8,19.3,0.92519,gagne sur une moitié seulement
+145,2026-12-30,usage_devant_prix_56,75,55.1,2.1,-7.6,-38.1,19.0,0.99376,les frais mangent le gain
+146,2026-12-30,suiveuse_24_0,133,30.6,4.3,-12.9,-42.0,9.7,0.98363,les frais mangent le gain
+147,2026-12-30,suiveuse_24_5,15,2.4,-4.5,-6.4,-5.1,-11.0,0.88461,trop peu de trades
+148,2026-12-30,suiveuse_72_0,155,37.7,23.7,3.6,1.8,7.1,0.86566,gain explicable par le marché ou la chance
+149,2026-12-30,suiveuse_72_5,79,15.2,3.1,-7.1,-29.8,11.9,0.86883,les frais mangent le gain
+150,2026-12-30,suiveuse_168_0,155,35.4,12.9,-7.4,-43.1,24.7,0.95638,les frais mangent le gain
+151,2026-12-30,suiveuse_168_5,105,20.7,9.0,-4.7,-24.1,12.2,0.89637,les frais mangent le gain
