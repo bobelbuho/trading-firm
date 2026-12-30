@@ -1,10 +1,10 @@
 {
   "argent_reel": false,
   "debut": "2026-12-29T21:58+00:00",
-  "dernier_tour": "2026-12-30T20:04+00:00",
-  "tours": 266,
+  "dernier_tour": "2026-12-30T21:14+00:00",
+  "tours": 280,
   "minutes_sans_surveillance": 0,
-  "portefeuille": 648.09,
+  "portefeuille": 648.14,
   "gain_net_pct": -0.29,
   "arret": null,
   "derniere_erreur": null,
@@ -19,8 +19,8 @@
       "pause": "rejetée par l'épreuve sur prix passés le 29/12/2026"
     },
     "cassure_v1": {
-      "valeur": 323.09,
-      "gain_net_pct": -0.59,
+      "valeur": 323.14,
+      "gain_net_pct": -0.57,
       "trades_finis": 0,
       "gagnants": 0,
       "frais_payes": 0.64,
@@ -40,8 +40,8 @@
       "pause": null
     },
     "garder": {
-      "valeur": 323.6,
-      "gain_net_pct": -0.43,
+      "valeur": 323.8,
+      "gain_net_pct": -0.37,
       "trades_finis": 0,
       "gagnants": 0,
       "frais_payes": 2.58,
