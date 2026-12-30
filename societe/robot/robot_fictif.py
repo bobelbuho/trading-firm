@@ -22,6 +22,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from usine import sans_chemin
+
 RACINE = Path(__file__).resolve().parent.parent.parent
 VIVANT = RACINE / "journal" / "robot"       # état du robot, jamais envoyé sur GitHub
 COPIE = RACINE / "resultats"                # copie envoyée chaque soir par journee.py
@@ -288,6 +290,26 @@ table{{border-collapse:collapse;width:100%;margin:1rem 0 2rem}}td,th{{text-align
 <h2>Derniers ordres fictifs</h2><table><tr>{''.join(f'<th>{c}</th>' for c in CHAMPS)}</tr>{hist}</table></html>"""
 
 
+def noter_panne(erreur: Exception | None, maintenant: datetime) -> None:
+    """Écrit resultats/robot_fictif_panne.json, sinon un robot bloqué ne se verrait pas sur GitHub. Ne gêne jamais le robot."""
+    fichier = COPIE / "robot_fictif_panne.json"
+    try:
+        try:
+            avant = json.loads(fichier.read_text(encoding="utf-8"))
+            note = {"panne": avant["panne"], "depuis": avant["depuis"], "tours_rates": int(avant["tours_rates"])}
+        except (OSError, ValueError, KeyError, TypeError):
+            avant, note = None, {"panne": None, "depuis": None, "tours_rates": 0}
+        if erreur is None:
+            note.update(panne=None, depuis=None)
+        else:
+            note.update(panne=f"{type(erreur).__name__} : {sans_chemin(str(erreur))[:150]}",
+                        depuis=note["depuis"] or maintenant.isoformat(timespec="minutes"), tours_rates=note["tours_rates"] + 1)
+        if note != avant:
+            ecrire(fichier, json.dumps(note, ensure_ascii=False, indent=2) + "\n")
+    except Exception as e:
+        print(f"panne non notée : {type(e).__name__}", file=sys.stderr)
+
+
 def main() -> int:
     maintenant = datetime.now(timezone.utc)
     f_etat, f_ordres, verrou = VIVANT / "etat.json", VIVANT / "ordres.csv", VIVANT / "verrou"
@@ -304,8 +326,9 @@ def main() -> int:
         try:
             marche = lire_marche(maintenant)
         except Exception as e:
-            etat["derniere_erreur"] = f"{maintenant:%d/%m/%Y %H:%M} UTC, {type(e).__name__} : {str(e)[:150]}"
+            etat["derniere_erreur"] = f"{maintenant:%d/%m/%Y %H:%M} UTC, {type(e).__name__} : {sans_chemin(str(e))[:150]}"
             ecrire(f_etat, json.dumps(etat, ensure_ascii=False, indent=1))
+            noter_panne(e, maintenant)
             return 1
         ordres = tour(etat, marche, maintenant)
         if ordres:
@@ -326,7 +349,11 @@ def main() -> int:
         ecrire(COPIE / "robot_fictif.json", json.dumps(r, ensure_ascii=False, indent=2) + "\n")
         if "--sans-page" not in sys.argv:
             ecrire(VIVANT / "tableau.html", page(r, tous))
+        noter_panne(None, maintenant)
         return 0
+    except Exception as e:
+        noter_panne(e, maintenant)
+        raise
     finally:
         verrou.unlink(missing_ok=True)
 

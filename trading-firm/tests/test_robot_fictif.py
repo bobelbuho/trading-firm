@@ -177,3 +177,67 @@ def test_une_regle_rejetee_n_achete_plus(monkeypatch):
     monkeypatch.setattr(rf, "ARRETEES", {"rebond_v1": "rejetée"})
     e = rf.neuf(t)
     assert not seul(rf.tour(e, marche(b), t), "rebond_v1") and e["poches"]["rebond_v1"]["pause"] == "rejetée"
+
+
+@pytest.fixture
+def robot(tmp_path, monkeypatch):
+    """Un faux PC. Rend une fonction qui fait un tour (avec une panne si on la donne) et relit le fichier public."""
+    monkeypatch.setattr(rf, "VIVANT", tmp_path / "v")
+    monkeypatch.setattr(rf, "COPIE", tmp_path / "r")
+    monkeypatch.setattr(sys, "argv", ["robot"])
+    debut = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0) - timedelta(hours=240)
+
+    def un_tour(erreur=None):
+        def lire(t):
+            if erreur:
+                raise erreur
+            return marche(bougies(calme(), debut))
+        monkeypatch.setattr(rf, "lire_marche", lire)
+        rf.main()
+        return json.loads((tmp_path / "r" / "robot_fictif_panne.json").read_text(encoding="utf-8"))
+    un_tour.dossier = tmp_path
+    return un_tour
+
+
+def test_panne_de_prix_visible_puis_effacee(robot):
+    assert robot() == {"panne": None, "depuis": None, "tours_rates": 0}
+    un = robot(OSError("Kraken coupé"))
+    deux = robot(OSError("Kraken coupé"))
+    assert un["panne"] == "OSError : Kraken coupé" and un["depuis"] == deux["depuis"] and deux["tours_rates"] == 2
+    assert robot() == {"panne": None, "depuis": None, "tours_rates": 2}      # la panne est finie, le compte reste
+
+
+def test_robot_plante_visible_et_etat_non_touche(robot):
+    robot()
+    (robot.dossier / "v" / "etat.json").write_text("{", encoding="utf-8")
+    with pytest.raises(json.JSONDecodeError):
+        robot()
+    note = json.loads((robot.dossier / "r" / "robot_fictif_panne.json").read_text(encoding="utf-8"))
+    assert note["panne"].startswith("JSONDecodeError") and note["tours_rates"] == 1
+    assert (robot.dossier / "v" / "etat.json").read_text(encoding="utf-8") == "{"
+
+
+def test_panne_sans_nom_d_utilisateur(robot):
+    note = robot(PermissionError(13, "refusé", r"C:\Users\Jean Dupont\x.csv"))
+    etat = (robot.dossier / "v" / "etat.json").read_text(encoding="utf-8")
+    assert "<chemin>" in note["panne"] and "Dupont" not in note["panne"] + etat
+
+
+@pytest.mark.parametrize("contenu", ["{", "[]", "{}", '{"panne": null, "depuis": null, "tours_rates": null}'])
+def test_note_illisible_refaite(robot, contenu):
+    robot()
+    (robot.dossier / "r" / "robot_fictif_panne.json").write_text(contenu, encoding="utf-8")
+    assert robot()["tours_rates"] == 0
+
+
+def test_note_impossible_ne_gene_pas_le_robot(robot, monkeypatch):
+    robot()
+    vrai = rf.ecrire
+
+    def refuse(chemin, texte):
+        if chemin.name == "robot_fictif_panne.json":
+            raise PermissionError("refusé")
+        vrai(chemin, texte)
+    monkeypatch.setattr(rf, "ecrire", refuse)
+    robot(OSError("coupé"))
+    assert json.loads((robot.dossier / "v" / "etat.json").read_text(encoding="utf-8"))["derniere_erreur"].endswith("coupé")
