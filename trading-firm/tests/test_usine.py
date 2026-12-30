@@ -1,4 +1,6 @@
 import csv
+import gzip
+import json
 import sys
 from pathlib import Path
 
@@ -151,3 +153,70 @@ def test_panne_activite_ne_bloque_pas_les_autres(tmp_path, monkeypatch):
         usine.tour(None, panne)
     assert usine.tour(None, lambda u: source_activite(u, [])).startswith("1 ")
     assert usine.tour(None, panne) == "catalogue fini"
+
+
+@pytest.fixture
+def pc(tmp_path, monkeypatch):
+    """Un faux PC : une stratégie essayée, les prix d'une monnaie et son usage."""
+    monkeypatch.setattr(usine, "VIVANT", tmp_path / "v")
+    monkeypatch.setattr(usine, "COPIE", tmp_path / "r")
+    (tmp_path / "v" / "prix_tri").mkdir(parents=True)
+    (tmp_path / "v" / "usine.csv").write_text(f"essai,id\n1,{usine.nom(*usine.CATALOGUE[0])}\n", encoding="utf-8")
+    (tmp_path / "v" / "prix_tri" / "BTC.csv").write_bytes(b",o,h,l,c,v\r\n1,2,3,4,5,6\r\n")
+    (tmp_path / "v" / "prix_tri" / "BTC_activite.csv").write_bytes(b"jour,adr,sol,cap\n2018-01-01,1,2,3\n")
+    return tmp_path
+
+
+def test_rapport_avancement_et_prix_gardes(pc):
+    e = usine.rapporter()
+    assert (e["essais_comptes"], e["restantes"], e["panne"]) == (1, len(usine.CATALOGUE) - 1, None)
+    assert e["prix"]["BTC"]["lignes"] == 1 and e["prix"]["BTC"]["copie_conforme"]
+    assert gzip.decompress((pc / "r" / "prix_tri_BTC.csv.gz").read_bytes()) == b",o,h,l,c,v\n1,2,3,4,5,6\n"
+    assert "empreinte" in e["prix"]["BTC_activite"]
+    assert sorted(x.name for x in (pc / "r").iterdir()) == ["prix_tri_BTC.csv.gz", "usine_etat.json"]    # usage non copié
+    assert json.loads((pc / "r" / "usine_etat.json").read_text(encoding="utf-8")) == e
+
+
+def test_rapport_inchange_non_reecrit(pc, monkeypatch):
+    usine.rapporter()
+    monkeypatch.setattr(usine, "deposer", lambda *a: pytest.fail("réécrit sans raison"))
+    usine.rapporter()
+
+
+def test_prix_modifies_signales_sans_remplacer_la_copie(pc):
+    usine.rapporter()
+    avant = (pc / "r" / "prix_tri_BTC.csv.gz").read_bytes()
+    (pc / "v" / "prix_tri" / "BTC.csv").write_bytes(b",o,h,l,c,v\n1,2,3,4,5,7\n")
+    assert usine.rapporter()["prix"]["BTC"]["copie_conforme"] is False
+    assert (pc / "r" / "prix_tri_BTC.csv.gz").read_bytes() == avant
+
+
+def test_panne_visible_sans_nom_d_utilisateur(pc):
+    win = r"C:\Users\Jean Dupont\bacame\x.csv"
+    for e in (PermissionError(13, "refusé", win), OSError(win), OSError("/home/dupont/x.csv"), OSError(r"\\serveur\Dupont\x")):
+        assert "upont" not in usine.sans_chemin(str(e)) and "<chemin>" in usine.sans_chemin(str(e))
+    assert usine.sans_chemin("BTC : 3 heures sur 23424") == "BTC : 3 heures sur 23424"
+    (pc / "v" / "usine_erreur.txt").write_text(f"mardi OSError {win}", encoding="utf-8")
+    assert usine.rapporter()["panne"] == "mardi OSError <chemin>"
+
+
+def test_sans_risque_rapporte_la_panne_et_ne_casse_jamais_le_robot(pc, monkeypatch):
+    monkeypatch.setattr(usine.sys, "platform", "win32")
+
+    def rate(*a):
+        raise OSError("source en panne")
+    monkeypatch.setattr(usine, "tour", rate)
+    usine.sans_risque()
+    assert "source en panne" in json.loads((pc / "r" / "usine_etat.json").read_text(encoding="utf-8"))["panne"]
+    monkeypatch.setattr(usine, "tour", lambda: pytest.fail("réessayé avant une heure"))
+    monkeypatch.setattr(usine, "rapporter", rate)
+    usine.sans_risque()
+
+
+def test_panne_effacee_apres_un_tour_reussi(pc, monkeypatch):
+    panne = pc / "v" / "usine_erreur.txt"
+    panne.write_text("ancienne", encoding="utf-8")
+    usine.os.utime(panne, (0, 0))
+    monkeypatch.setattr(usine, "tour", lambda: "ok")
+    usine.essayer_un_tour()
+    assert not panne.exists() and usine.rapporter()["panne"] is None

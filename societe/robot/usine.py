@@ -7,8 +7,12 @@ raté compris, et n'est jamais refait. Achat seulement, sans levier, frais du pe
 """
 
 import csv
+import gzip
+import hashlib
 import io
 import json
+import os
+import re
 import sys
 import time
 import urllib.request
@@ -357,10 +361,57 @@ def tour(lire=lire_url, lire_activite=lire_lignes) -> str:
     return f"{len(neufs)} stratégies essayées"
 
 
-def sans_risque() -> None:
-    """Une panne ici ne gêne jamais le robot. Après une panne, nouvel essai une heure plus tard."""
-    if sys.platform != "win32":
-        return
+def sans_chemin(texte: str) -> str:
+    """Le dépôt est public : aucun dossier du PC, donc aucun nom d'utilisateur, dans un message."""
+    return re.sub(r"[A-Za-z]:[\\/][^'\"\n]*|\\\\[^'\"\n]*|(?<![\w:/])/[^/\s][^'\"\n]*", "<chemin>", texte)[:300]
+
+
+def deposer(chemin: Path, contenu: bytes) -> None:
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    tmp = VIVANT / (chemin.name + ".tmp")           # hors de resultats/ : un reste de panne n'est jamais envoyé
+    VIVANT.mkdir(parents=True, exist_ok=True)
+    tmp.write_bytes(contenu)
+    os.replace(tmp, chemin)
+
+
+def garder_prix() -> dict:
+    """Copie une seule fois les prix du tri dans resultats/, pour que le Contrôle puisse tout recalculer.
+    Une copie déjà là n'est jamais remplacée : si les prix du PC ont changé depuis, c'est signalé.
+    L'usage des monnaies (Coin Metrics) reste sur le PC : seule son empreinte est publiée."""
+    suivi = {}
+    for m in MONNAIES:
+        for cle, copier in ((m, True), (f"{m}_activite", False)):
+            source = VIVANT / "prix_tri" / f"{cle}.csv"
+            if not source.exists():
+                continue
+            brut = source.read_bytes().replace(b"\r\n", b"\n")
+            suivi[cle] = {"lignes": brut.count(b"\n") - 1, "empreinte": hashlib.sha256(brut).hexdigest()[:12]}
+            if copier:
+                copie = COPIE / f"prix_tri_{m}.csv.gz"
+                if not copie.exists():
+                    deposer(copie, gzip.compress(brut, mtime=0))
+                suivi[cle]["copie_conforme"] = gzip.decompress(copie.read_bytes()) == brut
+    return suivi
+
+
+def rapporter() -> dict:
+    """Écrit resultats/usine_etat.json : avancement, panne en cours, empreintes. Rien n'est écrit si rien n'a changé."""
+    fichier, panne = VIVANT / "usine.csv", VIVANT / "usine_erreur.txt"
+    connus = set()
+    if fichier.exists():
+        with fichier.open(encoding="utf-8", newline="") as f:
+            connus = {x["id"] for x in csv.DictReader(f)}
+    etat = {"catalogue": len(CATALOGUE), "essais_comptes": len(connus),
+            "restantes": sum(nom(f, p) not in connus for f, p in CATALOGUE),
+            "panne": sans_chemin(panne.read_text(encoding="utf-8")) if panne.exists() else None, "prix": garder_prix()}
+    texte, sortie = json.dumps(etat, ensure_ascii=False, indent=2) + "\n", COPIE / "usine_etat.json"
+    if not sortie.exists() or sortie.read_text(encoding="utf-8") != texte:
+        deposer(sortie, texte.encode("utf-8"))
+    return etat
+
+
+def essayer_un_tour() -> None:
+    """Après une panne, nouvel essai une heure plus tard."""
     panne = VIVANT / "usine_erreur.txt"
     if panne.exists() and time.time() - panne.stat().st_mtime < 3600:
         return
@@ -370,3 +421,14 @@ def sans_risque() -> None:
     except Exception as e:
         VIVANT.mkdir(parents=True, exist_ok=True)
         panne.write_text(f"{time.ctime()} {type(e).__name__} {e}", encoding="utf-8")
+
+
+def sans_risque() -> None:
+    """Une panne ici ne gêne jamais le robot."""
+    if sys.platform != "win32":
+        return
+    for etape in (essayer_un_tour, rapporter):
+        try:
+            etape()
+        except Exception as e:
+            print(f"usine, {etape.__name__} : {type(e).__name__}", file=sys.stderr)
