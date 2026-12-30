@@ -1,10 +1,10 @@
 {
-  "debut": "2026-12-29T23:20+00:00",
+  "debut": "2026-12-30T01:00+00:00",
   "tests": "réussis",
   "epreuves": {},
   "observation": "arrêté, trois_baisses_v1 est REJETEE",
   "prix": "90 marchés enregistrés dans prix.zip ; IOTA : déjà gardé",
   "argent_reel": false,
   "erreurs": [],
-  "fin": "2026-12-29T23:21+00:00"
+  "fin": "2026-12-30T01:02+00:00"
 }
