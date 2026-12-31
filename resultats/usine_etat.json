@@ -1,6 +1,6 @@
 {
-  "catalogue": 151,
-  "essais_comptes": 151,
+  "catalogue": 171,
+  "essais_comptes": 171,
   "restantes": 0,
   "panne": null,
   "prix": {
@@ -13,6 +13,10 @@
       "lignes": 1310,
       "empreinte": "f81bac3fa88d"
     },
+    "BTC_reseau": {
+      "lignes": 1096,
+      "empreinte": "6ff687cfb928"
+    },
     "ETH": {
       "lignes": 23350,
       "empreinte": "4dc1e1b78dd7",
@@ -21,6 +25,10 @@
     "ETH_activite": {
       "lignes": 1310,
       "empreinte": "5bc42effc70e"
+    },
+    "ETH_reseau": {
+      "lignes": 1096,
+      "empreinte": "5282667cab26"
     },
     "XRP": {
       "lignes": 23270,
@@ -39,6 +47,10 @@
     "LTC_activite": {
       "lignes": 1310,
       "empreinte": "2b3f3ce95d14"
+    },
+    "LTC_reseau": {
+      "lignes": 1096,
+      "empreinte": "1498808f07bb"
     },
     "ADA": {
       "lignes": 23350,
