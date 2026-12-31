@@ -1,5 +1,5 @@
 """
-Trois contrôles à ajouter à toute NOUVELLE épreuve (PROTOCOLE.md, 01/01/2027). Ils s'ajoutent aux critères, n'en remplacent aucun.
+Trois contrôles à ajouter à toute NOUVELLE épreuve (PROTOCOLE.md, 31/12/2026). Ils s'ajoutent aux critères, n'en remplacent aucun.
 
 1. Jumeaux : les mêmes achats, 24 h plus tôt et 24 h plus tard. S'ils gagnent autant, l'événement n'explique rien.
 2. Entrée une heure plus tard : le gain doit rester positif.

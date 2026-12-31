@@ -583,7 +583,7 @@ Total de l'usine après ce passage : 171 essais, 27 familles. Compteur ordinaire
 
 ---
 
-# Cinq ajouts décidés avec Bob le 31/12/2026 à 23h52, écrits le 01/01/2027 (tirés d'un guide anonyme, sans résultat publié)
+# Cinq ajouts décidés avec Bob le 31/12/2026 à 23h52 (tirés d'un guide anonyme, sans résultat publié)
 
 **Robot fictif : seules les limites de sécurité changent.** Règles d'achat, stops, durées et frais identiques ; ni nouvelle poche ni nouvel essai.
 Avant ce changement : 2 trades finis, portefeuille à 649,80 €.

@@ -8,7 +8,7 @@ il ne lit que deux adresses publiques, sans compte, sans clé et sans mot de pas
     python societe/robot/robot_fictif.py --sans-page   un tour, sans refaire le tableau
 
 Règles figées le 29/12/2026, avant le premier tour (PROTOCOLE.md). Changer une règle = nouveau nom, nouvelle poche.
-Limites de sécurité resserrées le 01/01/2027 avec l'accord de Bob du 31/12/2026 : règles d'achat et de vente inchangées.
+Limites de sécurité resserrées le 31/12/2026 avec l'accord de Bob : règles d'achat et de vente inchangées.
 """
 
 import csv
