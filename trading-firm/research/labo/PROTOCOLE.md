@@ -485,3 +485,38 @@ Sources : SpruchZ et VzfK, tous les mois de la période. Aucun cas retiré à ca
 **Non vérifié** : versement automatique du complément chez un courtier étranger dix ans plus tard, impôt, retenue allemande sur les intérêts.
 Rester ouverte ne prouverait rien : une hypothèse demanderait encore des cas passés complets, avec cours et complément final.
 Toute action dont un cours est lu devient « déjà vue ». Compteur au 30/12/2026 : 28 essais, plus les 1 430. **Aucune nouvelle hypothèse cette semaine.**
+
+---
+
+# Retraits forcés allemands : objection du Contrôle acceptée, puis piste CLASSÉE — 31/12/2026, aucun cours lu, aucun essai de plus
+
+**1. Les trois défauts signalés au 10e passage sont acceptés.** Le texte figé le 30/12 reste écrit plus haut. Corrections, toutes plus sévères ou neutres :
+- **Les 10,6 % viennent de TOUTES les procédures terminées** (contrats de domination, fusions, sorties de bourse), pas des seuls retraits forcés.
+  Aucun chiffre propre aux retraits forcés n'a été trouvé. Un retrait sans procédure compte 0. Sans les intérêts, 7,2 %, à afficher à côté.
+- **Nombre d'opérations** : la condition 3 se calcule toujours avec 2 opérations par an, quel que soit le nombre d'achats réels. Surcote permise : 2,7 %.
+- **Ordre des achats** : date d'assemblée, puis ordre alphabétique si même jour ; un retrait qui tombe pendant qu'un autre est en cours est sauté.
+  La surcote moyenne porte sur toute la liste ; celle des seuls achats faits est affichée aussi, et la plus haute des deux est retenue.
+- Les quatre conditions ne changent pas.
+
+| Complément, 2 opérations par an | Surcote permise, condition 1 | Surcote permise, condition 3 |
+|---|---|---|
+| 10,6 % (règle figée) | 6,5 % | 2,7 % |
+| 7,2 % (sans les intérêts) | 3,3 % | 2,7 % |
+| 0 % | impossible (−3,7 %) | 1,2 % |
+
+**2. Décision : piste classée SANS faire la mesure.** Ce n'est donc pas un échec mesuré : la surcote d'aujourd'hui reste **non mesurée**. Raisons :
+- **Même réussie, la mesure ne mènerait à rien avant des années.** Le 30/12, il était écrit qu'une hypothèse demanderait des cas complets, avec cours
+  ET complément final. Or la page de la VzfK range encore parmi les procédures « en cours » 25 retraits dont l'assemblée date de 02/2023 à 07/2026.
+  Aucun complément définitif n'a été trouvé pour un retrait décidé depuis la décision fédérale de 2023.
+- **Les deux seules décisions trouvées pour ces retraits récents donnent 0 €** : EQS Group (assemblée de 2024, Munich, 13/02/2026) et MorphoSys (assemblée
+  du 27/08/2024, 68,00 €, Munich, 18/12/2026). Première instance, même tribunal : cela ne fait pas une moyenne.
+- **D'autres retraits de 2021 finissent aussi à 0 €** : Agosi (définitif, 01/12/2026), Sachsenmilch (25/08/2026, appel rejeté), HumanOptics (14/07/2026, première instance).
+  Pour EQS, Agosi et HumanOptics, le cours de bourse servait de base.
+- **Coût de l'attente** : avec 0 % de complément, chaque opération de 650 € perd au moins 9 € sans surcote, 26 € à 2,7 % de surcote.
+
+**Ce qui va dans l'autre sens** : des hausses existent toujours, surtout dans de vieux dossiers : Generali, 107,77 à 130,67 € après douze ans ;
+Elektrische Licht- und Kraftanlagen, +12,1 % ; Softship, 11,66 à 14,35 €. Les cas cités ici ont été trouvés en cherchant, ce n'est PAS une fréquence.
+**Rouvrir seulement si** au moins 15 retraits décidés depuis 03/2023 ont une décision définitive ET que leur complément moyen, zéros compris, dépasse 10,6 %.
+**Déclaré** : aucune série de cours lue. Vus dans des textes : le plus haut d'Agosi avant l'assemblée (172,00 €) et un prix hors bourse de Sachsenmilch.
+
+Compteur inchangé : 28 essais, plus les 1 430 ; usine : 151 stratégies. **Aucune nouvelle hypothèse.**
