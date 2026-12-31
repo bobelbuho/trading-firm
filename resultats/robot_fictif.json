@@ -1,11 +1,11 @@
 {
   "argent_reel": false,
   "debut": "2026-12-29T21:58+00:00",
-  "dernier_tour": "2026-12-30T21:44+00:00",
-  "tours": 286,
+  "dernier_tour": "2026-12-31T17:29+00:00",
+  "tours": 523,
   "minutes_sans_surveillance": 0,
-  "portefeuille": 648.98,
-  "gain_net_pct": -0.16,
+  "portefeuille": 649.8,
+  "gain_net_pct": -0.03,
   "arret": null,
   "derniere_erreur": null,
   "poches": {
@@ -19,15 +19,12 @@
       "pause": "rejetée par l'épreuve sur prix passés le 29/12/2026"
     },
     "cassure_v1": {
-      "valeur": 323.98,
-      "gain_net_pct": -0.31,
-      "trades_finis": 0,
-      "gagnants": 0,
-      "frais_payes": 0.64,
-      "positions": {
-        "BTC": 40.62,
-        "ETH": 40.54
-      },
+      "valeur": 324.8,
+      "gain_net_pct": -0.06,
+      "trades_finis": 2,
+      "gagnants": 1,
+      "frais_payes": 1.3,
+      "positions": {},
       "pause": null
     },
     "hasard": {
@@ -40,8 +37,8 @@
       "pause": null
     },
     "garder": {
-      "valeur": 327.22,
-      "gain_net_pct": 0.68,
+      "valeur": 330.54,
+      "gain_net_pct": 1.7,
       "trades_finis": 0,
       "gagnants": 0,
       "frais_payes": 2.58,
@@ -58,14 +55,14 @@
       "net_par_trade_pct": null,
       "avant_frais_par_trade_pct": null,
       "solidite_t": 0.0,
-      "avis": "trop tôt : 0/30 trades, 0/90 jours"
+      "avis": "trop tôt : 0/30 trades, 1/90 jours"
     },
     "cassure_v1": {
-      "trades": 0,
-      "net_par_trade_pct": null,
-      "avant_frais_par_trade_pct": null,
-      "solidite_t": 0.0,
-      "avis": "trop tôt : 0/30 trades, 0/90 jours"
+      "trades": 2,
+      "net_par_trade_pct": -0.247,
+      "avant_frais_par_trade_pct": 1.347,
+      "solidite_t": -0.31,
+      "avis": "trop tôt : 2/30 trades, 1/90 jours"
     },
     "hasard": {
       "trades": 0,
