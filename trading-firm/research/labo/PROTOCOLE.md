@@ -580,3 +580,24 @@ Ce n'est PAS une raison d'adoucir le tri.
 car l'étude lue ne compte que 3 trades en onze ans ; nombre de transactions, variante de `adresses`.
 Vérifié : avec le nouveau code et les prix publiés par le PC, les 151 anciennes stratégies redonnent exactement les 151 lignes de `usine.csv`.
 Total de l'usine après ce passage : 171 essais, 27 familles. Compteur ordinaire inchangé : 28. **Aucune nouvelle hypothèse.**
+
+---
+
+# Cinq ajouts décidés avec Bob le 31/12/2026 à 23h52, écrits le 01/01/2027 (tirés d'un guide anonyme, sans résultat publié)
+
+**Robot fictif : seules les limites de sécurité changent.** Règles d'achat, stops, durées et frais identiques ; ni nouvelle poche ni nouvel essai.
+Avant ce changement : 2 trades finis, portefeuille à 649,80 €.
+1. Plus d'achat après **−1 %** dans la journée (3 % avant). Tout est vendu à **−5 %** depuis le sommet (20 % avant), et le robot attend Bob.
+2. **Limite par famille** : les idées qui se ressemblent (`FAMILLES`) ne peuvent pas perdre plus de 0,5 % du portefeuille en tout si leurs stops sont touchés, frais compris.
+   Un prix qui saute sous le stop peut faire perdre plus. Une nouvelle règle doit déclarer sa famille.
+3. **Signaux non suivis** : suivis comme trades IMAGINAIRES dans `resultats/robot_fictif_rates.csv`, avec la raison. Ils ne comptent ni dans le portefeuille ni dans le
+   jugement, et ne servent jamais à repêcher une règle. Une règle rejetée n'est pas suivie. Heures entières manquées PC éteint : non vues.
+
+**Toute NOUVELLE épreuve** passe en plus `research/labo/controles_evenement.py`. Rien n'est retiré aux critères habituels.
+4. **Jumeaux** : battre le même achat fait 24 h plus tard, et 24 h plus tôt si l'événement est connu d'avance (calendrier). Achats qui croisent un autre vrai événement écartés ;
+   30 trades au moins par jumeau. **Le guide compte toujours les deux : c'est faux pour un signal de prix**, car le jumeau « plus tôt » contient le mouvement
+   qui a créé le signal. Il est alors affiché, pas compté.
+5. **Rester positif** en entrant une heure plus tard, et sans les 3 meilleurs trades.
+
+Battre un jumeau n'est PAS une preuve : au hasard, chacun est battu environ une fois sur deux. La p corrigée reste exigée.
+Le tri de l'usine et les épreuves passées ne changent pas. **Écarté du guide** : les passages toutes les heures ou 2 heures (limite d'usage), et le test « 12 cas sur 20 », trop facile.

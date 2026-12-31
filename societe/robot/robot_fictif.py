@@ -8,6 +8,7 @@ il ne lit que deux adresses publiques, sans compte, sans clé et sans mot de pas
     python societe/robot/robot_fictif.py --sans-page   un tour, sans refaire le tableau
 
 Règles figées le 29/12/2026, avant le premier tour (PROTOCOLE.md). Changer une règle = nouveau nom, nouvelle poche.
+Limites de sécurité resserrées le 01/01/2027 avec l'accord de Bob du 31/12/2026 : règles d'achat et de vente inchangées.
 """
 
 import csv
@@ -38,12 +39,15 @@ TEMOINS = ("hasard", "garder")              # pour comparer, hors portefeuille
 RISQUE = 0.005                # part de la poche perdue si le stop est touché, hors frais (limite de settings.py)
 PART_MAX = 0.125              # par monnaie et par poche : 25 % du portefeuille au plus, jamais de levier
 ORDRE_MIN = 5.0
-PERTE_JOUR = 0.03             # au-delà, plus d'achat jusqu'au lendemain (UTC)
-BAISSE_MAX = 0.20             # au-delà, tout est vendu et le robot attend Bob
+PERTE_JOUR = 0.01             # au-delà, plus d'achat jusqu'au lendemain (UTC)
+BAISSE_MAX = 0.05             # au-delà, tout est vendu et le robot attend Bob
+FAMILLES = {"rebond_v1": "achat après une chute", "cassure_v1": "cassure"}      # idées qui se ressemblent = même famille
+RISQUE_FAMILLE = 0.005        # part du portefeuille qu'une famille peut perdre en tout si ses stops sont touchés, frais compris
 JOURS_MIN = 90                # jours de suivi avant tout jugement
 JUGER_APRES = 30              # trades avant de pouvoir mettre une stratégie en pause
 FRAICHEUR = timedelta(minutes=20)           # un signal plus vieux est perdu, jamais rejoué
 CHAMPS = ["heure", "poche", "monnaie", "action", "prix", "montant", "frais", "gain_net", "raison"]
+CHAMPS_RATES = ["heure", "poche", "monnaie", "pourquoi", "prix", "sortie", "prix_sortie", "net_pct", "raison_sortie"]
 
 
 # ---------- Règles : bougies d'une heure TERMINÉES [(début, ouv, haut, bas, clôture)] ----------
@@ -131,6 +135,37 @@ def ligne(maintenant, nom, m, action, prix, montant, frais, gain, raison) -> dic
             "gain_net": "" if gain is None else round(gain, 2), "raison": raison}
 
 
+def risque_famille(etat: dict, famille: str) -> float:
+    """Argent perdu, frais compris, si tous les stops de la famille sont touchés à leur prix."""
+    return sum(max(0.0, q["cout"] - q["quantite"] * q["stop"] * (1 - FRAIS))
+               for n in STRATEGIES if FAMILLES[n] == famille for q in etat["poches"][n]["positions"].values())
+
+
+def rater(etat, nom, m, marche, s, pourquoi, maintenant) -> None:
+    """Signal non suivi : trade IMAGINAIRE, mêmes stop, durée et frais. Ne touche jamais au portefeuille."""
+    prix = marche[m]["achat"]
+    etat.setdefault("rates_ouverts", []).append(
+        {"heure": maintenant.isoformat(timespec="minutes"), "poche": nom, "monnaie": m, "pourquoi": pourquoi, "prix": prix,
+         "stop": prix * (1 - s["stop_pct"]), "fin": (maintenant + timedelta(hours=max(s["heures"], 0))).isoformat(timespec="minutes")})
+
+
+def suivre_rates(etat, marche, maintenant) -> list[dict]:
+    """Ferme les trades imaginaires arrivés au stop ou à leur durée. Rend les lignes finies."""
+    finis, restent = [], []
+    for x in etat.get("rates_ouverts", []):
+        v = marche[x["monnaie"]]["vente"]
+        raison = "stop" if v <= x["stop"] else "durée atteinte" if maintenant >= datetime.fromisoformat(x["fin"]) else None
+        if raison is None:
+            restent.append(x)
+            continue
+        finis.append({"heure": x["heure"], "poche": x["poche"], "monnaie": x["monnaie"], "pourquoi": x["pourquoi"],
+                      "prix": round(x["prix"], 2), "sortie": maintenant.isoformat(timespec="minutes"), "prix_sortie": round(v, 2),
+                      "net_pct": round((v / x["prix"] * (1 - FRAIS) / (1 + FRAIS) - 1) * 100, 3), "raison_sortie": raison})
+    etat["rates_ouverts"] = restent
+    etat["rates_finis"] = etat.get("rates_finis", 0) + len(finis)
+    return finis
+
+
 def tour(etat: dict, marche: dict, maintenant: datetime) -> list[dict]:
     """Un tour complet : sorties d'abord, sécurités ensuite, achats en dernier."""
     ordres = []
@@ -178,17 +213,29 @@ def tour(etat: dict, marche: dict, maintenant: datetime) -> list[dict]:
             if len(b) < 200 or etat["vus"].get(cle) == derniere:
                 continue
             etat["vus"][cle] = derniere
-            if maintenant - (b[-1][0] + timedelta(hours=1)) > FRAICHEUR or m in p["positions"]:
-                continue
-            if nom in STRATEGIES and (etat["arret"] or p["pause"] or jour_rouge):
-                continue
             s = regle(m, b)
             if not s or s["stop_pct"] <= 0:
                 continue
             capital = valeur(p, marche)
             montant = min(capital * RISQUE / s["stop_pct"], capital * PART_MAX, p["especes"])
-            if montant >= ORDRE_MIN:
+            non = None
+            if maintenant - (b[-1][0] + timedelta(hours=1)) > FRAICHEUR:
+                non = "vu trop tard"
+            elif m in p["positions"]:
+                non = "déjà en position"
+            elif nom in STRATEGIES:
+                # Perte au stop par euro dépensé, frais d'achat et de vente compris.
+                par_euro = 1 - (1 - s["stop_pct"]) * (1 - FRAIS) / (1 + FRAIS)
+                libre = total(etat, marche) * RISQUE_FAMILLE - risque_famille(etat, FAMILLES[nom])
+                montant = min(montant, max(0.0, libre) / par_euro)
+                non = ("arrêt de sécurité" if etat["arret"] else "stratégie en pause" if p["pause"] else
+                       "perte du jour" if jour_rouge else "limite de la famille" if libre / par_euro < ORDRE_MIN else None)
+            if non is None and montant < ORDRE_MIN:
+                non = "montant trop petit"
+            if non is None:
                 ordres.append(acheter(etat, nom, m, marche, montant, s["raison"], maintenant, s["stop_pct"], s["heures"]))
+            elif nom in STRATEGIES and nom not in ARRETEES:
+                rater(etat, nom, m, marche, s, non, maintenant)
     return ordres
 
 
@@ -223,6 +270,16 @@ def ecrire(chemin: Path, texte: str) -> None:
     tmp = chemin.with_suffix(chemin.suffix + ".tmp")
     tmp.write_text(texte, encoding="utf-8")
     os.replace(tmp, chemin)
+
+
+def ajouter(fichier: Path, champs: list[str], lignes: list[dict]) -> None:
+    if lignes:
+        nouveau = not fichier.exists()
+        with fichier.open("a", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, champs)
+            if nouveau:
+                w.writeheader()
+            w.writerows(lignes)
 
 
 def bilan(ordres: list[dict], debut: str, maintenant: datetime) -> dict:
@@ -267,7 +324,9 @@ def resume(etat: dict, marche: dict, maintenant: datetime) -> dict:
     t, depart = total(etat, marche), POCHE * len(STRATEGIES)
     return {"argent_reel": False, "debut": etat["debut"], "dernier_tour": maintenant.isoformat(timespec="minutes"),
             "tours": etat["tours"], "minutes_sans_surveillance": etat.get("minutes_sans_surveillance", 0), "portefeuille": round(t, 2), "gain_net_pct": round((t / depart - 1) * 100, 2),
-            "arret": etat["arret"], "derniere_erreur": etat["derniere_erreur"], "poches": lignes}
+            "arret": etat["arret"], "derniere_erreur": etat["derniere_erreur"],
+            "limites": {"perte_jour_pct": PERTE_JOUR * 100, "baisse_max_pct": BAISSE_MAX * 100, "risque_famille_pct": RISQUE_FAMILLE * 100},
+            "signaux_rates": {"en_cours": len(etat.get("rates_ouverts", [])), "finis": etat.get("rates_finis", 0)}, "poches": lignes}
 
 
 def page(r: dict, ordres: list[dict]) -> str:
@@ -287,6 +346,7 @@ table{{border-collapse:collapse;width:100%;margin:1rem 0 2rem}}td,th{{text-align
 <p>Départ : {POCHE * len(STRATEGIES):.0f} €. {e('ARRÊTÉ : ' + r['arret'] if r['arret'] else 'En marche.')}</p>
 <table><tr><th>Poche</th><th>Valeur</th><th>Gain net</th><th>Trades finis</th><th>Gagnants</th><th>Frais</th><th>Positions</th></tr>{rangs}</table>
 <h2>Jugement automatique</h2><ul>{''.join(f"<li>{noms[n]} : {e(r['bilan'][n]['avis'])}</li>" for n in STRATEGIES)}</ul>
+<p>Signaux non suivis, étudiés à part sans argent : {r['signaux_rates']['en_cours']} en cours, {r['signaux_rates']['finis']} finis.</p>
 <h2>Derniers ordres fictifs</h2><table><tr>{''.join(f'<th>{c}</th>' for c in CHAMPS)}</tr>{hist}</table></html>"""
 
 
@@ -313,6 +373,7 @@ def noter_panne(erreur: Exception | None, maintenant: datetime) -> None:
 def main() -> int:
     maintenant = datetime.now(timezone.utc)
     f_etat, f_ordres, verrou = VIVANT / "etat.json", VIVANT / "ordres.csv", VIVANT / "verrou"
+    f_rates = VIVANT / "rates.csv"
     VIVANT.mkdir(parents=True, exist_ok=True)
     if verrou.exists() and time.time() - verrou.stat().st_mtime > 600:
         verrou.unlink()
@@ -330,14 +391,10 @@ def main() -> int:
             ecrire(f_etat, json.dumps(etat, ensure_ascii=False, indent=1))
             noter_panne(e, maintenant)
             return 1
+        finis = suivre_rates(etat, marche, maintenant)
         ordres = tour(etat, marche, maintenant)
-        if ordres:
-            nouveau = not f_ordres.exists()
-            with f_ordres.open("a", encoding="utf-8", newline="") as f:
-                w = csv.DictWriter(f, CHAMPS)
-                if nouveau:
-                    w.writeheader()
-                w.writerows(ordres)
+        ajouter(f_ordres, CHAMPS, ordres)
+        ajouter(f_rates, CHAMPS_RATES, finis)
         ecrire(f_etat, json.dumps(etat, ensure_ascii=False, indent=1))
         r = resume(etat, marche, maintenant)
         tous = []
@@ -345,6 +402,8 @@ def main() -> int:
             texte = f_ordres.read_text(encoding="utf-8")
             ecrire(COPIE / "robot_fictif_ordres.csv", texte)
             tous = list(csv.DictReader(texte.splitlines()))
+        if f_rates.exists():
+            ecrire(COPIE / "robot_fictif_rates.csv", f_rates.read_text(encoding="utf-8"))
         r["bilan"] = bilan(tous, etat["debut"], maintenant)
         ecrire(COPIE / "robot_fictif.json", json.dumps(r, ensure_ascii=False, indent=2) + "\n")
         if "--sans-page" not in sys.argv:

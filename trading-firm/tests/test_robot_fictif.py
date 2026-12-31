@@ -241,3 +241,63 @@ def test_note_impossible_ne_gene_pas_le_robot(robot, monkeypatch):
     monkeypatch.setattr(rf, "ecrire", refuse)
     robot(OSError("coupé"))
     assert json.loads((robot.dossier / "v" / "etat.json").read_text(encoding="utf-8"))["derniere_erreur"].endswith("coupé")
+
+
+def test_limites_accordees_par_bob():
+    assert (rf.PERTE_JOUR, rf.BAISSE_MAX, rf.RISQUE_FAMILLE) == (0.01, 0.05, 0.005)
+    assert set(rf.FAMILLES) == set(rf.STRATEGIES)
+
+
+def _chute():
+    c = calme()
+    b = bougies(c + [c[-1] * 0.95], T0)
+    return b, b[-1][0] + timedelta(hours=1, minutes=1)
+
+
+def test_une_famille_partage_une_seule_limite(monkeypatch):
+    b, t = _chute()
+    monkeypatch.setattr(rf, "PART_MAX", 1.0)          # la taille n'est plus freinée que par le risque
+    monkeypatch.setattr(rf, "RISQUE", 0.05)
+    e = rf.neuf(t)
+    ordres = seul(rf.tour(e, marche(b), t), "rebond_v1")
+    assert len(ordres) == 1 and rf.risque_famille(e, rf.FAMILLES["rebond_v1"]) == pytest.approx(650 * 0.005, rel=1e-6)
+    assert [(x["monnaie"], x["pourquoi"]) for x in e["rates_ouverts"]] == [("ETH", "limite de la famille")]
+    pos = e["poches"]["rebond_v1"]["positions"]["BTC"]
+    rf.tour(e, marche(b, pos["stop"]), t + timedelta(minutes=5))
+    assert e["poches"]["rebond_v1"]["gain_trades"] == pytest.approx(-650 * 0.005, rel=1e-6)
+
+
+def test_signal_rate_suivi_sans_toucher_au_portefeuille():
+    b, t = _chute()
+    e = rf.neuf(t)
+    e["jour"], e["valeur_debut_jour"] = t.date().isoformat(), 660.0          # −1,5 % dans la journée
+    assert not seul(rf.tour(e, marche(b), t), "rebond_v1")
+    assert {x["pourquoi"] for x in e["rates_ouverts"]} == {"perte du jour"}
+    avant = json.dumps(e["poches"])
+    prix = b[-1][4]
+    assert rf.suivre_rates(e, marche(b, prix * 1.001), t + timedelta(hours=1)) == []
+    finis = rf.suivre_rates(e, marche(b, prix * 1.05), t + timedelta(hours=24))
+    assert len(finis) == 2 and finis[0]["net_pct"] == pytest.approx((1.05 * 0.992 / 1.008 - 1) * 100, abs=0.001)
+    assert list(finis[0]) == rf.CHAMPS_RATES and not e["rates_ouverts"] and e["rates_finis"] == 2
+    assert json.dumps(e["poches"]) == avant
+
+
+def test_signal_vu_trop_tard_est_note(monkeypatch):
+    b, t = _chute()
+    e = rf.neuf(t)
+    rf.tour(e, marche(b), t + timedelta(hours=1))
+    assert {x["pourquoi"] for x in e["rates_ouverts"]} == {"vu trop tard"}
+    monkeypatch.setattr(rf, "ARRETEES", {"rebond_v1": "rejetée"})      # une idée rejetée n'est plus suivie, même imaginée
+    e = rf.neuf(t)
+    rf.tour(e, marche(b), t)
+    assert not e.get("rates_ouverts")
+
+
+def test_ancien_etat_du_pc_accepte():
+    b, t = _chute()
+    e = rf.neuf(t)
+    rf.acheter(e, "cassure_v1", "BTC", marche(b), 40, "essai", t, 0.02, 5)
+    assert "rates_ouverts" not in e
+    rf.suivre_rates(e, marche(b), t)
+    rf.tour(e, marche(b), t)
+    assert rf.resume(e, marche(b), t)["signaux_rates"]["finis"] == 0
