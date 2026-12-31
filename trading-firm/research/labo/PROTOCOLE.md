@@ -614,3 +614,23 @@ Affichés sans changer l'avis : financement à 0 et 30 %, frais doublés.
 **À savoir** : les gains sans frais de ces 171 stratégies étaient déjà lus ; leur p ne l'était pas. Ce sont **171 essais de plus** (342 pour l'usine).
 Au hasard, 1 ou 2 candidates sont attendues. Une candidate n'est pas validée. Avec 171 essais, seule une p sous 0,0003 résisterait à la correction.
 **Limites** : prix au comptant en guise de prix du contrat ; vrai financement non utilisé, il monte justement quand le marché monte ; tendances de plus de 20 jours toujours exclues.
+
+**Résultat (01/01/2027, `tri_contrats.csv`)** : 108 stratégies sur 171 gagnent après frais, **9 candidates**, contre 0 au comptant. L'ancien calcul est retrouvé à l'identique.
+| Famille | Candidates | Plus petite p |
+|---|---|---|
+| `volume_et_hausse` (volume 3 ou 6 fois la normale et heure en hausse) | 3 | 0,00054 (`_6_72`) |
+| `bande_haute` (prix loin au-dessus de sa moyenne) | 5 | 0,00072 (`_72_3`) |
+| `calme_puis_cassure` | 1 | 0,0066 (`_72_24`) |
+
+- **Test au hasard, écrit après avoir vu les 9** (`hasard_contrats.py`, 200 mondes, sens de chaque heure tiré au sort) : 0,6 candidate en moyenne, au moins 9 dans 1 monde sur 200,
+  p la plus petite aussi basse dans 2 % des mondes. L'effet n'est donc sans doute pas une simple chance SUR 2018-2020.
+- **Ce n'est PAS neuf fois une preuve** : c'est une seule idée, « suivre une forte hausse quelques jours ». Aucune p ne passe 0,0003.
+- `volume_et_hausse_6_72` : +50,7 % par an additionnés, pire baisse 22,8 points, +24,7 % en 2018 quand garder les 5 monnaies perdait 56,4 %. Plus de la moitié du gain vient d'ADA et XRP.
+- **Contre** : idée proche de `tendance_crypto_v2`, rejetée sur 2023-2026 (−1,8 % depuis mai 2025). Une étude trouve qu'un volume anormal annonce des gains plus BAS.
+  2018-2020 est ancien. Aucun gain futur ne s'en déduit.
+
+**Suite, figée ici** : l'unique hypothèse de la semaine du 04/01/2027 sera `volume_et_hausse_6_72`, sans aucun réglage, car sa p est la plus petite. Les huit autres n'iront pas à l'épreuve à sa place si elle échoue.
+- **Monnaies jamais lues chez nous** : les 15 plus grosses au 31/12/2020 selon un classement daté, hors monnaies stables et hors toutes celles déjà lues dans le dépôt.
+  Les monnaies mortes ou effondrées depuis restent dans la liste. Liste écrite et envoyée AVANT tout prix.
+- **Période** : 01/01/2021 à la veille de l'épreuve. **Coûts** : 0,07 % par ordre et le VRAI financement heure par heure ; s'il manque, 15 % par an.
+- Critères habituels, `controles_evenement.py` (signal de prix : jumeau « après » compté), et gain net positif depuis 2024. Essai n° 29, plus les 342 de l'usine affichés.
