@@ -32,8 +32,16 @@ def activite(graine):
     return pd.DataFrame({"adr": 1e5 * x(0.05), "sol": 1e6 * x(0.002), "cap": 1e9 * x(0.04)}, index=i)
 
 
+def reseau(graine):
+    i = pd.date_range("2018-01-01", "2020-12-31")
+    rng = np.random.default_rng(200 + graine)
+    x = lambda: 1e4 * np.exp(rng.normal(0, 0.1, len(i)))
+    return pd.DataFrame({"HashRate": 1e6 * np.exp(np.cumsum(rng.normal(0, 0.03, len(i)))), "FlowInExNtv": x(), "FlowOutExNtv": x()}, index=i)
+
+
 def monde(rebond=0.0):
-    return usine.enrichir({m: marche(k, rebond) for k, m in enumerate("ABCDE")}, {m: activite(k) for k, m in enumerate("ABCDE")})
+    return usine.enrichir({m: marche(k, rebond) for k, m in enumerate("ABCDE")}, {m: activite(k) for k, m in enumerate("ABCDE")},
+                          {m: reseau(k) for k, m in enumerate("ABCDE")})
 
 
 def test_catalogue_sans_doublon():
@@ -116,10 +124,10 @@ def test_les_autres_ne_regardent_pas_le_futur():
 def test_une_decision_par_semaine():
     m = monde()
     for f, p in usine.CATALOGUE:
-        if f in usine.SUR_ACTIVITE or f is usine.suiveuse:
+        if "hebdo" in f.__code__.co_names:
             x = pd.Series(np.asarray(f(m["C"], *p), float), index=m["C"].index)
             bouge = x.index[x.diff().fillna(0) != 0]
-            assert (len(bouge) > 5 or p[-1] == 5) and set(bouge.dayofweek) <= {6} and set(bouge.hour) <= {23}
+            assert (len(bouge) > 5 or (f is usine.suiveuse and p[-1] == 5)) and set(bouge.dayofweek) <= {6} and set(bouge.hour) <= {23}
 
 
 def source_activite(url, lues):
@@ -220,3 +228,59 @@ def test_panne_effacee_apres_un_tour_reussi(pc, monkeypatch):
     monkeypatch.setattr(usine, "tour", lambda: "ok")
     usine.essayer_un_tour()
     assert not panne.exists() and usine.rapporter()["panne"] is None
+
+
+def test_reseau_connu_avec_un_jour_entier_de_retard_et_absent_sans_donnee():
+    prix, res = {m: marche(k) for k, m in enumerate("AB")}, {"A": reseau(0)}
+    vrai = usine.enrichir(prix, None, res)
+    coupe = res["A"].copy()
+    coupe.loc["2019-06-10":] *= [7, 7, 9]
+    faux = usine.enrichir(prix, None, {"A": coupe})
+    colonnes = [c for c in vrai["A"] if c.startswith(("calcul_", "sortie_"))]
+    pareil = (vrai["A"][colonnes] == faux["A"][colonnes]).all(axis=1)
+    assert len(colonnes) == 7 and vrai["A"].loc[usine.DEBUT:, colonnes].notna().all().all()
+    assert pareil[usine.DEBUT:"2019-06-11 23:00"].all() and not pareil["2019-06-12 00:00"]
+    for f, p in usine.CATALOGUE:
+        if f in usine.SUR_RESEAU:
+            assert np.asarray(f(vrai["B"], *p)).sum() == 0 < np.asarray(f(vrai["A"], *p)).sum()
+
+
+def test_sens_des_regles_de_risque():
+    """Une monnaie agitée puis calme est achetée pendant le calme ; beaucoup de sorties des plateformes déclenche l'achat."""
+    d = marche(4)
+    r = d.c.pct_change().fillna(0).to_numpy().copy()
+    r[8000:10000] *= 5
+    d = d.assign(c=100 * np.cumprod(1 + r))
+    x = np.asarray(usine.periode_calme(d, 7, 50))
+    assert x[8400:9000].mean() < 0.1 < 0.9 < x[10400:11500].mean()
+    a = reseau(1).assign(FlowOutExNtv=1.0, FlowInExNtv=2.0)
+    a.loc["2019-06-01":, "FlowOutExNtv"] = 3.0
+    e = usine.enrichir({"A": d}, None, {"A": a})["A"]
+    x = pd.Series(np.asarray(usine.sorties_des_plateformes(e, 7, 0)), index=e.index)
+    assert x[:"2019-06-01"].sum() == 0 and x["2019-06-20":].all()
+
+
+def test_lecture_reseau_arretee_en_2021_et_panne_isolee(tmp_path, monkeypatch):
+    monkeypatch.setattr(usine, "VIVANT", tmp_path / "v")
+    monkeypatch.setattr(usine, "COPIE", tmp_path / "r")
+    lues = []
+
+    def source(url):
+        a = reseau(1)
+        yield "time,HashRate,FlowInExNtv,FlowOutExNtv\n"
+        for j, x in zip(a.index.strftime("%Y-%m-%d"), a.to_numpy()):
+            yield f"{j},{x[0]},{x[1]},{x[2]}\n"
+        for j in ("2021-01-01", "2021-01-02"):
+            lues.append(j)
+            yield f"{j},1,1,1\n"
+    monkeypatch.setattr(usine, "charger", lambda lire: {m: marche(k) for k, m in enumerate(usine.MONNAIES)})
+    monkeypatch.setattr(usine, "CATALOGUE", [(usine.mineurs, (7, 28)), (usine.periode_calme, (7, 50))])
+
+    def panne(url):
+        raise OSError("panne")
+    assert usine.tour(None, panne).startswith("1 ")
+    assert usine.tour(None, source).startswith("1 ") and set(lues) == {"2021-01-01"}
+    assert usine.tour(None, panne) == "catalogue fini"
+    assert usine.charger_reseau(None)["LTC"].columns.tolist() == ["HashRate"]
+    assert "empreinte" in usine.garder_prix()["BTC_reseau"]
+    assert not list((tmp_path / "r").glob("*reseau*"))

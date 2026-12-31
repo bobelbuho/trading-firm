@@ -28,6 +28,7 @@ MONNAIES = ("BTC", "ETH", "XRP", "LTC", "ADA")
 CHARGE, DEBUT, MILIEU, FIN = "2018-05-01", "2018-07-01", "2019-10-01", "2021-01-01"     # FIN exclue
 COUT = 0.0082                   # par ordre : 0,80 % de frais et 0,02 % d'écart
 PAR_TOUR = 60                   # Windows arrête un tour après 5 minutes
+RESEAU = {"BTC": ("HashRate", "FlowInExNtv", "FlowOutExNtv"), "ETH": ("HashRate", "FlowInExNtv", "FlowOutExNtv"), "LTC": ("HashRate",)}
 TRADES_MIN, P_MAX = 50, 0.01
 CHAMPS = ["essai", "date", "id", "trades", "investi_pct", "sans_frais_an_pct", "net_an_pct", "net_1re_moitie_pct",
           "net_2e_moitie_pct", "p", "avis"]
@@ -173,6 +174,42 @@ def suiveuse(d, heures, seuil):
 SUR_ACTIVITE = (adresses, detenteurs, valeur, usage_devant_prix)
 
 
+# ---------- Vague du 31/12/2026 : risque, attention et vendeurs forcés, toujours une décision par semaine ----------
+def periode_calme(d, jours, rang):
+    """La monnaie bouge peu, comparée à ses 90 derniers jours."""
+    v = d.c.pct_change().rolling(jours * 24).std()
+    return hebdo(v.rolling(90 * 24).rank(pct=True) < rang / 100, d)
+
+
+def plus_calme_que_les_autres(d, jours):
+    return hebdo(d.c.pct_change().rolling(jours * 24).std() < d[f"agitation_autres_{jours}"], d)
+
+
+def peu_echangee(d, jours, seuil):
+    """Volume des derniers jours sous celui des 30 jours d'avant : personne ne se dispute la monnaie."""
+    jour = d.v.rolling(24).sum()
+    avant, bruit = (getattr(jour.rolling(30 * 24), f)().shift(jours * 24) for f in ("mean", "std"))
+    return hebdo((d.v.rolling(jours * 24).sum() / jours - avant) / bruit < -seuil, d)
+
+
+def sans_gros_bond(d, jours, seuil):
+    """Pas de grands sauts vers le haut récemment : la monnaie n'a pas l'air d'un billet de loterie."""
+    return hebdo(d.c.pct_change().rolling(jours * 24).skew() < -seuil, d)
+
+
+def mineurs(d, court, long):
+    """La puissance de calcul remonte : les mineurs ne sont plus forcés de vendre. BTC, ETH et LTC seulement."""
+    return hebdo(d[f"calcul_{court}_{long}"] > 0, d)
+
+
+def sorties_des_plateformes(d, jours, base):
+    """Plus de monnaie quitte les plateformes qu'il n'en arrive (base 0), ou plus que d'habitude. BTC et ETH seulement."""
+    return hebdo(d[f"sortie_{jours}_{base}"] > 0, d)
+
+
+SUR_RESEAU = (mineurs, sorties_des_plateformes)
+
+
 # Tendances de 10 jours au plus : les tendances de 20 à 360 jours en crypto sont déjà REJETÉES (tendance_crypto_v2).
 CATALOGUE = [(elan, (n, s)) for n in (6, 12, 24, 72, 168) for s in (0, 2, 5)]
 CATALOGUE += [(moyennes, x) for x in ((6, 24), (12, 48), (24, 72), (24, 120), (48, 168), (72, 240))]
@@ -195,6 +232,13 @@ CATALOGUE += [(detenteurs, (n, b)) for n in (7, 28) for b in (90, 180)]
 CATALOGUE += [(valeur, (b, q)) for b in (90, 180) for q in (50, 70)]
 CATALOGUE += [(usage_devant_prix, (n,)) for n in (28, 56)]
 CATALOGUE += [(suiveuse, (n, s)) for n in (24, 72, 168) for s in (0, 5)]
+
+CATALOGUE += [(periode_calme, (n, q)) for n in (7, 28) for q in (30, 50)]
+CATALOGUE += [(plus_calme_que_les_autres, (n,)) for n in (3, 7)]
+CATALOGUE += [(peu_echangee, (n, s)) for n in (1, 7) for s in (0, 0.5)]
+CATALOGUE += [(sans_gros_bond, x) for x in ((7, 0), (7, 0.5), (28, 0))]
+CATALOGUE += [(mineurs, x) for x in ((3, 14), (7, 14), (7, 28))]
+CATALOGUE += [(sorties_des_plateformes, (n, b)) for n in (3, 7) for b in (0, 90)]
 
 
 def nom(f, p) -> str:
@@ -301,13 +345,59 @@ def charger_activite(lire=lire_lignes) -> dict:
     return sortie
 
 
-def enrichir(prix: dict, activite: dict | None) -> dict:
+def charger_reseau(lire=lire_lignes) -> dict:
+    """Puissance de calcul et passages par les plateformes. Fichier à part : celui de l'usage, déjà sur le PC, ne change pas."""
+    _, pd = _np()
+    sortie = {}
+    for m, voulues in RESEAU.items():
+        chemin = VIVANT / "prix_tri" / f"{m}_reseau.csv"
+        if not chemin.exists():
+            lignes = []
+            for x in csv.DictReader(lire(ACTIVITE.format(m.lower()))):
+                if x["time"][:10] >= FIN:
+                    break
+                if x["time"][:10] >= "2018-01-01":
+                    lignes.append([x["time"][:10]] + [x[c] for c in voulues])
+            a = pd.DataFrame(lignes, columns=["jour", *voulues]).set_index("jour").replace("", None)
+            if len(a.dropna()) < 0.99 * len(pd.date_range("2018-01-01", FIN, inclusive="left")):
+                raise OSError(f"{m} : {len(a.dropna())} jours de réseau seulement")
+            chemin.parent.mkdir(parents=True, exist_ok=True)
+            tmp = chemin.with_suffix(".tmp")
+            a.to_csv(tmp)
+            tmp.replace(chemin)
+        a = pd.read_csv(chemin, index_col=0, parse_dates=True).astype(float)
+        sortie[m] = a.reindex(pd.date_range(a.index[0], a.index[-1])).ffill()
+    return sortie
+
+
+def signaux_reseau(a, index):
+    """Connus avec un jour entier de retard, comme l'usage. Une monnaie sans la donnée n'est jamais achetée."""
+    _, pd = _np()
+    j = pd.DataFrame(index=pd.date_range("2018-01-01", FIN, inclusive="left") if a is None else a.index)
+    vide = pd.Series(float("nan"), index=j.index)
+    calcul = a.HashRate if a is not None else vide
+    solde = a.FlowOutExNtv - a.FlowInExNtv if a is not None and "FlowInExNtv" in a else vide
+    for c, l in ((3, 14), (7, 14), (7, 28)):
+        j[f"calcul_{c}_{l}"] = calcul.rolling(c).mean() / calcul.rolling(l).mean() - 1
+    for n in (3, 7):
+        s = solde.rolling(n).sum()
+        j[f"sortie_{n}_0"], j[f"sortie_{n}_90"] = s, s - s.rolling(90).median()
+    j.index = j.index + pd.Timedelta(days=2)
+    return {k: x.reindex(index, method="ffill") for k, x in j.items()}
+
+
+def enrichir(prix: dict, activite: dict | None, reseau: dict | None = None) -> dict:
     """Ajoute à chaque monnaie ce que font les autres, et son usage connu avec un jour entier de retard."""
     _, pd = _np()
     sortie = {}
     for m, d in prix.items():
         plus = {f"autres_{n}": pd.concat([x.c.pct_change(n) for k, x in prix.items() if k != m], axis=1).mean(axis=1)
                 for n in (24, 72, 168)} if len(prix) > 1 else {}
+        if len(prix) > 1:
+            plus |= {f"agitation_autres_{n}": pd.concat([x.c.pct_change().rolling(n * 24).std() for k, x in prix.items() if k != m],
+                                                        axis=1).mean(axis=1) for n in (3, 7)}
+        if reseau is not None:
+            plus |= signaux_reseau(reseau.get(m), d.index)
         if activite:
             a, j = activite[m], {}
             adr = a.adr.rolling(7).mean()
@@ -337,16 +427,18 @@ def tour(lire=lire_url, lire_activite=lire_lignes) -> str:
     reste = [(f, p) for f, p in CATALOGUE if nom(f, p) not in connus]
     if not reste:
         return "catalogue fini"
-    prix, activite = charger(lire), None
-    if any(f in SUR_ACTIVITE for f, _ in reste):
-        try:
-            activite = charger_activite(lire_activite)
-        except Exception:
-            # Source d'activité en panne : les autres stratégies passent quand même, celles-ci attendent.
-            reste = [(f, p) for f, p in reste if f not in SUR_ACTIVITE]
-            if not reste:
-                raise
-    prix, reste = enrichir(prix, activite), reste[:PAR_TOUR]
+    prix, sources = charger(lire), []
+    for familles, charger_source in ((SUR_ACTIVITE, charger_activite), (SUR_RESEAU, charger_reseau)):
+        sources.append(None)
+        if any(f in familles for f, _ in reste):
+            try:
+                sources[-1] = charger_source(lire_activite)
+            except Exception:
+                # Source en panne : les autres stratégies passent quand même, celles-ci attendent.
+                reste = [(f, p) for f, p in reste if f not in familles]
+                if not reste:
+                    raise
+    prix, reste = enrichir(prix, *sources), reste[:PAR_TOUR]
     VIVANT.mkdir(parents=True, exist_ok=True)
     jour, neufs = datetime.now(timezone.utc).date().isoformat(), []
     for i, (f, p) in enumerate(reste, len(faits) + 1):
@@ -380,7 +472,7 @@ def garder_prix() -> dict:
     L'usage des monnaies (Coin Metrics) reste sur le PC : seule son empreinte est publiée."""
     suivi = {}
     for m in MONNAIES:
-        for cle, copier in ((m, True), (f"{m}_activite", False)):
+        for cle, copier in ((m, True), (f"{m}_activite", False), (f"{m}_reseau", False)):
             source = VIVANT / "prix_tri" / f"{cle}.csv"
             if not source.exists():
                 continue

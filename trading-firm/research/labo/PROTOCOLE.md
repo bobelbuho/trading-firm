@@ -520,3 +520,63 @@ Elektrische Licht- und Kraftanlagen, +12,1 % ; Softship, 11,66 à 14,35 €. Les
 **Déclaré** : aucune série de cours lue. Vus dans des textes : le plus haut d'Agosi avant l'assemblée (172,00 €) et un prix hors bourse de Sachsenmilch.
 
 Compteur inchangé : 28 essais, plus les 1 430 ; usine : 151 stratégies. **Aucune nouvelle hypothèse.**
+
+---
+
+# Usine, vague du 31/12/2026 — 20 stratégies sur le risque, l'attention et les vendeurs forcés, figées AVANT leur premier passage
+
+Une seule décision par semaine (dimanche, 23 h UTC), achat seulement. Critères de tri et frais inchangés. Aucun gain calculé à cette date.
+| Famille | Achat pour la semaine si | Réglages | Étude |
+|---|---|---|---|
+| `periode_calme` | la monnaie bouge peu, comparée à ses 90 derniers jours (rang sous 30 ou 50 %) | sur 7, 28 j | Lee et Wang 2024 |
+| `plus_calme_que_les_autres` | elle bouge moins que la moyenne des 4 autres | 3, 7 j | Lee et Wang ; Kaya et Mostowfi 2022 |
+| `peu_echangee` | son volume est sous celui des 30 jours d'avant (0 ou 0,5 écart) | 1, 7 j | Garfinkel et coauteurs |
+| `sans_gros_bond` | pas de grands sauts vers le haut (asymétrie sous 0 ou −0,5) | 7 j ; 28 j à 0 | Jia, Liu et Yan 2021 |
+| `mineurs` | la puissance de calcul remonte (moyenne courte au-dessus de la longue) ; BTC, ETH, LTC | 3/14, 7/14, 7/28 j | Wei et coauteurs 2024 |
+| `sorties_des_plateformes` | plus de monnaie quitte les plateformes qu'il n'en arrive, ou plus que d'habitude ; BTC, ETH | 3, 7 j | arXiv 2411.06327 |
+
+**Qui paierait ce gain** : ceux qui paient trop cher les monnaies agitées, à la mode ou « billet de loterie » (quatre premières familles) ;
+les vendeurs pressés, mineurs ou déposants, qui font baisser le prix un moment (deux dernières).
+
+**Contre ces idées**
+- Lee et Wang : 3,0 à 3,7 % par semaine entre les plus calmes et les plus agitées, mais sur 100 monnaies, avec ventes à découvert et sans frais. Nous en avons 5, à l'achat.
+- Jia, Liu et Yan trouvent le signe CONTRAIRE pour l'agitation : plus elle est forte, plus le gain suivant est haut.
+- Garfinkel : l'effet est surtout sur un ou deux jours, et disparaît quand la vente à découvert est possible, ce qui est le cas de nos 5 monnaies.
+- Wei : la prévision hors échantillon de la puissance de calcul est minuscule (0,02 à 0,84 % des variations), avec 0,044 % de frais au lieu de 0,82 %.
+- arXiv 2411.06327 : l'effet est mesuré sur 1 à 6 heures. Il existe pour l'éther, presque pas pour le bitcoin. Rien ne dit qu'il dure une semaine.
+- Ces études couvrent en tout ou partie 2018-2020 : une candidate resterait entièrement à prouver.
+
+**Lu avant de figer** : les prix du tri, pour compter les achats, sans calculer aucun gain. Cinq réglages prévus au départ faisaient 20 à 34 trades, donc
+ne pouvaient jamais atteindre les 50 exigés (`plus_calme` 28 j, `mineurs` 14/56 et 30/60, `sorties` 28 j deux fois). Remplacés par des réglages plus courts, avant tout gain.
+Les 20 retenus font de 52 à 175 trades. Comparés à « le prix a baissé sur 7 jours », la plupart ont peu de lien (environ 40 à 60 % des semaines pareilles).
+`peu_echangee` décide un peu comme une baisse sur ADA (60 à 68 %), et `mineurs` comme une hausse sur LTC (60 à 69 % des semaines).
+**Exception : `sans_gros_bond` sur 7 jours décide comme « le prix a baissé sur 7 jours » 65 à 73 % des semaines.**
+
+**Règles pour l'épreuve d'une candidate, écrites avant tout résultat**
+- `sans_gros_bond_7_*` : traitée comme « achat après une chute » (seulement XRP, LTC et ADA à partir de 2023).
+- Les autres : prix déjà lus à déclarer (tableau du 30/12). La taille selon l'agitation a déjà servi dans `tendance_crypto_v2` : à déclarer pour les deux familles de calme.
+- **Jumelle à battre après frais**, sur les mêmes semaines et monnaies : `plus_calme_que_les_autres` contre la garde du bitcoin seul (elle le choisit 92 % des semaines) ;
+  `sans_gros_bond_n` contre « le prix a baissé sur n jours » ; `mineurs` contre « le prix a monté sur n jours », n étant la moyenne longue ;
+  `peu_echangee_n` contre « le prix a baissé sur 7 jours » ; et en plus `periode_calme`, `peu_echangee` et `sorties_des_plateformes` contre la même part d'argent investie en permanence.
+
+**Données** : prix du tri, et Coin Metrics pour la puissance de calcul et les passages par les plateformes, avec un jour entier de retard. Lecture arrêtée à la première
+ligne de 2021. Regardé avant de figer : dates et cases vides, puis les seules décisions. Mêmes limites que le 30/12 : licence non commerciale, série arrêtée au
+23/05/2026, corrections après coup invisibles. Une monnaie sans la donnée n'est jamais achetée : pour `mineurs` et `sorties`, le gain affiché, moyenne des 5, est donc dilué.
+
+**Essai sur des mondes inventés, agitation par vagues** (`research/labo/puissance_usine_2.py`) :
+| Avantage ajouté à `periode_calme_7_50`, par semaine tenue | Mondes | Au moins une candidate | La bonne règle trouvée |
+|---|---|---|---|
+| aucun | 100 | 1 | 0 |
+| aucun, marché qui monte | 100 | 1 | 0 |
+| 1 % | 40 | 0 | 0 |
+| 2 % | 40 | 1 | 1 |
+| 3 % | 40 | 5 | 5 |
+| 4 % | 40 | 13 | 13 |
+
+**Le tri voit très mal ce type d'avantage** : même 4 % par semaine est raté deux fois sur trois. Zéro candidate voudra dire « pas d'avantage énorme », pas « idée fausse ».
+Ce n'est PAS une raison d'adoucir le tri.
+
+Écarté : « MAX momentum » (acheter après le plus gros jour de hausse), car c'est une tendance, dont les prix récents sont déjà vus ; valeur du marché / prix de revient (MVRV),
+car l'étude lue ne compte que 3 trades en onze ans ; nombre de transactions, variante de `adresses`.
+Vérifié : avec le nouveau code et les prix publiés par le PC, les 151 anciennes stratégies redonnent exactement les 151 lignes de `usine.csv`.
+Total de l'usine après ce passage : 171 essais, 27 familles. Compteur ordinaire inchangé : 28. **Aucune nouvelle hypothèse.**
