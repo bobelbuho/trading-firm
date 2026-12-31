@@ -601,3 +601,16 @@ Avant ce changement : 2 trades finis, portefeuille à 649,80 €.
 
 Battre un jumeau n'est PAS une preuve : au hasard, chacun est battu environ une fois sur deux. La p corrigée reste exigée.
 Le tri de l'usine et les épreuves passées ne changent pas. **Écarté du guide** : les passages toutes les heures ou 2 heures (limite d'usage), et le test « 12 cas sur 20 », trop facile.
+
+---
+
+# Tri refait avec les frais des contrats perpétuels — figé le 01/01/2027 AVANT de lancer le calcul
+
+**Pourquoi** : 87 stratégies sur 171 gagnaient avant frais et perdaient après, à 0,82 % par ordre. Sur les contrats perpétuels de Kraken ouverts à l'Espace économique
+européen, un ordre immédiat coûte 0,05 % au premier palier. Le levier n'est PAS utilisé : une fois l'argent investi, jamais plus.
+**Calcul** : `research/labo/tri_contrats.py`. Mêmes 171 décisions, mêmes prix 2018-2020, mêmes critères (50 trades, deux moitiés positives, p < 0,01).
+Seuls changent les coûts : 0,07 % par ordre, écart compris, et **15 % par an de financement payé par l'acheteur** (moyenne du bitcoin 2020-2024 d'une étude).
+Affichés sans changer l'avis : financement à 0 et 30 %, frais doublés.
+**À savoir** : les gains sans frais de ces 171 stratégies étaient déjà lus ; leur p ne l'était pas. Ce sont **171 essais de plus** (342 pour l'usine).
+Au hasard, 1 ou 2 candidates sont attendues. Une candidate n'est pas validée. Avec 171 essais, seule une p sous 0,0003 résisterait à la correction.
+**Limites** : prix au comptant en guise de prix du contrat ; vrai financement non utilisé, il monte justement quand le marché monte ; tendances de plus de 20 jours toujours exclues.
