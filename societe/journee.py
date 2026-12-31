@@ -110,6 +110,8 @@ def travailler(etat: dict) -> None:
 
     ok, sortie = lancer([python, "research/collecter_prix.py"], RACINE / "trading-firm", 30)
     etat["prix"] = fin(sortie, 200).splitlines()[-1] if ok and sortie else "échec"
+    if etat["prix"] == "échec":
+        etat["erreurs"].append("prix : " + (fin(sortie) or "aucune réponse de la collecte"))
 
 
 def envoyer() -> bool:
