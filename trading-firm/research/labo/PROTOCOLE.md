@@ -692,3 +692,20 @@ REJETÉE = pas de repêchage, et aucune des huit autres candidates du tri ne pre
 
 **Prix non publiés** : les conditions de Binance ne permettent pas de les redistribuer. Le PC garde les fichiers dans `journal/` ; `resultats/` ne reçoit que
 l'empreinte de chaque série et la liste des trades (dates, durée, gain).
+
+**Code écrit le 01/01/2027, après l'envoi de la liste** : `research/validate_volume_et_hausse_6_72.py`. Il refuse de tourner avant le 04/01/2027. Aucun prix lu.
+Un trade est compté comme un vrai contrat : financement sur la valeur du moment, frais sur l'achat et sur la vente.
+
+**Essai sur prix INVENTÉS** (`puissance_volume_et_hausse.py`, 400 mondes par ligne, 11 monnaies liées au même marché, financement 15 %/an, environ 490 trades)
+| Monde | L'épreuve dit oui |
+|---|---|
+| Hasard, marché plat | 2,5 % |
+| Hasard, marché qui monte de 60 % par an | 3,5 % |
+| Hasard, marché qui monte quand il s'agite | 5,0 % |
+| Vrai avantage de 1 % sur les 72 h | 49 % |
+| Vrai avantage de 2 % / 3 % / 5 % | 93 % / 99 % / 100 % |
+
+- **Une réussite peut donc rester un coup de chance**, jusqu'à 1 fois sur 20 : c'est pour cela que la p corrigée et le suivi en démo restent exigés.
+- **Un échec ne prouvera pas qu'un petit avantage de 1 % n'existe pas.** Il ne sera pas repêché pour autant.
+- Le gain moyen par trade est positif même au hasard (+0,26 % en marché plat) : une monnaie agitée monte un peu plus en % qu'elle ne baisse. Ne jamais citer ce chiffre seul.
+- **Non vérifié d'ici** : la vraie archive de Binance (accès refusé depuis le cloud), ses colonnes de financement et le nombre réel de trades.
