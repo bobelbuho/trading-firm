@@ -1,13 +1,22 @@
 {
   "argent_reel": false,
   "debut": "2026-12-29T21:58+00:00",
-  "dernier_tour": "2026-12-31T23:24+00:00",
-  "tours": 594,
+  "dernier_tour": "2027-01-01T21:49+00:00",
+  "tours": 863,
   "minutes_sans_surveillance": 0,
-  "portefeuille": 649.8,
-  "gain_net_pct": -0.03,
+  "portefeuille": 647.2,
+  "gain_net_pct": -0.43,
   "arret": null,
   "derniere_erreur": null,
+  "limites": {
+    "perte_jour_pct": 1.0,
+    "baisse_max_pct": 5.0,
+    "risque_famille_pct": 0.5
+  },
+  "signaux_rates": {
+    "en_cours": 0,
+    "finis": 0
+  },
   "poches": {
     "rebond_v1": {
       "valeur": 325.0,
@@ -19,11 +28,11 @@
       "pause": "rejetée par l'épreuve sur prix passés le 29/12/2026"
     },
     "cassure_v1": {
-      "valeur": 324.8,
-      "gain_net_pct": -0.06,
-      "trades_finis": 2,
+      "valeur": 322.2,
+      "gain_net_pct": -0.86,
+      "trades_finis": 4,
       "gagnants": 1,
-      "frais_payes": 1.3,
+      "frais_payes": 2.57,
       "positions": {},
       "pause": null
     },
@@ -37,8 +46,8 @@
       "pause": null
     },
     "garder": {
-      "valeur": 332.21,
-      "gain_net_pct": 2.22,
+      "valeur": 323.52,
+      "gain_net_pct": -0.46,
       "trades_finis": 0,
       "gagnants": 0,
       "frais_payes": 2.58,
@@ -58,11 +67,11 @@
       "avis": "trop tôt : 0/30 trades, 2/90 jours"
     },
     "cassure_v1": {
-      "trades": 2,
-      "net_par_trade_pct": -0.247,
-      "avant_frais_par_trade_pct": 1.347,
-      "solidite_t": -0.31,
-      "avis": "trop tôt : 2/30 trades, 2/90 jours"
+      "trades": 4,
+      "net_par_trade_pct": -1.732,
+      "avant_frais_par_trade_pct": -0.144,
+      "solidite_t": -1.89,
+      "avis": "trop tôt : 4/30 trades, 2/90 jours"
     },
     "hasard": {
       "trades": 0,

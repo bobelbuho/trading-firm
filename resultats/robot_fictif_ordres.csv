@@ -5,3 +5,7 @@ heure,poche,monnaie,action,prix,montant,frais,gain_net,raison
 2026-12-30T06:04+00:00,cassure_v1,ETH,ACHAT,1485.14,40.54,0.32,,cassure du matin
 2026-12-30T23:04+00:00,cassure_v1,BTC,VENTE,46926.3,40.84,0.33,0.22,durée atteinte
 2026-12-30T23:04+00:00,cassure_v1,ETH,VENTE,1493.57,40.12,0.32,-0.42,durée atteinte
+2027-01-01T10:04+00:00,cassure_v1,BTC,ACHAT,47004.2,40.6,0.32,,cassure du matin
+2027-01-01T10:04+00:00,cassure_v1,ETH,ACHAT,1531.84,40.52,0.32,,cassure du matin
+2027-01-01T14:34+00:00,cassure_v1,BTC,VENTE,46248.9,39.31,0.32,-1.29,stop
+2027-01-01T21:09+00:00,cassure_v1,ETH,VENTE,1505.91,39.2,0.32,-1.32,stop
