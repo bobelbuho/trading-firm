@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from research import collecter_prix, garder_iota
+from research import collecter_prix, garder_iota, resumer_volume_et_hausse
 from research.validate_tendance_crypto_v2 import empreinte
 
 SERIE = pd.Series([1.9234, 0.1, 0.123456], index=pd.date_range("2018-05-31", periods=3))
@@ -49,6 +49,10 @@ def test_la_collecte_annonce_iota_sur_sa_derniere_ligne(tmp_path, monkeypatch, c
     monkeypatch.setattr(collecter_prix, "MARCHES", {"etf": ["SPY"]})
     monkeypatch.setattr(collecter_prix, "telecharger", lambda t: SERIE.to_frame("Close"))
     monkeypatch.setattr(garder_iota, "garder", lambda: "déjà gardé")
+    monkeypatch.setattr(resumer_volume_et_hausse, "resumer", lambda: None)      # le test ne dépend pas du verdict sur le PC
     collecter_prix.main()
     assert capsys.readouterr().out.splitlines()[-1] == "1 marchés enregistrés dans prix.zip ; IOTA : déjà gardé"
     assert (tmp_path / "prix.zip").exists()
+    monkeypatch.setattr(resumer_volume_et_hausse, "resumer", lambda: "15 monnaies publiées")
+    collecter_prix.main()
+    assert capsys.readouterr().out.splitlines()[-1].endswith("IOTA : déjà gardé ; résumé de l'épreuve : 15 monnaies publiées")

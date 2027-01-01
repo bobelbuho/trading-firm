@@ -63,9 +63,10 @@ def main() -> None:
                 print(f"  {ticker:10s} {len(df)} jours, {df.index[0]} -> {df.index[-1]}", flush=True)
                 time.sleep(0.4)
     temporaire.replace(SORTIE)
-    from research import garder_iota      # après l'enregistrement : une panne ici ne perd pas prix.zip
+    from research import garder_iota, resumer_volume_et_hausse      # après l'enregistrement : une panne ici ne perd pas prix.zip
+    resume = resumer_volume_et_hausse.resumer()                     # rien tant que l'épreuve n'a pas de verdict
     print(f"\n{ok} marchés enregistrés dans prix.zip" + (f", introuvables : {', '.join(ko)}" if ko else "")
-          + f" ; IOTA : {garder_iota.garder()}")
+          + f" ; IOTA : {garder_iota.garder()}" + (f" ; résumé de l'épreuve : {resume}" if resume else ""))
 
 
 if __name__ == "__main__":
