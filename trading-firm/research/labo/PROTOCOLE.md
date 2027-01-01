@@ -709,3 +709,14 @@ Un trade est compté comme un vrai contrat : financement sur la valeur du moment
 - **Un échec ne prouvera pas qu'un petit avantage de 1 % n'existe pas.** Il ne sera pas repêché pour autant.
 - Le gain moyen par trade est positif même au hasard (+0,26 % en marché plat) : une monnaie agitée monte un peu plus en % qu'elle ne baisse. Ne jamais citer ce chiffre seul.
 - **Non vérifié d'ici** : la vraie archive de Binance (accès refusé depuis le cloud), ses colonnes de financement et le nombre réel de trades.
+
+---
+
+# Usine : objection du 11e passage du Contrôle acceptée — écrite le 01/01/2027
+
+**`sorties_des_plateformes`** : pour compter ces sorties, il faut savoir quelles adresses appartiennent aux plateformes. Cette liste s'allonge et l'historique est alors
+recalculé : le passé affiché peut contenir ce que personne ne savait à l'époque. Le retard d'un jour ne corrige PAS ce défaut. Effet sur les décisions : non mesuré.
+Une candidate de cette famille ne va en épreuve qu'avec des données gardées telles qu'elles étaient connues à l'époque. Sinon, seul un suivi en direct peut la juger.
+
+**À savoir** : le Contrôle voulait ce texte avant la lecture des 20 résultats ; ils étaient déjà lus (essais 152 à 171). Sans effet : 0 candidate parmi les 20,
+au comptant comme avec les frais des contrats. Usine au comptant : 171 essais, 0 candidate.
