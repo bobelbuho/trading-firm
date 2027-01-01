@@ -6,3 +6,4 @@ numpy>=1.26
 pandas>=2.2
 arch>=7.0
 skfolio>=0.10
+scikit-learn>=1.5

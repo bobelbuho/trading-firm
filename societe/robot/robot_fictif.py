@@ -418,6 +418,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    import minutes
     import mise_a_jour
     import usine
     try:
@@ -425,4 +426,5 @@ if __name__ == "__main__":
     finally:
         mise_a_jour.sans_risque()
         usine.sans_risque()
+        minutes.sans_risque()
     sys.exit(code)

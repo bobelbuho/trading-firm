@@ -810,3 +810,51 @@ Bob juge une épreuve par semaine trop lente. La limite « une nouvelle hypothè
 
 **Prix de la vitesse** : avec p < 0,01, un petit avantage réel sera plus souvent refusé. Viser d'abord les idées à beaucoup d'événements, donc mesurables.
 **Objectif de Bob** : une stratégie qui passe avant le 31/01/2027. C'est un but de travail, pas une raison d'adoucir un critère. « Aucune n'a passé » reste une réponse possible.
+
+---
+
+# Vague 8 — grande épreuve de janvier : 60 stratégies la même nuit, figée le 02/01/2027 AVANT tout prix
+
+Bob demande un test final toutes les 2 heures. Des épreuves séparées sur les mêmes prix useraient ces prix une par une. Mieux : toutes les stratégies prêtes passent ENSEMBLE,
+avec une seule correction du hasard. Code : `research/validate_grande_epreuve_2027_01.py`. Essai n° 30. Elle prend **5 des 10 places** de janvier (risque de 5 %).
+
+**Stratégies** : les 60 du `CATALOGUE` qui gagnent après frais sur les deux moitiés de 2018-2020 (`tri_contrats.csv`, 50 trades au moins), sans aucun réglage.
+Exclues : `volume_et_hausse` (essai 29, jugée à part) et les règles qui demandent des données d'usage ou de réseau.
+**Changement déclaré** : le 01/01, il était écrit que les huit autres candidates du tri ne remplaceraient pas `volume_et_hausse_6_72` si elle échouait. Elles sont ici examinées en même temps,
+corrigées pour 60, et figées avant qu'un seul prix de ces monnaies soit lu par l'une des deux épreuves. Ce n'est permis QUE si ce texte est envoyé avant la lecture. Le Contrôle peut s'y opposer.
+**Prix et coûts** : ceux de la vague 7 (15 monnaies, contrats, vrai financement, 0,07 % par ordre). Pas avant le 05/01/2027 ; un mois de décembre incomplet annule l'épreuve sans rien consommer.
+
+**Examen, 2021-2025. Il faut TOUT**
+1. au moins 100 trades ; 2. gain net positif ; 3. **p < 0,05 pour les 60 ensemble** : chance qu'au moins une stratégie sans valeur batte autant la même exposition constante (semaines tirées par blocs de 4) ;
+4. positif avec frais doublés ; 5. positif sans la meilleure monnaie ; 6. positif avec une heure de retard ; 7. positif sans les 3 meilleures semaines ;
+8. taille réduite jusqu'à ce que la pire baisse passée soit de 20 % : il doit rester au moins 10 % par an. Jamais de levier.
+**Confirmation, année 2026** (idée de Bob), calculée pour les seules reçues à l'examen : gain net positif, positif avec frais doublés, et mieux que la même exposition constante.
+REJETÉE = pas de repêchage. REÇUE = suivi fictif seulement.
+
+**Essai sur prix INVENTÉS** (`puissance_grande_epreuve.py`)
+| Monde | Au moins une reçue |
+|---|---|
+| Hasard, marché plat / +60 % par an / hausse par vagues | p jamais franchie : 0 sur 40 / 40 / 70 |
+| Vraie tendance faible | 0 sur 40 (ancien critère 8) |
+| Vraie tendance moyenne / forte | 6 sur 16 / 14 sur 16 |
+Le critère 8 a été changé au vu de ces mondes inventés : l'ancien (« pire baisse 20 % au plus » à pleine taille) refusait 11 des 13 mondes à tendance moyenne dont la p passait. Une petite vraie tendance sera presque toujours ratée.
+
+# Suivi fictif : l'année cachée remplace les 90 jours — décision du 02/01/2027, demandée par Bob
+
+90 jours en direct prouvent peu : trop peu de trades. Une année entière jamais lue prouve davantage. Pour une stratégie REÇUE et acceptée par le Contrôle, le suivi fictif en direct ne sert plus
+à prouver le gain mais à vérifier l'EXÉCUTION : **14 jours et 10 trades au moins**, mêmes décisions que le calcul, coût réel par ordre au plus égal à 0,14 %, aucune panne qui laisse une position ouverte sans surveillance.
+Sinon, le suivi continue. L'argent réel reste une décision de Bob, avec 50 € au plus au départ et sans levier. `cassure_v1`, jamais passée en épreuve, garde 90 jours et 30 trades.
+
+# Outil de prévision — écrit le 02/01/2027, prix 2018-2020 seulement
+
+`research/labo/prevision.py` donne la chance que le prix soit plus haut dans 1, 24 ou 72 heures. Il apprend sur le passé et prévoit le trimestre suivant. 6 essais de laboratoire, aucun réglage après lecture.
+| Horizon 1 h, arbres | Prévisions | Réussite | Gain net par trade (0,14 % de frais) |
+|---|---|---|---|
+| toutes | 87 475 | 55,0 % | −0,106 % |
+| confiance d'au moins 60 % | 14 504 | 61,3 % | −0,049 % |
+| confiance d'au moins 80 % | 0 | | |
+À 24 h : 55,0 %, puis 56,9 % (1 301 prévisions). À 72 h : 52,5 %. Une confiance de 80 % ne sort que 14 fois à 24 h (78,6 %) : trop peu pour conclure.
+- **80 % de réussite n'est PAS un critère** : viser +1 % en risquant −4 %, achats au hasard, réussit 76,5 % du temps et perd 0,31 % par trade. Critère : gain après frais, et chance annoncée égale à la chance observée.
+- **Doute principal** : l'avantage à 1 h peut venir de l'aller-retour entre prix d'achat et de vente, invendable en vrai. Les minutes trancheront : mêmes prévisions, entrée 0, 1 et 5 minutes plus tard.
+- **Minutes** : `societe/robot/minutes.py` télécharge sur le PC les archives 1 minute de Binance (5 monnaies 2018-2020 d'abord, puis 20 monnaies depuis 2021, STOCKÉES sans être lues ; 8 Go au plus).
+  Six scores prévus d'avance (1 et 24 h, entrée à 0, 1 et 5 minutes, avec et sans les minutes), dans `resultats/prevision_minutes.csv`. Aucun n'est une validation.
