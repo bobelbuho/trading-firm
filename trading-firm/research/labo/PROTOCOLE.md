@@ -784,3 +784,29 @@ fonds de tendance affiché à côté. Règle 120/250, revue tous les 5 jours, ta
 Sources : [ES=F](https://marketparquet.com/guides/free-es-mes-futures-historical-data), [Main et coauteurs](https://farmdoc.illinois.edu/assets/meetings/nccc134/conf_2013/pdf/Main_Irwin_Sanders_Smith_NCCC-134_2013.pdf),
 [Goulding, Harvey et Mazzoleni](https://people.duke.edu/~charvey/Research/Published_Papers/P167_Breaking_bad_trends.pdf), [CFA Institute](https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/decoding-cta-allocations-by-trend-horizon),
 [Kraken, contrats EEE](https://support.kraken.com/articles/perpetual-contract-specifications-for-clients-in-the-eea), [IG, financement](https://ig.com/ie/markets/commodities/commodities-cfd-costs-and-details). Pages lues par un outil qui résume.
+
+---
+
+# Rythme accéléré — règle écrite le 02/01/2027 à la demande de Bob, AVANT toute épreuve de janvier
+
+Bob juge une épreuve par semaine trop lente. La limite « une nouvelle hypothèse par semaine » est remplacée, pour toutes les épreuves déposées à partir d'aujourd'hui.
+
+**Pourquoi la limite existait** : plus on essaie d'idées, plus le hasard en fait passer une. Quatre épreuves par mois à p < 0,05 laissaient jusqu'à 20 % de risque par mois d'en accepter une mauvaise.
+**Nouvelle règle** : plus d'épreuves, chacune plus sévère.
+| Janvier 2027 | Nombre | p exigée | Risque additionné |
+|---|---|---|---|
+| `volume_et_hausse_6_72` (essai 29), critères déjà figés, INCHANGÉS | 1 | < 0,05 | 5 % |
+| Nouvelles épreuves | 10 au plus | **< 0,01** | 10 % |
+| Total | 11 au plus | | 15 % au plus, contre 20 % avant |
+
+- Ce risque suppose que chaque p est juste. Dans un marché qui monte quand il s'agite, le Contrôle a mesuré 6 % au lieu de 5 : il peut exiger plus.
+- Chaque mois suivant : 10 épreuves au plus, p < 0,01. Une place non utilisée n'est pas reportée. Une épreuve annulée par une panne de prix, sans verdict, ne prend pas de place.
+- Aucune limite par jour ni par semaine : dès que le Contrôle accepte une épreuve, elle peut passer.
+- **Tout le reste est inchangé** : règle et critères écrits avant les prix, prix déjà vus déclarés, frais et financement, `controles_evenement.py` pour les signaux, relecture et veto du Contrôle,
+  passage unique, aucun repêchage, compteur d'essais, p corrigée affichée, VALIDÉE = démo seulement.
+- **Pas deux variantes de la même idée dans un mois.** Les huit autres candidates du tri du 01/01 restent exclues : elles ne remplacent pas `volume_et_hausse_6_72`.
+- Deux épreuves sur les mêmes prix ne sont permises que si les deux sont figées et envoyées avant que la première ait lu ces prix.
+- L'usine garde son compteur à part et ses critères de tri.
+
+**Prix de la vitesse** : avec p < 0,01, un petit avantage réel sera plus souvent refusé. Viser d'abord les idées à beaucoup d'événements, donc mesurables.
+**Objectif de Bob** : une stratégie qui passe avant le 31/01/2027. C'est un but de travail, pas une raison d'adoucir un critère. « Aucune n'a passé » reste une réponse possible.
