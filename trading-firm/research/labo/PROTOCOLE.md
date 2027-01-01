@@ -634,3 +634,61 @@ Au hasard, 1 ou 2 candidates sont attendues. Une candidate n'est pas validée. A
   Les monnaies mortes ou effondrées depuis restent dans la liste. Liste écrite et envoyée AVANT tout prix.
 - **Période** : 01/01/2021 à la veille de l'épreuve. **Coûts** : 0,07 % par ordre et le VRAI financement heure par heure ; s'il manque, 15 % par an.
 - Critères habituels, `controles_evenement.py` (signal de prix : jumeau « après » compté), et gain net positif depuis 2024. Essai n° 29, plus les 342 de l'usine affichés.
+
+---
+
+# Vague 7 — `volume_et_hausse_6_72` : liste des 15 monnaies et derniers détails, écrits le 01/01/2027 AVANT tout prix et avant le code
+
+Complète la « Suite, figée ici » ci-dessus, sans rien adoucir. Unique hypothèse de la semaine du 04/01/2027. **Essai n° 29.** Rien ne peut être passé avant le 04/01/2027.
+
+**Classement daté** : CoinMarketCap, photo du 31/12/2020 (https://coinmarketcap.com/historical/20201231/). Rangs 1 à 20 écrits sur la page ; la suite est
+l'ordre d'apparition, lu par un outil qui résume. Le 21e au 26e peuvent donc être mal placés entre eux, mais les six sont dans la liste : leur ordre ne change rien.
+
+| Décision | Monnaies, dans l'ordre du classement |
+|---|---|
+| **Gardées, 15** | DOT, BNB, LINK, BSV, XMR, EOS, TRX, THETA, XTZ, UNI, LEO, ATOM, CRO, CEL, VET |
+| Écartées, déjà lues par une règle chez nous | BTC, ETH, XRP, LTC, BCH, ADA, XLM, XEM (plus loin : DASH, IOTA) |
+| Écartées, monnaies stables | USDT, USDC (plus loin : DAI) |
+| Écartée, copie du bitcoin | WBTC : son prix EST celui du bitcoin, déjà lu |
+
+- **Première non retenue** : Filecoin, puis Aave et Neo. La photo de la veille donne les mêmes 15 ; celle du 27/12 aurait mis Neo à la place d'Uniswap.
+- **BNB** : ses prix journaliers sont téléchargés dans `prix.zip` par la collecte, mais aucune règle ne les a lus. Même lecture que celle du Contrôle le 27/12 pour XRP
+  (« seulement téléchargé, sans calcul de résultat »). Solana est dans le même cas, mais hors du classement.
+- **Monnaies sans contrat** : une monnaie ne s'achète que pendant que son contrat perpétuel en USDT existe dans l'archive de Binance. LEO, CRO, CEL et BSV n'en avaient
+  probablement pas au départ. Elles restent dans la liste, comptent 0 trade sans contrat, et ne sont **jamais remplacées**. CEL s'est effondrée en 2022 : sans contrat,
+  sa chute ne se verra pas, c'est un biais favorable à garder en tête. Contrat retiré : position vendue au dernier prix connu, frais comptés ; pas de suite sous un autre nom.
+- **Attendues dès 2021**, sinon l'épreuve s'annule : DOT, BNB, LINK, XMR, EOS, TRX, THETA, XTZ, UNI, ATOM, VET (contrats de 2020, de mémoire, non vérifié).
+
+**Règle, inchangée** : `usine.volume_et_hausse(d, 6, 72)`. Heure en hausse, volume supérieur à 6 fois la moyenne des 168 heures d'avant ; achat à l'ouverture suivante ;
+vente 72 heures après le DERNIER signal. Un trade = du premier achat à la vente. 15 poches égales, jamais plus que l'argent de la poche, donc pas de levier.
+
+**Prix** : contrats perpétuels USDT de Binance, heure par heure (`data.binance.vision`), décembre 2020 pour le démarrage, achats du 01/01/2021 au 31/12/2026.
+Fin au 31/12 et non « la veille de l'épreuve » : le financement n'est publié que par mois entier.
+**Secours** : si l'archive ne répond pas dès le premier fichier, TOUTES les monnaies passent sur les prix au comptant de `data-api.binance.vision`, avec 15 %/an de financement.
+Jamais un mélange des deux. Une panne en cours de route, un trou de mois ou plus de 0,5 % d'heures absentes annule l'épreuve, sans rien consommer.
+**Coûts** : 0,07 % par ordre ; financement réel de Binance (toutes les 8 heures ou moins) payé ou reçu si la position est tenue à cette heure ; 15 %/an là où il manque.
+
+**Réussite si TOUT est vrai**
+1. au moins 100 trades ;
+2. gain net moyen par trade positif ;
+3. p < 0,05, la plus sévère de deux méthodes : semaines de trades tirées ensemble (vague 6), et gain au-dessus de la même exposition constante (tri de l'usine) ;
+4. gain net moyen positif pour les achats faits depuis le 01/01/2024 ;
+5. encore positif avec des frais doublés (0,14 %) ;
+6. encore positif sans la monnaie qui rapporte le plus ;
+7. pire baisse du portefeuille des 15 poches : 20 % au plus ;
+8. les trois contrôles de `controles_evenement.py` : bat le même achat 24 h plus tard, positif une heure plus tard, positif sans les 3 meilleurs trades.
+   Un événement = le début d'un trade ; le jumeau garde la durée du vrai trade.
+
+Statistiquement prouvée seulement si p x 29 < 0,05 ; p x 371 (avec les 342 essais de l'usine) est affichée à côté. VALIDÉE = démo seulement, après relecture du Contrôle.
+REJETÉE = pas de repêchage, et aucune des huit autres candidates du tri ne prend sa place.
+
+**Ce qui joue contre, écrit avant le résultat**
+- Garfinkel et coauteurs (356 monnaies de Binance, 08/2018-12/2021) : un volume anormal annonce un lendemain plus BAS, −0,50 % par jour entre extrêmes.
+  Effet nul quand la vente à découvert est possible, ce qui est le cas sur ces contrats : au mieux, pas d'aide.
+- Document CERGE-EI n° 730 (2017-2022) : retour en arrière à court terme, mais moins fort quand le volume est élevé. Va un peu dans notre sens, sans prouver un gain.
+- Les 15 monnaies suivent souvent le bitcoin, dont la hausse 2023-2025 est connue. Prix neufs, mais pas une surprise complète.
+- Binance remplace Kraken : 11 des 15 monnaies ont un contrat Kraken pour l'Espace économique européen (ni BSV, EOS, LEO, CEL). Accès réel d'un Français : non confirmé.
+- **650 €** : environ 43 € par poche. Tailles minimales de Kraken de 0,01 BNB ou XMR à 10 CRO : jouable à première vue, valeur en euros non calculée pour ne lire aucun prix.
+
+**Prix non publiés** : les conditions de Binance ne permettent pas de les redistribuer. Le PC garde les fichiers dans `journal/` ; `resultats/` ne reçoit que
+l'empreinte de chaque série et la liste des trades (dates, durée, gain).
