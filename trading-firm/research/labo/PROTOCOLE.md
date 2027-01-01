@@ -720,3 +720,67 @@ Une candidate de cette famille ne va en épreuve qu'avec des données gardées t
 
 **À savoir** : le Contrôle voulait ce texte avant la lecture des 20 résultats ; ils étaient déjà lus (essais 152 à 171). Sans effet : 0 candidate parmi les 20,
 au comptant comme avec les frais des contrats. Usine au comptant : 171 essais, 0 candidate.
+
+---
+
+# Tendance lente 120/250 jours — LISTE des marchés, écrite le 01/01/2027 au soir AVANT tout prix. Ce n'est PAS encore une hypothèse
+
+Prévue au plus tôt la semaine du 11/01/2027. Aucune série de prix lue, aucun essai compté ce soir. Liste : `tendance_lente_marches.csv`. Calculs : `jouable_tendance_lente.py`.
+Le classement du 29/12/2026 pour 650 € est rouvert parce que la taille minimale a changé, pas la règle.
+
+**Comment la liste est faite** : tous les marchés de `prix.zip` (90 séries), moins ceux-ci. Aucun choix d'après un prix ou un gain.
+| Retirés | Pourquoi |
+|---|---|
+| Or, argent | Or : tendance, Turtle Soup, horaire. Argent : deux ans récents lus par la cointégration, et il suit l'or |
+| Toutes les devises | H5 (tendance 12 mois jusqu'en 12/2026), euro et livre lus aussi par d'autres règles |
+| S&P 500, Nasdaq, Dow, Russell, fonds d'actions US | S&P 500 lu jusqu'au 18/12/2026 ; les autres sont presque le même marché |
+| DAX, CAC 40, FTSE 100, Euro Stoxx 50, Nikkei | Lus jusqu'au 18/12/2026 par `trois_baisses_v1`, qui contient un filtre de tendance à 200 jours |
+| IBEX, AEX | Leurs plus grosses sociétés sont dans l'Euro Stoxx 50 |
+| Crypto | Tendance déjà rejetée |
+| VIX, taux en %, paniers (DBC, EEM, EFA, monde), crédit et immobilier US | Pas achetables tels quels, ou doublons d'un marché déjà compté |
+
+**Gardés, 16** : pétrole WTI, gaz, cuivre, platine, maïs, blé, soja, obligations d'État US, Hong Kong, Australie, Canada, Brésil, Inde, Corée, Taïwan, Suisse.
+Aucun remplacement ni retrait après lecture d'un prix. Un fonds introuvable annule l'épreuve ; il n'est pas remplacé.
+
+**Prix : des FONDS réels, pas les séries `=F` de Yahoo.** Ces séries collent un contrat au suivant sans correction : chaque changement crée un faux gain ou une fausse perte
+que personne n'a touché. Mesure trouvée pour le contrat S&P 500 (ES=F), 2023-2026 : +97,2 % affichés, +70,2 % corrigés. Pire ailleurs : de 2006 à 2012, l'écart entre la hausse
+du prix et le vrai résultat du contrat est d'environ 11 points par an sur le pétrole, 9 sur le maïs, 39 sur le gaz (Main et coauteurs).
+Fonds : USO, UNG, CPER, PPLT, CORN, WEAT, SOYB, TLT, EWH, EWA, EWC, EWZ, INDA, EWY, EWT, EWL, dividendes compris. Ils portent déjà le coût de renouvellement et leurs frais.
+Le résultat publié du 27/12/2026 utilisait le pétrole au comptant : il a le même genre de défaut.
+
+**À ne pas appeler « jamais vu »**
+- Pétrole et gaz : lus par l'analyse du 27/12 jusqu'à fin 2022. Cuivre : 80 % anciens lus par `trend_vol_multi_v1`. Obligations : le fonds voisin IEF lu jusqu'à fin 2018.
+  Ces quatre marchés ne comptent qu'à partir de 2023.
+- **Niveaux récents connus sans règle** : les notes sur l'or d'automne 2026 citent le pétrole, le platine et les taux américains (30 ans au plus haut depuis 24 ans, donc obligations en baisse).
+  L'épreuve devra rester positive SANS ces trois marchés.
+- H10 (tendance sur 11 fonds, vague 4) est écrite « aucun résultat réel » ; son code n'est pas sur GitHub et la liste des 11 fonds n'est pas connue. Non vérifiable.
+
+**Jouable avec 650 € ?** La liste Kraken pour l'Espace économique européen contient cinq de ces marchés, en très petites tailles : WTI (0,1 baril), gaz (1 MMBtu), cuivre (1 livre),
+Corée (EWY) et Brésil (EWZ, 0,01 part). À cinq marchés, une position ferait environ 24 à 59 €, avec des agitations supposées. À seize, 7 à 27 €.
+Les onze autres ne sont pas dans cette liste. Accès réel d'un particulier français : NON CONFIRMÉ.
+Donc **condition exigée** : gain net positif aussi sur ces cinq marchés seuls. Sinon, une réussite serait injouable.
+
+**L'épreuve sur 2023-2026 seulement ne peut presque rien prouver** (approximation normale, p < 0,05 d'un seul côté)
+| Vrai Sharpe net | Chance de réussir sur 4 ans | Sur 14 ans |
+|---|---|---|
+| 0,56 (notre meilleure période, 2013-2022) | 30 % | 67 % |
+| 0,28 (la moitié) | 14 % | 28 % |
+| 0,06 (étude ci-dessous, 2009-2022) | 6 % | 8 % |
+
+**Proposition, à juger par le Contrôle AVANT le code** : juger sur 2013-2026 les douze marchés qu'aucune règle n'a lus sur cette période, et sur 2023-2026 les quatre autres.
+Exiger EN PLUS un gain net positif sur 2023-2026 seul. Réserve : la règle a été choisie sur d'autres marchés pendant 2013-2022, et les marchés bougent en partie ensemble ;
+seul 2023-2026 est neuf dans le temps. Si le Contrôle refuse, l'épreuve reste sur 2023-2026 et un échec ne voudra presque rien dire.
+Dans les deux cas, « statistiquement prouvée » est hors d'atteinte : avec au moins 1 460 essais, il faudrait un Sharpe de 1,06 sur 14 ans, 1,99 sur 4 ans.
+
+**Ce qui joue contre, écrit avant tout prix**
+- Goulding, Harvey et Mazzoleni (43 contrats) : tendance à 12 mois, Sharpe 1,07 de 1990 à 2008 mais **0,06 de 2009 à 2022**, AVANT frais. Notre 0,56 sur 13 marchés est bien plus haut : suspect.
+- Le financement mange le gain : la même règle passait de 0,56 à 0,31 quand il montait de 1,5 à 3 % par an. À 5 %, il coûterait environ 1,6 % du capital par an sur seize marchés (agitations supposées).
+- À l'inverse, sur cinq ans, un gérant fictif très lent (500 jours) fait mieux que l'indice des fonds de tendance, Sharpe 0,75 contre 0,38 (CFA Institute, résultat simulé).
+- **Même réussie, le gain serait petit** : 18 €/an sur 650 € dans notre meilleure période. Ce n'est pas une prévision.
+
+**Reste à figer avec le code** : coût (taux court plus marge ; IG affiche 3 % par an sur les matières premières ; financement de Kraken sur ces marchés non trouvé), critères chiffrés, source de secours,
+fonds de tendance affiché à côté. Règle 120/250, revue tous les 5 jours, taille à risque égal : inchangées. Numéro d'essai : le suivant au moment du dépôt, plus les 1 430.
+
+Sources : [ES=F](https://marketparquet.com/guides/free-es-mes-futures-historical-data), [Main et coauteurs](https://farmdoc.illinois.edu/assets/meetings/nccc134/conf_2013/pdf/Main_Irwin_Sanders_Smith_NCCC-134_2013.pdf),
+[Goulding, Harvey et Mazzoleni](https://people.duke.edu/~charvey/Research/Published_Papers/P167_Breaking_bad_trends.pdf), [CFA Institute](https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/decoding-cta-allocations-by-trend-horizon),
+[Kraken, contrats EEE](https://support.kraken.com/articles/perpetual-contract-specifications-for-clients-in-the-eea), [IG, financement](https://ig.com/ie/markets/commodities/commodities-cfd-costs-and-details). Pages lues par un outil qui résume.

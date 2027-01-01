@@ -1,0 +1,17 @@
+marche,famille,serie_prix_zip,fonds_mesure,compte_depuis,deja_lu_chez_nous,kraken_eee,ordre_minimum_kraken
+Pétrole WTI,énergie,CL=F,USO,2023,"tendance 120/250 jusqu'à fin 2022 (analyse du 27/12/2026)",PF_WTIOILUSD,0.1 baril
+Gaz naturel,énergie,NG=F,UNG,2023,"65 schémas jusqu'à fin 2022 sur le prix comptant (même analyse)",PF_NATGASUSD,1 MMBtu
+Cuivre,métaux,HG=F,CPER,2023,"moyennes 20/50 sur les 80 % les plus anciens (trend_vol_multi_v1) ; les 20 % récents non ouverts",PF_XCUUSD,1 livre
+Platine,métaux,PL=F,PPLT,2013,aucune règle,,
+Maïs,céréales,ZC=F,CORN,2013,aucune règle,,
+Blé,céréales,ZW=F,WEAT,2013,aucune règle,,
+Soja,céréales,ZS=F,SOYB,2013,aucune règle,,
+Obligations d'État US,obligations,ZB=F,TLT,2023,"marché voisin IEF lu jusqu'à fin 2018 (rotation_versements_v1)",,
+Hong Kong,indices,^HSI,EWH,2013,aucune règle,,
+Australie,indices,^AXJO,EWA,2013,aucune règle,,
+Canada,indices,^GSPTSE,EWC,2013,aucune règle,,
+Brésil,indices,^BVSP,EWZ,2013,aucune règle,PF_EWZUSD,0.01 part
+Inde,indices,^BSESN,INDA,2013,aucune règle,,
+Corée du Sud,indices,^KS11,EWY,2013,aucune règle,PF_EWYUSD,0.01 part
+Taïwan,indices,^TWII,EWT,2013,aucune règle,,
+Suisse,indices,^SSMI,EWL,2013,"trois baisses sur les années 1990 seulement (relecture du Contrôle, 27/12/2026)",,
