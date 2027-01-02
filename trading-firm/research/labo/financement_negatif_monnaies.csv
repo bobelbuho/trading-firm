@@ -1,0 +1,601 @@
+annee,rang,nom,decision,contrat,kraken_eee
+2021,1,Bitcoin,deja lue,,
+2021,2,Ethereum,deja lue,,
+2021,3,Tether,stable,,
+2021,4,XRP,deja lue,,
+2021,5,Polkadot,reservee vagues 7 et 8,,
+2021,6,Litecoin,deja lue,,
+2021,7,Bitcoin Cash,deja lue,,
+2021,8,Cardano,deja lue,,
+2021,9,Binance Coin,reservee vagues 7 et 8,,
+2021,10,Chainlink,reservee vagues 7 et 8,,
+2021,11,USD Coin,stable,,
+2021,12,Wrapped Bitcoin,copie,,
+2021,13,Bitcoin SV,reservee vagues 7 et 8,,
+2021,14,Stellar,deja lue,,
+2021,15,Monero,reservee vagues 7 et 8,,
+2021,16,EOS,reservee vagues 7 et 8,,
+2021,17,TRON,reservee vagues 7 et 8,,
+2021,18,THETA,reservee vagues 7 et 8,,
+2021,19,NEM,deja lue,,
+2021,20,Tezos,reservee vagues 7 et 8,,
+2021,21,Uniswap,reservee vagues 7 et 8,,
+2021,22,UNUS SED LEO,reservee vagues 7 et 8,,
+2021,23,Cosmos,reservee vagues 7 et 8,,
+2021,24,Crypto.com Coin,reservee vagues 7 et 8,,
+2021,25,Celsius,reservee vagues 7 et 8,,
+2021,26,VeChain,reservee vagues 7 et 8,,
+2021,27,Dai,stable,,
+2021,28,Filecoin,dans l'etude,,
+2021,29,Aave,dans l'etude,,
+2021,30,Neo,gardee,NEO,oui
+2021,31,Revain,gardee,REV,
+2021,32,Dash,deja lue,,
+2021,33,Binance USD,stable,,
+2021,34,Zilliqa,gardee,ZIL,oui
+2021,35,Huobi Token,gardee,HT,
+2021,36,IOTA,deja lue,,
+2021,37,Synthetix,gardee,SNX,oui
+2021,38,Zcash,gardee,ZEC,oui
+2021,39,yearn.finance,gardee,YFI,oui
+2021,40,Ethereum Classic,dans l'etude,,
+2021,41,Compound,gardee,COMP,oui
+2021,42,Waves,gardee,WAVES,
+2021,43,Kusama,gardee,KSM,oui
+2021,44,Dogecoin,dans l'etude,,
+2021,45,Maker,gardee,MKR,
+2021,46,FTX Token,gardee,FTT,
+2021,47,SushiSwap,gardee,SUSHI,oui
+2021,48,Decred,gardee,DCR,
+2021,49,OKB,gardee,OKB,
+2021,50,The Graph,gardee,GRT,oui
+2021,51,UMA,gardee,UMA,oui
+2021,52,Algorand,gardee,ALGO,oui
+2021,53,renBTC,copie,,
+2021,54,Elrond,gardee,EGLD,oui
+2021,55,Ontology,gardee,ONT,oui
+2021,56,DigiByte,gardee,DGB,
+2021,57,OMG Network,gardee,OMG,
+2021,58,Terra,gardee,LUNA,
+2021,59,Nexo,gardee,NEXO,
+2021,60,Basic Attention Token,gardee,BAT,oui
+2021,61,BitTorrent,gardee,BTT,
+2021,62,Ren,gardee,REN,
+2021,63,Blockstack,gardee,STX,oui
+2021,64,NEAR Protocol,dans l'etude,,
+2021,65,TrueUSD,stable,,
+2021,66,ICON,gardee,ICX,oui
+2021,67,0x,gardee,ZRX,oui
+2021,68,Paxos Standard,stable,,
+2021,69,Avalanche,dans l'etude,,
+2021,70,SwissBorg,gardee,CHSB,
+2021,71,Qtum,gardee,QTUM,oui
+2021,72,Ampleforth,stable,,
+2021,73,Hedera Hashgraph,gardee,HBAR,oui
+2021,74,ABBC Coin,gardee,ABBC,
+2021,75,Loopring,gardee,LRC,oui
+2021,76,Reserve Rights,gardee,RSR,oui
+2021,77,Energy Web Token,gardee,EWT,
+2021,78,THORChain,gardee,RUNE,oui
+2021,79,Celo,gardee,CELO,oui
+2021,80,TerraUSD,stable,,
+2021,81,Augur,gardee,REP,
+2021,82,Theta Fuel,gardee,TFUEL,
+2021,83,Kyber Network,gardee,KNC,
+2021,84,HedgeTrade,gardee,HEDG,
+2021,85,NXM,gardee,NXM,
+2021,86,Bitcoin Gold,gardee,BTG,
+2021,87,Lisk,gardee,LSK,oui
+2021,88,Siacoin,gardee,SC,
+2021,89,HUSD,stable,,
+2021,90,MaidSafeCoin,gardee,MAID,
+2021,91,Ocean Protocol,gardee,OCEAN,
+2021,92,Nano,gardee,NANO,
+2021,93,Quant,gardee,QNT,oui
+2021,94,CyberVein,gardee,CVT,
+2021,95,Horizen,gardee,ZEN,oui
+2021,96,Verge,gardee,XVG,
+2021,97,Bancor,gardee,BNT,oui
+2021,98,Aragon,gardee,ANT,
+2021,99,ZB Token,gardee,ZB,
+2021,100,Decentraland,gardee,MANA,oui
+2022,1,Bitcoin,deja lue,,
+2022,2,Ethereum,deja lue,,
+2022,3,Binance Coin,reservee vagues 7 et 8,,
+2022,4,Tether,stable,,
+2022,5,Solana,dans l'etude,,
+2022,6,Cardano,deja lue,,
+2022,7,USD Coin,stable,,
+2022,8,XRP,deja lue,,
+2022,9,Terra,gardee,LUNA,
+2022,10,Avalanche,dans l'etude,,
+2022,11,Polkadot,reservee vagues 7 et 8,,
+2022,12,Dogecoin,dans l'etude,,
+2022,13,Shiba Inu,gardee,1000SHIB,oui
+2022,14,Polygon,gardee,MATIC,
+2022,15,Binance USD,stable,,
+2022,16,Crypto.com Coin,reservee vagues 7 et 8,,
+2022,17,Wrapped Bitcoin,copie,,
+2022,18,Uniswap,reservee vagues 7 et 8,,
+2022,19,Algorand,gardee,ALGO,oui
+2022,20,Litecoin,deja lue,,
+2022,21,TerraUSD,stable,,
+2022,22,Dai,stable,,
+2022,23,Chainlink,reservee vagues 7 et 8,,
+2022,24,NEAR Protocol,dans l'etude,,
+2022,25,Bitcoin Cash,deja lue,,
+2022,26,TRON,reservee vagues 7 et 8,,
+2022,27,Cosmos,reservee vagues 7 et 8,,
+2022,28,Stellar,deja lue,,
+2022,29,Decentraland,gardee,MANA,oui
+2022,30,Fantom,gardee,FTM,
+2022,31,Axie Infinity,gardee,AXS,oui
+2022,32,The Sandbox,gardee,SAND,oui
+2022,33,VeChain,reservee vagues 7 et 8,,
+2022,34,FTX Token,gardee,FTT,
+2022,35,Hedera,gardee,HBAR,oui
+2022,36,Filecoin,dans l'etude,,
+2022,37,Bitcoin BEP2,copie,,
+2022,38,Elrond,gardee,EGLD,oui
+2022,39,Theta Network,reservee vagues 7 et 8,,
+2022,40,Internet Computer,gardee,ICP,oui
+2022,41,Ethereum Classic,dans l'etude,,
+2022,42,Monero,reservee vagues 7 et 8,,
+2022,43,Helium,gardee,HNT,
+2022,44,Tezos,reservee vagues 7 et 8,,
+2022,45,IOTA,deja lue,,
+2022,46,UNUS SED LEO,reservee vagues 7 et 8,,
+2022,47,Aave,dans l'etude,,
+2022,48,Klaytn,gardee,KLAY,
+2022,49,Gala,gardee,GALA,oui
+2022,50,The Graph,gardee,GRT,oui
+2022,51,EOS,reservee vagues 7 et 8,,
+2022,52,PancakeSwap,gardee,CAKE,oui
+2022,53,Stacks,gardee,STX,oui
+2022,54,Flow,gardee,FLOW,oui
+2022,55,Loopring,gardee,LRC,oui
+2022,56,Harmony,gardee,ONE,oui
+2022,57,BitTorrent,gardee,BTT,
+2022,58,Kusama,gardee,KSM,oui
+2022,59,Curve DAO Token,gardee,CRV,oui
+2022,60,Maker,gardee,MKR,
+2022,61,Bitcoin SV,reservee vagues 7 et 8,,
+2022,62,Enjin Coin,gardee,ENJ,oui
+2022,63,Quant,gardee,QNT,oui
+2022,64,eCash,gardee,1000XEC,
+2022,65,Amp,gardee,AMP,
+2022,66,Kadena,gardee,KDA,
+2022,67,Arweave,gardee,AR,oui
+2022,68,Zcash,gardee,ZEC,oui
+2022,69,Neo,gardee,NEO,oui
+2022,70,Basic Attention Token,gardee,BAT,oui
+2022,71,Celo,gardee,CELO,oui
+2022,72,THORChain,gardee,RUNE,oui
+2022,73,OKB,gardee,OKB,
+2022,74,KuCoin Token,gardee,KCS,
+2022,75,Chiliz,gardee,CHZ,oui
+2022,76,Waves,gardee,WAVES,
+2022,77,Oasis Network,gardee,ROSE,oui
+2022,78,Huobi Token,gardee,HT,
+2022,79,Dash,deja lue,,
+2022,80,Nexo,gardee,NEXO,
+2022,81,TrueUSD,stable,,
+2022,82,Holo,gardee,HOT,
+2022,83,Compound,gardee,COMP,oui
+2022,84,yearn.finance,gardee,YFI,oui
+2022,85,XDC Network,gardee,XDC,
+2022,86,SushiSwap,gardee,SUSHI,oui
+2022,87,Mina,gardee,MINA,oui
+2022,88,IoTeX,gardee,IOTX,oui
+2022,89,NEM,deja lue,,
+2022,90,Celsius,reservee vagues 7 et 8,,
+2022,91,Ravencoin,gardee,RVN,
+2022,92,Theta Fuel,gardee,TFUEL,
+2022,93,1inch Network,gardee,1INCH,oui
+2022,94,Gnosis,gardee,GNO,
+2022,95,Decred,gardee,DCR,
+2022,96,Pax Dollar,stable,,
+2022,97,Immutable X,gardee,IMX,oui
+2022,98,Zilliqa,gardee,ZIL,oui
+2022,99,BORA,gardee,BORA,
+2022,100,Dogelon Mars,gardee,ELON,
+2023,1,Bitcoin,deja lue,,
+2023,2,Ethereum,deja lue,,
+2023,3,Tether,stable,,
+2023,4,USD Coin,stable,,
+2023,5,BNB,reservee vagues 7 et 8,,
+2023,6,XRP,deja lue,,
+2023,7,Binance USD,stable,,
+2023,8,Dogecoin,dans l'etude,,
+2023,9,Cardano,deja lue,,
+2023,10,Polygon,gardee,MATIC,
+2023,11,Dai,stable,,
+2023,12,Litecoin,deja lue,,
+2023,13,TRON,reservee vagues 7 et 8,,
+2023,14,Polkadot,reservee vagues 7 et 8,,
+2023,15,Shiba Inu,gardee,1000SHIB,oui
+2023,16,Uniswap,reservee vagues 7 et 8,,
+2023,17,Solana,dans l'etude,,
+2023,18,UNUS SED LEO,reservee vagues 7 et 8,,
+2023,19,Avalanche,dans l'etude,,
+2023,20,Wrapped Bitcoin,copie,,
+2023,21,Chainlink,reservee vagues 7 et 8,,
+2023,22,Monero,reservee vagues 7 et 8,,
+2023,23,Cosmos,reservee vagues 7 et 8,,
+2023,24,Toncoin,gardee,TON,oui
+2023,25,Ethereum Classic,dans l'etude,,
+2023,26,Bitcoin Cash,deja lue,,
+2023,27,Stellar,deja lue,,
+2023,28,OKB,gardee,OKB,
+2023,29,Cronos,reservee vagues 7 et 8,,
+2023,30,ApeCoin,gardee,APE,oui
+2023,31,Quant,gardee,QNT,oui
+2023,32,Algorand,gardee,ALGO,oui
+2023,33,VeChain,reservee vagues 7 et 8,,
+2023,34,Internet Computer,gardee,ICP,oui
+2023,35,Filecoin,dans l'etude,,
+2023,36,NEAR Protocol,dans l'etude,,
+2023,37,EOS,reservee vagues 7 et 8,,
+2023,38,Hedera,gardee,HBAR,oui
+2023,39,Pax Dollar,stable,,
+2023,40,Terra Classic,gardee,1000LUNC,
+2023,41,Bitcoin SV,reservee vagues 7 et 8,,
+2023,42,Huobi Token,gardee,HT,
+2023,43,MultiversX (Elrond),gardee,EGLD,oui
+2023,44,TrueUSD,stable,,
+2023,45,Aave,dans l'etude,,
+2023,46,Theta Network,reservee vagues 7 et 8,,
+2023,47,BitDAO,gardee,BIT,
+2023,48,USDD,stable,,
+2023,49,Flow,gardee,FLOW,oui
+2023,50,Tezos,reservee vagues 7 et 8,,
+2023,51,KuCoin Token,gardee,KCS,
+2023,52,Chiliz,gardee,CHZ,oui
+2023,53,Axie Infinity,gardee,AXS,oui
+2023,54,Zcash,gardee,ZEC,oui
+2023,55,Gemini Dollar,stable,,
+2023,56,BitTorrent-New,gardee,1000BTTC,
+2023,57,Trust Wallet Token,gardee,TWT,
+2023,58,The Sandbox,gardee,SAND,oui
+2023,59,Fantom,gardee,FTM,
+2023,60,Decentraland,gardee,MANA,oui
+2023,61,PancakeSwap,gardee,CAKE,oui
+2023,62,Maker,gardee,MKR,
+2023,63,PAX Gold,copie,,
+2023,64,The Graph,gardee,GRT,oui
+2023,65,IOTA,deja lue,,
+2023,66,Klaytn,gardee,KLAY,
+2023,67,Dash,deja lue,,
+2023,68,Aptos,gardee,APT,oui
+2023,69,Neo,gardee,NEO,oui
+2023,70,Fei USD,stable,,
+2023,71,eCash,gardee,1000XEC,
+2023,72,THORChain,gardee,RUNE,oui
+2023,73,Nexo,gardee,NEXO,
+2023,74,Synthetix,gardee,SNX,oui
+2023,75,GMX,gardee,GMX,oui
+2023,76,Mina,gardee,MINA,oui
+2023,77,Osmosis,gardee,OSMO,
+2023,78,GateToken,gardee,GT,
+2023,79,EthereumPoW,gardee,ETHW,oui
+2023,80,XDC Network,gardee,XDC,
+2023,81,Neutrino USD,stable,,
+2023,82,Frax Share,gardee,FXS,
+2023,83,1inch Network,gardee,1INCH,oui
+2023,84,Lido DAO,gardee,LDO,oui
+2023,85,ImmutableX,gardee,IMX,oui
+2023,86,Casper,gardee,CSPR,oui
+2023,87,Stacks,gardee,STX,oui
+2023,88,Curve DAO Token,gardee,CRV,oui
+2023,89,Decred,gardee,DCR,
+2023,90,Chain,gardee,XCN,oui
+2023,91,NEM,deja lue,,
+2023,92,Zilliqa,gardee,ZIL,oui
+2023,93,Loopring,gardee,LRC,oui
+2023,94,Basic Attention Token,gardee,BAT,oui
+2023,95,Holo,gardee,HOT,
+2023,96,Enjin Coin,gardee,ENJ,oui
+2023,97,Balancer,gardee,BAL,
+2023,98,Convex Finance,gardee,CVX,oui
+2023,99,Compound,gardee,COMP,oui
+2023,100,Celo,gardee,CELO,oui
+2024,1,Bitcoin,deja lue,,
+2024,2,Ethereum,deja lue,,
+2024,3,Tether USDt,stable,,
+2024,4,BNB,reservee vagues 7 et 8,,
+2024,5,Solana,dans l'etude,,
+2024,6,XRP,deja lue,,
+2024,7,USDC,stable,,
+2024,8,Cardano,deja lue,,
+2024,9,Avalanche,dans l'etude,,
+2024,10,Dogecoin,dans l'etude,,
+2024,11,Polkadot,reservee vagues 7 et 8,,
+2024,12,TRON,reservee vagues 7 et 8,,
+2024,13,Polygon,gardee,MATIC,
+2024,14,Chainlink,reservee vagues 7 et 8,,
+2024,15,Toncoin,gardee,TON,oui
+2024,16,Internet Computer,gardee,ICP,oui
+2024,17,Shiba Inu,gardee,1000SHIB,oui
+2024,18,Litecoin,deja lue,,
+2024,19,Dai,stable,,
+2024,20,Bitcoin Cash,deja lue,,
+2024,21,Uniswap,reservee vagues 7 et 8,,
+2024,22,Cosmos,reservee vagues 7 et 8,,
+2024,23,NEAR Protocol,dans l'etude,,
+2024,24,UNUS SED LEO,reservee vagues 7 et 8,,
+2024,25,Stellar,deja lue,,
+2024,26,Optimism,gardee,OP,oui
+2024,27,Filecoin,dans l'etude,,
+2024,28,OKB,gardee,OKB,
+2024,29,Ethereum Classic,dans l'etude,,
+2024,30,Monero,reservee vagues 7 et 8,,
+2024,31,Injective,gardee,INJ,oui
+2024,32,Hedera,gardee,HBAR,oui
+2024,33,Aptos,gardee,APT,oui
+2024,34,Immutable,gardee,IMX,oui
+2024,35,Cronos,reservee vagues 7 et 8,,
+2024,36,VeChain,reservee vagues 7 et 8,,
+2024,37,Kaspa,gardee,KAS,oui
+2024,38,Lido DAO,gardee,LDO,oui
+2024,39,TrueUSD,stable,,
+2024,40,Stacks,gardee,STX,oui
+2024,41,Mantle,gardee,MNT,oui
+2024,42,Arbitrum,gardee,ARB,oui
+2024,43,Bitcoin SV,reservee vagues 7 et 8,,
+2024,44,Celestia,gardee,TIA,oui
+2024,45,MultiversX,gardee,EGLD,oui
+2024,46,First Digital USD,stable,,
+2024,47,Algorand,gardee,ALGO,oui
+2024,48,THORChain,gardee,RUNE,oui
+2024,49,The Graph,gardee,GRT,oui
+2024,50,SATS,gardee,1000SATS,
+2024,51,ORDI,gardee,ORDI,oui
+2024,52,Quant,gardee,QNT,oui
+2024,53,Render,gardee,RNDR,
+2024,54,Aave,dans l'etude,,
+2024,55,Maker,gardee,MKR,
+2024,56,Mina,gardee,MINA,oui
+2024,57,Flow,gardee,FLOW,oui
+2024,58,Fantom,gardee,FTM,
+2024,59,Sei,gardee,SEI,oui
+2024,60,The Sandbox,gardee,SAND,oui
+2024,61,Theta Network,reservee vagues 7 et 8,,
+2024,62,Synthetix,gardee,SNX,oui
+2024,63,Axie Infinity,gardee,AXS,oui
+2024,64,BitTorrent (New),gardee,1000BTTC,
+2024,65,Helium,gardee,HNT,
+2024,66,FTX Token,gardee,FTT,
+2024,67,BUSD,stable,,
+2024,68,Neo,gardee,NEO,oui
+2024,69,KuCoin Token,gardee,KCS,
+2024,70,Decentraland,gardee,MANA,oui
+2024,71,Tezos,reservee vagues 7 et 8,,
+2024,72,IOTA,deja lue,,
+2024,73,Kava,gardee,KAVA,oui
+2024,74,EOS,reservee vagues 7 et 8,,
+2024,75,Oasis Network,gardee,ROSE,oui
+2024,76,WEMIX,gardee,WEMIX,
+2024,77,Klaytn,gardee,KLAY,
+2024,78,PancakeSwap,gardee,CAKE,oui
+2024,79,Gala,gardee,GALA,oui
+2024,80,Beam,gardee,BEAMX,
+2024,81,Bonk,gardee,1000BONK,oui
+2024,82,Terra Classic,gardee,1000LUNC,
+2024,83,Bitget Token,gardee,BGB,
+2024,84,XDC Network,gardee,XDC,
+2024,85,Sui,gardee,SUI,oui
+2024,86,Astar,gardee,ASTR,oui
+2024,87,Osmosis,gardee,OSMO,
+2024,88,eCash,gardee,1000XEC,
+2024,89,WOO Network,gardee,WOO,oui
+2024,90,USDD,stable,,
+2024,91,Conflux,gardee,CFX,oui
+2024,92,Chiliz,gardee,CHZ,oui
+2024,93,Frax Share,gardee,FXS,
+2024,94,Curve DAO Token,gardee,CRV,oui
+2024,95,Arweave,gardee,AR,oui
+2024,96,Axelar,gardee,AXL,
+2024,97,Rocket Pool,gardee,RPL,
+2024,98,ApeCoin,gardee,APE,oui
+2024,99,Casper,gardee,CSPR,oui
+2024,100,Fetch.ai,gardee,FET,oui
+2025,1,Bitcoin,deja lue,,
+2025,2,Ethereum,deja lue,,
+2025,3,Tether USDt,stable,,
+2025,4,XRP,deja lue,,
+2025,5,BNB,reservee vagues 7 et 8,,
+2025,6,Solana,dans l'etude,,
+2025,7,Dogecoin,dans l'etude,,
+2025,8,USDC,stable,,
+2025,9,Cardano,deja lue,,
+2025,10,TRON,reservee vagues 7 et 8,,
+2025,11,Avalanche,dans l'etude,,
+2025,12,Toncoin,gardee,TON,oui
+2025,13,Chainlink,reservee vagues 7 et 8,,
+2025,14,Shiba Inu,gardee,1000SHIB,oui
+2025,15,Sui,gardee,SUI,oui
+2025,16,Bitget Token,gardee,BGB,
+2025,17,Stellar,deja lue,,
+2025,18,Hedera,gardee,HBAR,oui
+2025,19,Polkadot,reservee vagues 7 et 8,,
+2025,20,Bitcoin Cash,deja lue,,
+2025,21,Pepe,gardee,1000PEPE,oui
+2025,22,UNUS SED LEO,reservee vagues 7 et 8,,
+2025,23,Hyperliquid,gardee,HYPE,oui
+2025,24,Uniswap,reservee vagues 7 et 8,,
+2025,25,Litecoin,deja lue,,
+2025,26,Ethena USDe,stable,,
+2025,27,NEAR Protocol,dans l'etude,,
+2025,28,Dai,stable,,
+2025,29,Aptos,gardee,APT,oui
+2025,30,Internet Computer,gardee,ICP,oui
+2025,31,Aave,dans l'etude,,
+2025,32,Mantle,gardee,MNT,oui
+2025,33,Virtuals Protocol,gardee,VIRTUAL,oui
+2025,34,POL (ex-MATIC),gardee,POL,oui
+2025,35,Ethereum Classic,dans l'etude,,
+2025,36,Cronos,reservee vagues 7 et 8,,
+2025,37,MANTRA,gardee,OM,
+2025,38,Monero,reservee vagues 7 et 8,,
+2025,39,Render,gardee,RENDER,oui
+2025,40,VeChain,reservee vagues 7 et 8,,
+2025,41,Bittensor,gardee,TAO,oui
+2025,42,Artificial Superintelligence Alliance,gardee,FET,oui
+2025,43,Filecoin,dans l'etude,,
+2025,44,Arbitrum,gardee,ARB,oui
+2025,45,OKB,gardee,OKB,
+2025,46,Kaspa,gardee,KAS,oui
+2025,47,Algorand,gardee,ALGO,oui
+2025,48,Ethena,gardee,ENA,oui
+2025,49,Cosmos,reservee vagues 7 et 8,,
+2025,50,Optimism,gardee,OP,oui
+2025,51,Bonk,gardee,1000BONK,oui
+2025,52,Stacks,gardee,STX,oui
+2025,53,Immutable,gardee,IMX,oui
+2025,54,Theta Network,reservee vagues 7 et 8,,
+2025,55,Celestia,gardee,TIA,oui
+2025,56,First Digital USD,stable,,
+2025,57,Pudgy Penguins,gardee,PENGU,oui
+2025,58,Movement,gardee,MOVE,oui
+2025,59,Injective,gardee,INJ,oui
+2025,60,The Graph,gardee,GRT,oui
+2025,61,Fantom,gardee,FTM,
+2025,62,Ondo,gardee,ONDO,oui
+2025,63,dogwifhat,gardee,WIF,oui
+2025,64,Worldcoin,gardee,WLD,oui
+2025,65,FLOKI,gardee,1000FLOKI,oui
+2025,66,Sei,gardee,SEI,oui
+2025,67,JasmyCoin,gardee,JASMY,oui
+2025,68,Lido DAO,gardee,LDO,oui
+2025,69,THORChain,gardee,RUNE,oui
+2025,70,GateToken,gardee,GT,
+2025,71,Flare,gardee,FLR,oui
+2025,72,Raydium,gardee,RAY,oui
+2025,73,Maker,gardee,MKR,
+2025,74,The Sandbox,gardee,SAND,oui
+2025,75,Tezos,reservee vagues 7 et 8,,
+2025,76,Quant,gardee,QNT,oui
+2025,77,Pyth Network,gardee,PYTH,oui
+2025,78,Gala,gardee,GALA,oui
+2025,79,KuCoin Token,gardee,KCS,
+2025,80,Beam,gardee,BEAMX,
+2025,81,FTX Token,gardee,FTT,
+2025,82,EOS,reservee vagues 7 et 8,,
+2025,83,Kaia,gardee,KAIA,oui
+2025,84,Ethereum Name Service,gardee,ENS,oui
+2025,85,Brett (Based),gardee,BRETT,oui
+2025,86,Curve DAO Token,gardee,CRV,oui
+2025,87,Starknet,gardee,STRK,oui
+2025,88,Jupiter,gardee,JUP,oui
+2025,89,Flow,gardee,FLOW,oui
+2025,90,BitTorrent [New],gardee,1000BTTC,
+2025,91,Arweave,gardee,AR,oui
+2025,92,XDC Network,gardee,XDC,
+2025,93,Helium,gardee,HNT,
+2025,94,dYdX (Native),gardee,DYDX,oui
+2025,95,IOTA,deja lue,,
+2025,96,Bitcoin SV,reservee vagues 7 et 8,,
+2025,97,Core,gardee,CORE,
+2025,98,Axie Infinity,gardee,AXS,oui
+2025,99,Aerodrome Finance,gardee,AERO,
+2025,100,Neo,gardee,NEO,oui
+2026,1,Bitcoin,deja lue,,
+2026,2,Ethereum,deja lue,,
+2026,3,Tether USDt,stable,,
+2026,4,BNB,reservee vagues 7 et 8,,
+2026,5,XRP,deja lue,,
+2026,6,USDC,stable,,
+2026,7,Solana,dans l'etude,,
+2026,8,TRON,reservee vagues 7 et 8,,
+2026,9,Dogecoin,dans l'etude,,
+2026,10,Bitcoin Cash,deja lue,,
+2026,11,Cardano,deja lue,,
+2026,12,UNUS SED LEO,reservee vagues 7 et 8,,
+2026,13,Hyperliquid,gardee,HYPE,oui
+2026,14,Chainlink,reservee vagues 7 et 8,,
+2026,15,Zcash,gardee,ZEC,oui
+2026,16,Monero,reservee vagues 7 et 8,,
+2026,17,Stellar,deja lue,,
+2026,18,Ethena USDe,stable,,
+2026,19,Litecoin,deja lue,,
+2026,20,Canton,gardee,CC,
+2026,21,Dai,stable,,
+2026,22,Avalanche,dans l'etude,,
+2026,23,Sui,gardee,SUI,oui
+2026,24,Hedera,gardee,HBAR,oui
+2026,25,Shiba Inu,gardee,1000SHIB,oui
+2026,26,Toncoin,gardee,TON,oui
+2026,27,World Liberty Financial,gardee,WLFI,oui
+2026,28,PayPal USD,stable,,
+2026,29,Uniswap,reservee vagues 7 et 8,,
+2026,30,Cronos,reservee vagues 7 et 8,,
+2026,31,World Liberty Financial USD,stable,,
+2026,32,Mantle,gardee,MNT,oui
+2026,33,Polkadot,reservee vagues 7 et 8,,
+2026,34,Bitget Token,gardee,BGB,
+2026,35,Bittensor,gardee,TAO,oui
+2026,36,OKB,gardee,OKB,
+2026,37,Aave,dans l'etude,,
+2026,38,MemeCore,gardee,M,
+2026,39,NEAR Protocol,dans l'etude,,
+2026,40,Ethereum Classic,dans l'etude,,
+2026,41,Tether Gold,copie,,
+2026,42,Aster,gardee,ASTER,oui
+2026,43,Pi,gardee,PI,
+2026,44,Pepe,gardee,1000PEPE,oui
+2026,45,PAX Gold,copie,,
+2026,46,Internet Computer,gardee,ICP,oui
+2026,47,Ethena,gardee,ENA,oui
+2026,48,Global Dollar,stable,,
+2026,49,Midnight,gardee,NIGHT,oui
+2026,50,KuCoin Token,gardee,KCS,
+2026,51,Ripple USD,stable,,
+2026,52,Sky,gardee,SKY,
+2026,53,Worldcoin,gardee,WLD,oui
+2026,54,Aptos,gardee,APT,oui
+2026,55,Kaspa,gardee,KAS,oui
+2026,56,Ondo,gardee,ONDO,oui
+2026,57,Arbitrum,gardee,ARB,oui
+2026,58,Polygon (prev. MATIC),gardee,POL,oui
+2026,59,Algorand,gardee,ALGO,oui
+2026,60,MYX Finance,gardee,MYX,
+2026,61,OFFICIAL TRUMP,gardee,TRUMP,oui
+2026,62,Filecoin,dans l'etude,,
+2026,63,XDC Network,gardee,XDC,
+2026,64,Cosmos,reservee vagues 7 et 8,,
+2026,65,VeChain,reservee vagues 7 et 8,,
+2026,66,USDD,stable,,
+2026,67,Quant,gardee,QNT,oui
+2026,68,GateToken,gardee,GT,
+2026,69,Flare,gardee,FLR,oui
+2026,70,Sei,gardee,SEI,oui
+2026,71,Pump.fun,gardee,PUMP,oui
+2026,72,Render,gardee,RENDER,oui
+2026,73,Bonk,gardee,1000BONK,oui
+2026,74,PancakeSwap,gardee,CAKE,oui
+2026,75,Lighter,gardee,LIT,
+2026,76,Jupiter,gardee,JUP,oui
+2026,77,Story,gardee,IP,oui
+2026,78,Nexo,gardee,NEXO,
+2026,79,Pudgy Penguins,gardee,PENGU,oui
+2026,80,Tezos,reservee vagues 7 et 8,,
+2026,81,Dash,deja lue,,
+2026,82,Optimism,gardee,OP,oui
+2026,83,Curve DAO Token,gardee,CRV,oui
+2026,84,First Digital USD,stable,,
+2026,85,TrueUSD,stable,,
+2026,86,Lido DAO,gardee,LDO,oui
+2026,87,Artificial Superintelligence Alliance,gardee,FET,oui
+2026,88,ether.fi,gardee,ETHFI,oui
+2026,89,Stacks,gardee,STX,oui
+2026,90,SPX6900,gardee,SPX,oui
+2026,91,Immutable,gardee,IMX,oui
+2026,92,Chiliz,gardee,CHZ,oui
+2026,93,AB,gardee,AB,
+2026,94,Virtuals Protocol,gardee,VIRTUAL,oui
+2026,95,DoubleZero,gardee,2Z,oui
+2026,96,Injective,gardee,INJ,oui
+2026,97,Morpho,gardee,MORPHO,oui
+2026,98,Starknet,gardee,STRK,oui
+2026,99,Celestia,gardee,TIA,oui
+2026,100,pippin,gardee,PIPPIN,
