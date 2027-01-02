@@ -982,3 +982,40 @@ Sources : [règle et test, 20 monnaies](https://dev.to/deanding/is-a-negative-fu
 [Kraken, contrats EEE](https://support.kraken.com/articles/perpetual-contract-specifications-for-clients-in-the-eea), [Bybit, financement](https://bybit-exchange.github.io/docs/v5/market/history-fund-rate),
 [classement au 31/12/2020](https://coinmarketcap.com/historical/20201231/), [2021](https://coinmarketcap.com/historical/20211231/), [2022](https://coinmarketcap.com/historical/20221231/), [2023](https://coinmarketcap.com/historical/20231231/),
 [2024](https://coinmarketcap.com/historical/20241231/), [2025](https://coinmarketcap.com/historical/20251231/). Pages lues par un outil qui résume.
+
+---
+
+# Essais 30 et 31 corrigés après les 13e et 14e passages du Contrôle — écrit le 02/01/2027, AVANT tout prix
+
+**Toutes les objections sont acceptées.** Les versions d'avant sont ABANDONNÉES sans avoir été passées, à ne jamais inscrire : `validate_grande_epreuve_2027_01.py`, `..._v2.py`, `validate_prevision_2027_01.py`.
+Ce texte remplace les critères des vagues 8 et 9. Moteur commun : `research/labo/epreuve_groupee.py`.
+
+**Changé pour les deux**
+- Financement inconnu : l'acheteur paie 15 % par an, **le vendeur ne reçoit rien**. Part des heures au vrai financement affichée par monnaie.
+- Plus de secours au comptant : l'archive des contrats ne répond pas, ou novembre 2026 manque pour une monnaie, et l'épreuve s'annule sans rien consommer.
+- Jumeaux : gagner plus que la même position 24 h plus tard, et 24 h plus tôt pour les deux règles de calendrier.
+- p corrigée pour 32 essais affichée. Les 342 essais de l'usine et les 18 de l'outil sont à déclarer à côté.
+- L'année cachée n'est calculée que si tous les autres critères, jumeaux compris, sont réussis.
+
+**Essai 30, version 3** (`validate_grande_epreuve_2027_01_v3.py`) : **7 stratégies au lieu de 60**, une par idée, la plus petite p de 2018-2020, et **p < 0,01 pour les 7 ensemble**. Elle ne prend plus qu'UNE place.
+`cassure_168_72` (pour toute la tendance : elan, moyennes, macd), `hausse_brutale_4_24`, `heures_du_jour_12_12`, `jour_de_semaine_4`, `volume_et_baisse_3_24`, `creux_en_hausse_72_14_40`, `meche_basse_2_24`.
+Retirées : les six candidates exclues le 01/01 (`bande_haute`, `calme_puis_cassure`) et les cinq familles qui demandent une jumelle propre.
+Le changement de règle écrit en vague 8 sur les huit autres candidates est ANNULÉ : elles restent exclues. Les monnaies sont neuves, le marché non : bitcoin et éther ont été lus jusqu'à fin décembre 2026.
+**Essai 31, version 2** (`validate_prevision_2027_01_v2.py`) : **la version à 4 heures seulement**, qui a la plus petite p en mise au point. Seuil, réapprentissage et indices inchangés. Version de scikit-learn affichée.
+**Places de janvier prises : 4 sur 10** (essais 29 à 32 ; le 29 garde ses critères).
+
+**Essai sur prix inventés** (`puissance_epreuves_groupees.py` : agitation et volumes réels de 2018-2020, sens tiré au sort)
+| Monde | Essai 30 reçu | p < 0,01 seule |
+|---|---|---|
+| Hasard, plat | 0 sur 100 | 0 |
+| Hasard, +60 % par an régulier | 0 sur 100 | 0 |
+| Hasard, +60 % par an surtout dans les moments agités | 0 sur 100 | 2 |
+| Hasard, +120 % par an surtout dans les moments agités | **8 sur 100** | 15 |
+| Vraie tendance moyenne / forte | 98 / 100 sur 100 | 100 / 100 |
+- Le quatrième monde est excessif (nos 5 monnaies ont fait 20 à 84 % par an), mais il montre la faiblesse : être investi quand ça bouge peut suffire. **Condition fixée d'avance** : une stratégie reçue
+  doit aussi battre, sur 2021-2025, une exposition constante calculée séparément dans les heures calmes et dans les heures agitées (agitation de 24 h au-dessus ou au-dessous de sa médiane passée). Sinon, veto.
+- Essai 31 : 0 reçu sur les 8 premiers mondes au hasard (4 plats, 4 à +60 % par an), p toujours au-dessus de 0,05. C'est peu : 2,5 minutes par monde.
+- Ces vraies tendances inventées sont très nettes. Une vraie tendance faible sera souvent refusée.
+
+**Même réussi, l'essai 31 n'est pas jouable avec 50 € sur 15 monnaies** (3,33 € par poche pour 5 € par ordre). Il faudra choisir moins de monnaies par une règle écrite AVANT le résultat :
+**les 8 plus grosses de la liste du 31/12/2020 qui ont un contrat Kraken en Europe**, dans l'ordre de la liste. Leur gain sur 2021-2026 sera calculé une fois, après une réussite, et doit être positif.
