@@ -858,3 +858,34 @@ Sinon, le suivi continue. L'argent réel reste une décision de Bob, avec 50 €
 - **Doute principal** : l'avantage à 1 h peut venir de l'aller-retour entre prix d'achat et de vente, invendable en vrai. Les minutes trancheront : mêmes prévisions, entrée 0, 1 et 5 minutes plus tard.
 - **Minutes** : `societe/robot/minutes.py` télécharge sur le PC les archives 1 minute de Binance (5 monnaies 2018-2020 d'abord, puis 20 monnaies depuis 2021, STOCKÉES sans être lues ; 8 Go au plus).
   Six scores prévus d'avance (1 et 24 h, entrée à 0, 1 et 5 minutes, avec et sans les minutes), dans `resultats/prevision_minutes.csv`. Aucun n'est une validation.
+
+---
+
+# Vague 8, version 2 — mêmes règles, sans attendre décembre. Écrit le 02/01/2027, AVANT tout prix
+
+`validate_grande_epreuve_2027_01_v2.py` remplace la version 1, **ABANDONNÉE sans avoir été passée : ne jamais l'inscrire**. Les fichiers de décembre ne sortent que vers le 04/01.
+Examen du 01/01/2021 au 30/11/2025 ; année cachée du 01/12/2025 au 30/11/2026, douze mois pleins. Stratégies, frais, critères et essai n° 30 : inchangés.
+Elle ne calcule pas les trades de `volume_et_hausse_6_72`, qui garde ses dates et passera à partir du 05/01.
+
+# Vague 9 — l'outil de prévision devient une stratégie. Figé le 02/01/2027 AVANT tout prix des 15 monnaies. Essai n° 31
+
+**Mise au point, 2018-2020, 5 monnaies** (`prevision_tenir.py`, 12 essais, tous publiés dans le .csv ; avec les 6 de `prevision.py` : **18 essais à déclarer**).
+Idée : ne payer des frais que quand l'avis change vraiment. Entrée à 60 % de chance, sortie quand la chance repasse 50 %.
+| Version, achat et vente | 2019 | 2020 | Pire baisse | p | Frais doublés, 2 ans |
+|---|---|---|---|---|---|
+| 4 h, seuil 60 % | +53,2 % | +162,5 % | 34,5 points | 0,00002 | +45,2 % |
+| 12 h, seuil 60 % | +94,7 % | +145,6 % | 53,1 points | 0,00018 | +112,6 % |
+Gains additionnés, sans réinvestir, poches pleines. Les seuils à 55 % et l'horizon de 1 h sont nettement moins bons : la réussite dépend de ces réglages.
+**Recherche de triche** : vrais prix dont le sens de chaque heure est tiré au sort, 24 mondes. Moyenne −23,5 % (4 h) et −27,8 % (12 h) ; p < 0,01 dans 1 cas sur 48. Aucune donnée du futur trouvée.
+
+**Épreuve** : `research/validate_prevision_2027_01.py`. Les 15 monnaies de la vague 7, mêmes dates que la vague 8 version 2, 0,07 % par ordre, vrai financement payé ou reçu.
+Les deux versions ci-dessus, sans réglage, choisies pour leur p la plus petite. Réapprentissage chaque trimestre : 2018-2020 des 5 monnaies, puis le passé des 15. Le bitcoin sert d'indice, il n'est pas échangé
+(ses prix horaires récents ont déjà servi). Critères de la vague 8, avec **p < 0,01 pour les deux ensemble**, puis l'année cachée. Une place de janvier : 6 sur 10 prises.
+Prix partagés avec la vague 8 version 2 et l'essai 29 : les trois sont figés avant la première lecture.
+
+**Ce qui joue contre, écrit avant le résultat**
+- 2018-2020 est une époque moins surveillée. Ce genre de retard a pu disparaître depuis : c'est l'issue la plus probable.
+- Environ 900 à 1 200 ordres par an et par monnaie : le résultat dépend beaucoup de l'écart de prix réel, non vérifié chez Kraken.
+- Vente à découvert : permise sur les contrats, avec un risque de perte plus grand que la mise si rien ne l'arrête. Aucun levier ici.
+- 15 poches avec 50 € font 3,33 € chacune, sous les 5 € par ordre retenus jusqu'ici : même réussie, il faudra moins de monnaies ou plus d'argent.
+- REÇUE = suivi fictif seulement. REJETÉE = pas de repêchage par un autre seuil.
