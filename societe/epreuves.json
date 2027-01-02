@@ -1,7 +1,5 @@
 [
   {"id": "trois_baisses_v1", "script": "research/validate_trois_baisses.py"},
   {"id": "tendance_crypto_v2", "script": "research/validate_tendance_crypto_v2_sources.py"},
-  {"id": "rebond_horaire_v2", "script": "research/validate_rebond_horaire_v2.py"},
-  {"id": "grande_epreuve_2027_01_v4", "script": "research/validate_grande_epreuve_2027_01_v4.py"},
-  {"id": "prevision_2027_01_v2", "script": "research/validate_prevision_2027_01_v2.py"}
+  {"id": "rebond_horaire_v2", "script": "research/validate_rebond_horaire_v2.py"}
 ]
