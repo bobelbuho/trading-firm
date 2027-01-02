@@ -1,8 +1,8 @@
 {
   "argent_reel": false,
   "debut": "2026-12-29T21:58+00:00",
-  "dernier_tour": "2027-01-02T03:09+00:00",
-  "tours": 927,
+  "dernier_tour": "2027-01-02T04:55+00:00",
+  "tours": 948,
   "minutes_sans_surveillance": 0,
   "portefeuille": 647.2,
   "gain_net_pct": -0.43,
@@ -46,8 +46,8 @@
       "pause": null
     },
     "garder": {
-      "valeur": 320.55,
-      "gain_net_pct": -1.37,
+      "valeur": 318.29,
+      "gain_net_pct": -2.07,
       "trades_finis": 0,
       "gagnants": 0,
       "frais_payes": 2.58,

@@ -1,0 +1,60 @@
+DOT : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  BNB : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  LINK : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  BSV : 27300 heures, 0 absentes, du 20/10/2023 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  XMR : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  EOS : 39178 heures, 0 absentes, du 01/12/2020 au 21/05/2025
+    vrai financement connu : 100.0 % des heures
+  TRX : 52464 heures, 120 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  THETA : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  XTZ : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  UNI : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  LEO : aucun contrat, 0 trade
+  ATOM : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  CRO : aucun contrat, 0 trade
+  CEL : aucun contrat, 0 trade
+  VET : 52464 heures, 120 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  DOT : empreinte c6710306831d
+  BNB : empreinte 43407d670647
+  LINK : empreinte a64084005a68
+  BSV : empreinte 1700299f68ad
+  XMR : empreinte 5127010d814f
+  EOS : empreinte 2d6cc29d7b25
+  TRX : empreinte c6b983b6edd9
+  THETA : empreinte 1aeac9b80213
+  XTZ : empreinte af4892a67da8
+  UNI : empreinte 2381c85202ed
+  ATOM : empreinte 4e5c021648ce
+  VET : empreinte 245cafe72e2b
+
+strategies : 6
+gagnent_apres_frais : 5
+plus_petite_p_ensemble : 0.22698
+p_corrigee : 1.0
+essais : 32
+recues : []
+
+id meche_basse_2_24 | trades 2390 | net_an_pct 18.4 | net_pct 90.41 | frais_doubles_pct 68.1 | sans_la_meilleure_pct 75.47 | une_heure_plus_tard_pct 74.13 | sans_3_semaines_pct 50.61 | jumeau_apres_pct 51.68 | jumeau_avant_pct -510.11 | pire_baisse_pct 24.82 | taille 0.81 | net_an_a_cette_taille_pct 14.9 | p_ensemble 0.22698 | p_corrigee 1.0 | cachee_net_pct None | cachee_contre_constante_pct None | cachee_frais_doubles_pct None | avis p = 0.22698
+
+id creux_en_hausse_72_14_40 | trades 1013 | net_an_pct 1.61 | net_pct 7.92 | frais_doubles_pct -1.53 | sans_la_meilleure_pct 4.85 | une_heure_plus_tard_pct 12.74 | sans_3_semaines_pct 2.03 | jumeau_apres_pct -12.36 | jumeau_avant_pct 30.28 | pire_baisse_pct 4.16 | taille 1.0 | net_an_a_cette_taille_pct 1.61 | p_ensemble 0.57714 | p_corrigee 1.0 | cachee_net_pct None | cachee_contre_constante_pct None | cachee_frais_doubles_pct None | avis p = 0.57714 ; perd avec frais doublés ; 1.61 % par an à taille prudente
+
+id volume_et_baisse_3_24 | trades 3793 | net_an_pct 14.85 | net_pct 72.96 | frais_doubles_pct 37.56 | sans_la_meilleure_pct 60.04 | une_heure_plus_tard_pct 67.98 | sans_3_semaines_pct 34.24 | jumeau_apres_pct 8.74 | jumeau_avant_pct -668.81 | pire_baisse_pct 49.76 | taille 0.4 | net_an_a_cette_taille_pct 5.94 | p_ensemble 0.65453 | p_corrigee 1.0 | cachee_net_pct None | cachee_contre_constante_pct None | cachee_frais_doubles_pct None | avis p = 0.65453 ; 5.94 % par an à taille prudente
+
+id cassure_168_72 | trades 1060 | net_an_pct 12.62 | net_pct 62.03 | frais_doubles_pct 52.14 | sans_la_meilleure_pct 44.62 | une_heure_plus_tard_pct 74.86 | sans_3_semaines_pct 2.35 | jumeau_apres_pct 94.86 | jumeau_avant_pct 920.76 | pire_baisse_pct 43.57 | taille 0.46 | net_an_a_cette_taille_pct 5.81 | p_ensemble 0.91911 | p_corrigee 1.0 | cachee_net_pct None | cachee_contre_constante_pct None | cachee_frais_doubles_pct None | avis p = 0.91911 ; ne bat pas son jumeau 24 h plus tard ; 5.81 % par an à taille prudente
+
+id jour_de_semaine_4 | trades 2910 | net_an_pct 4.23 | net_pct 20.81 | frais_doubles_pct -6.35 | sans_la_meilleure_pct 15.03 | une_heure_plus_tard_pct 58.9 | sans_3_semaines_pct -3.17 | jumeau_apres_pct 37.12 | jumeau_avant_pct -34.57 | pire_baisse_pct 63.16 | taille 0.32 | net_an_a_cette_taille_pct 1.35 | p_ensemble 0.94861 | p_corrigee 1.0 | cachee_net_pct None | cachee_contre_constante_pct None | cachee_frais_doubles_pct None | avis p = 0.94861 ; perd avec frais doublés ; perd sans ses 3 meilleures semaines ; ne bat pas son jumeau 24 h plus tard ; 1.35 % par an à taille prudente
+
+id hausse_brutale_4_24 | trades 1165 | net_an_pct -0.03 | net_pct -0.15 | frais_doubles_pct -11.02 | sans_la_meilleure_pct -7.97 | une_heure_plus_tard_pct -12.16 | sans_3_semaines_pct -22.26 | jumeau_apres_pct 31.03 | jumeau_avant_pct 426.8 | pire_baisse_pct 43.8 | taille 0.46 | net_an_a_cette_taille_pct -0.01 | p_ensemble 0.9814 | p_corrigee 1.0 | cachee_net_pct None | cachee_contre_constante_pct None | cachee_frais_doubles_pct None | avis perd après frais ; p = 0.9814 ; perd avec frais doublés ; perd sans la meilleure monnaie ; perd une heure plus tard ; perd sans ses 3 meilleures semaines ; ne bat pas son jumeau 24 h plus tard ; -0.01 % par an à taille prudente
+
+VERDICT : REJETÉE

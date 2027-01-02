@@ -1,0 +1,53 @@
+scikit-learn 1.10.0
+  BTC : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  DOT : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  BNB : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  LINK : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  BSV : 27300 heures, 0 absentes, du 20/10/2023 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  XMR : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  EOS : 39178 heures, 0 absentes, du 01/12/2020 au 21/05/2025
+    vrai financement connu : 100.0 % des heures
+  TRX : 52464 heures, 120 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  THETA : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  XTZ : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  UNI : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  LEO : aucun contrat, 0 trade
+  ATOM : 52584 heures, 0 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  CRO : aucun contrat, 0 trade
+  CEL : aucun contrat, 0 trade
+  VET : 52464 heures, 120 absentes, du 01/12/2020 au 30/11/2026
+    vrai financement connu : 100.0 % des heures
+  DOT : empreinte f167aa5d1c62
+  BNB : empreinte 8d546ebbfded
+  LINK : empreinte b69b14cf1800
+  BSV : empreinte 5ca549fcfb1c
+  XMR : empreinte cba3c08d558f
+  EOS : empreinte bd4b0245d937
+  TRX : empreinte b0c1e8d359fd
+  THETA : empreinte 33bfbdce986e
+  XTZ : empreinte 6df5265a8545
+  UNI : empreinte 16a5c1f77a64
+  ATOM : empreinte ca131f5427b3
+  VET : empreinte c775adada53d
+
+strategies : 1
+gagnent_apres_frais : 1
+plus_petite_p_ensemble : 0.0003
+p_corrigee : 0.0096
+essais : 32
+recues : []
+
+id prevision_4h_0.60 | trades 11502 | net_an_pct 43.6 | net_pct 214.28 | frais_doubles_pct 106.92 | sans_la_meilleure_pct 185.21 | une_heure_plus_tard_pct 137.1 | sans_3_semaines_pct 166.04 | jumeau_apres_pct -115.49 | jumeau_avant_pct -888.24 | pire_baisse_pct 31.6 | taille 0.63 | net_an_a_cette_taille_pct 27.47 | p_ensemble 0.0003 | p_corrigee 0.0096 | cachee_net_pct 3.63 | cachee_contre_constante_pct 4.72 | cachee_frais_doubles_pct -0.43 | avis année cachée : cachee_frais_doubles_pct
+
+VERDICT : REJETÉE

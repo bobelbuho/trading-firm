@@ -1,0 +1,7 @@
+id,trades,net_an_pct,net_pct,frais_doubles_pct,sans_la_meilleure_pct,une_heure_plus_tard_pct,sans_3_semaines_pct,jumeau_apres_pct,jumeau_avant_pct,pire_baisse_pct,taille,net_an_a_cette_taille_pct,p_ensemble,p_corrigee,cachee_net_pct,cachee_contre_constante_pct,cachee_frais_doubles_pct,avis
+meche_basse_2_24,2390,18.4,90.41,68.1,75.47,74.13,50.61,51.68,-510.11,24.82,0.81,14.9,0.22698,1.0,,,,p = 0.22698
+creux_en_hausse_72_14_40,1013,1.61,7.92,-1.53,4.85,12.74,2.03,-12.36,30.28,4.16,1.0,1.61,0.57714,1.0,,,,p = 0.57714 ; perd avec frais doublés ; 1.61 % par an à taille prudente
+volume_et_baisse_3_24,3793,14.85,72.96,37.56,60.04,67.98,34.24,8.74,-668.81,49.76,0.4,5.94,0.65453,1.0,,,,p = 0.65453 ; 5.94 % par an à taille prudente
+cassure_168_72,1060,12.62,62.03,52.14,44.62,74.86,2.35,94.86,920.76,43.57,0.46,5.81,0.91911,1.0,,,,p = 0.91911 ; ne bat pas son jumeau 24 h plus tard ; 5.81 % par an à taille prudente
+jour_de_semaine_4,2910,4.23,20.81,-6.35,15.03,58.9,-3.17,37.12,-34.57,63.16,0.32,1.35,0.94861,1.0,,,,p = 0.94861 ; perd avec frais doublés ; perd sans ses 3 meilleures semaines ; ne bat pas son jumeau 24 h plus tard ; 1.35 % par an à taille prudente
+hausse_brutale_4_24,1165,-0.03,-0.15,-11.02,-7.97,-12.16,-22.26,31.03,426.8,43.8,0.46,-0.01,0.9814,1.0,,,,perd après frais ; p = 0.9814 ; perd avec frais doublés ; perd sans la meilleure monnaie ; perd une heure plus tard ; perd sans ses 3 meilleures semaines ; ne bat pas son jumeau 24 h plus tard ; -0.01 % par an à taille prudente

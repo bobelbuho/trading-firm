@@ -410,5 +410,80 @@
       ]
     },
     "date_enterrement": "2026-12-29T22:50:37.622392+00:00"
+  },
+  {
+    "hypothesis": {
+      "id": "grande_epreuve_2027_01_v4",
+      "nom": "Au moins une des 6 idées gagnantes de 2018-2020 gagne encore sur 15 monnaies jamais lues",
+      "raison": "Les acheteurs de cryptomonnaies réagissent lentement et se suivent : certaines habitudes de prix peuvent durer et passer d'une monnaie à l'autre.",
+      "prediction": "Au moins une règle gagne après frais et financement de 2021 à novembre 2025, mieux que le hasard pris sur les 6, puis encore l'année suivante.",
+      "criteres_echec": {
+        "strategies": 6,
+        "p_ensemble_max": 0.01,
+        "trades_min": 100,
+        "net_min": 0.0,
+        "net_frais_doubles_min": 0.0,
+        "net_sans_la_meilleure_monnaie_min": 0.0,
+        "net_une_heure_plus_tard_min": 0.0,
+        "net_sans_les_3_meilleures_semaines_min": 0.0,
+        "bat_son_jumeau_24h": 1,
+        "pire_baisse_max_pct_apres_reduction": 20.0,
+        "gain_an_min_pct_apres_reduction": 10.0,
+        "annee_cachee_net_min": 0.0,
+        "annee_cachee_contre_exposition_constante_min": 0.0,
+        "annee_cachee_frais_doubles_min": 0.0
+      },
+      "donnees_test": "DOT, BNB, LINK, BSV, XMR, EOS, TRX, THETA, XTZ, UNI, LEO, ATOM, CRO, CEL, VET : contrats USDT de Binance heure par heure. Examen 01/2021-11/2025, année cachée 12/2025-11/2026. Monnaies neuves, marché connu : bitcoin et éther ont déjà été lus jusqu'à fin décembre 2026. Prix partagés avec les essais 29 et 31.",
+      "date_creation": "2027-01-02T04:48:49.689985+00:00",
+      "statut": "REJETEE"
+    },
+    "raison_rejet": "aucune stratégie reçue",
+    "metriques_finales": {
+      "strategies": 6,
+      "gagnent_apres_frais": 5,
+      "plus_petite_p_ensemble": 0.22698,
+      "p_corrigee": 1.0,
+      "essais": 32,
+      "recues": []
+    },
+    "date_enterrement": "2027-01-02T04:51:48.190257+00:00"
+  },
+  {
+    "hypothesis": {
+      "id": "prevision_2027_01_v2",
+      "nom": "L'outil de prévision à 4 heures gagne après frais sur 15 monnaies jamais lues, à l'achat et à la vente",
+      "raison": "Les monnaies réagissent lentement aux mouvements du bitcoin et aux excès des dernières heures ; peu de capitaux corrigent ces retards sur les petites.",
+      "prediction": "La règle gagne après frais et financement de 2021 à novembre 2025, mieux que la même position constante, puis encore l'année suivante.",
+      "criteres_echec": {
+        "heures": 4,
+        "seuil": 0.6,
+        "p_ensemble_max": 0.01,
+        "trades_min": 100,
+        "net_min": 0.0,
+        "net_frais_doubles_min": 0.0,
+        "net_sans_la_meilleure_monnaie_min": 0.0,
+        "net_une_heure_plus_tard_min": 0.0,
+        "net_sans_les_3_meilleures_semaines_min": 0.0,
+        "bat_son_jumeau_24h": 1,
+        "pire_baisse_max_pct_apres_reduction": 20.0,
+        "gain_an_min_pct_apres_reduction": 10.0,
+        "annee_cachee_net_min": 0.0,
+        "annee_cachee_contre_exposition_constante_min": 0.0,
+        "annee_cachee_frais_doubles_min": 0.0
+      },
+      "donnees_test": "DOT, BNB, LINK, BSV, XMR, EOS, TRX, THETA, XTZ, UNI, LEO, ATOM, CRO, CEL, VET : contrats USDT de Binance heure par heure. Examen 01/2021-11/2025, année cachée 12/2025-11/2026. Bitcoin lu comme simple indice, jamais échangé (ses prix récents ont déjà servi). Réglage choisi parmi 18 essais sur 2018-2020. Prix partagés avec les essais 29 et 30.",
+      "date_creation": "2027-01-02T04:51:55.591733+00:00",
+      "statut": "REJETEE"
+    },
+    "raison_rejet": "aucune stratégie reçue",
+    "metriques_finales": {
+      "strategies": 1,
+      "gagnent_apres_frais": 1,
+      "plus_petite_p_ensemble": 0.0003,
+      "p_corrigee": 0.0096,
+      "essais": 32,
+      "recues": []
+    },
+    "date_enterrement": "2027-01-02T04:57:20.633356+00:00"
   }
 ]

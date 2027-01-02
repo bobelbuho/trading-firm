@@ -1,10 +1,13 @@
 {
-  "debut": "2027-01-02T03:10+00:00",
+  "debut": "2027-01-02T04:45+00:00",
   "tests": "réussis",
-  "epreuves": {},
+  "epreuves": {
+    "grande_epreuve_2027_01_v4": "REJETEE",
+    "prevision_2027_01_v2": "REJETEE"
+  },
   "observation": "arrêté, trois_baisses_v1 est REJETEE",
   "prix": "90 marchés enregistrés dans prix.zip ; IOTA : déjà gardé",
   "argent_reel": false,
   "erreurs": [],
-  "fin": "2027-01-02T03:14+00:00"
+  "fin": "2027-01-02T04:58+00:00"
 }

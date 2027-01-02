@@ -1,0 +1,2 @@
+id,trades,net_an_pct,net_pct,frais_doubles_pct,sans_la_meilleure_pct,une_heure_plus_tard_pct,sans_3_semaines_pct,jumeau_apres_pct,jumeau_avant_pct,pire_baisse_pct,taille,net_an_a_cette_taille_pct,p_ensemble,p_corrigee,cachee_net_pct,cachee_contre_constante_pct,cachee_frais_doubles_pct,avis
+prevision_4h_0.60,11502,43.6,214.28,106.92,185.21,137.1,166.04,-115.49,-888.24,31.6,0.63,27.47,0.0003,0.0096,3.63,4.72,-0.43,année cachée : cachee_frais_doubles_pct
