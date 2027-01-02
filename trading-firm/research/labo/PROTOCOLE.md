@@ -1019,3 +1019,20 @@ Le changement de règle écrit en vague 8 sur les huit autres candidates est ANN
 
 **Même réussi, l'essai 31 n'est pas jouable avec 50 € sur 15 monnaies** (3,33 € par poche pour 5 € par ordre). Il faudra choisir moins de monnaies par une règle écrite AVANT le résultat :
 **les 8 plus grosses de la liste du 31/12/2020 qui ont un contrat Kraken en Europe**, dans l'ordre de la liste. Leur gain sur 2021-2026 sera calculé une fois, après une réussite, et doit être positif.
+
+---
+
+# Essai 30, version 4, et programme des conditions — écrit le 02/01/2027 à 4h15, AVANT tout prix
+
+**Objection du 15e passage acceptée.** `heures_du_jour_12_12` achète tous les jours aux mêmes heures : son jumeau 24 h plus tard est identique, donc elle ne pouvait jamais être reçue. Elle est RETIRÉE, pas remplacée.
+`validate_grande_epreuve_2027_01_v4.py` : **6 stratégies**, p < 0,01 pour les 6 ensemble, rien d'autre ne change. La version 3 est ABANDONNÉE sans avoir été passée. Le moteur `epreuve_groupee.py` et l'essai 31 ne sont pas touchés.
+La part du vrai financement par monnaie va aussi dans `resultats/grande_epreuve_2027_01_v4_financement.csv`.
+
+**Conditions fixées d'avance, maintenant programmées** (`research/labo/conditions.py`, lancé seul sur le PC par `societe/robot/conditions_pc.py`, une fois, pour une stratégie reçue seulement)
+- **Essais 30 et 31** : gagner plus que la même position moyenne calculée à part dans les heures calmes et dans les heures agitées, sur l'examen 2021-2025.
+  Agité = agitation des 24 dernières heures au-dessus de sa médiane des **90 jours** d'avant (30 au moins), connue à l'ouverture de l'heure. Le témoin ne paie pas de frais : c'est plus sévère. Étendu à l'essai 31, qui ne l'exigeait pas.
+- **Essai 31** : gain net positif, examen et année cachée réunis, sur DOT, BNB, LINK, XMR, TRX, THETA, XTZ et UNI, en 8 poches.
+Une condition manquée = veto. Une panne n'est pas une réussite.
+
+**Suite d'une réussite, avis du Contrôle repris** : le suivi fictif de 14 jours vérifie l'exécution, puis CONTINUE à côté de tout essai réel. La règle d'arrêt est écrite avant le premier euro.
+À savoir : sans aucun avantage, l'année cachée est réussie environ une fois sur trois. C'est la p de l'examen qui protège.
