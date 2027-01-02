@@ -889,3 +889,96 @@ Prix partagés avec la vague 8 version 2 et l'essai 29 : les trois sont figés a
 - Vente à découvert : permise sur les contrats, avec un risque de perte plus grand que la mise si rien ne l'arrête. Aucun levier ici.
 - 15 poches avec 50 € font 3,33 € chacune, sous les 5 € par ordre retenus jusqu'ici : même réussie, il faudra moins de monnaies ou plus d'argent.
 - REÇUE = suivi fictif seulement. REJETÉE = pas de repêchage par un autre seuil.
+
+# Tendance lente : les trois conditions du Contrôle sont acceptées, et la piste est CLASSÉE pour 50 € — écrit le 02/01/2027, aucun prix lu
+
+**Objection du 12e passage, acceptée sans réserve.** La liste disait « aucune règle » pour des marchés déjà lus en partie. Correction : `rotation_versements_v1` a lu EFA et EEM
+jusqu'à fin 2018 avec une règle de force. EFA contient l'Australie, Hong Kong et la Suisse ; EEM contient le Brésil, l'Inde, la Corée et Taïwan.
+Si la piste est rouverte un jour, ces trois conditions s'appliquent, écrites ici avant tout code :
+1. ces sept pays ne comptent qu'à partir de 2019 ;
+2. la p porte sur la part du gain que l'ancienne tendance des 13 marchés n'explique pas ;
+3. gain positif sur 2023-2026 seul, sur les cinq marchés de Kraken seuls, et sans pétrole, platine ni obligations. Jamais « statistiquement prouvée ».
+
+**Mais elle ne passe pas le filtre « jouable avec 50 € »**, devenu la règle le 02/01/2027. Positions sur les cinq marchés de Kraken, agitations supposées du 01/01 :
+| Marché | Position voulue avec 50 € | Plus petit ordre | Jouable seulement si |
+|---|---|---|---|
+| Pétrole | 2,86 € | 0,1 baril | le baril vaut moins de 29 € |
+| Gaz | 1,82 € | 1 MMBtu | l'unité vaut moins de 1,82 € |
+| Cuivre | 4,55 € | 1 livre | la livre vaut moins de 4,55 € |
+| Corée, Brésil | 4,00 et 2,86 € | 0,01 part | oui a priori |
+Gain espéré dans notre meilleure période : 18 €/an pour 650 €, soit environ 1,40 €/an pour 50 €. **À rouvrir vers 650 €**, pas avant. Ce n'est pas un rejet : rien n'a été mesuré.
+
+---
+
+# Vague 10 — `financement_negatif_v1` : règle, liste et critères écrits le 02/01/2027 AVANT tout prix
+
+Troisième de la file de janvier (la deuxième, la tendance lente, est classée ci-dessus). **Essai n° 32** (le 31 est l'outil de prévision, déposé pendant l'écriture de ce texte).
+Une place : 7 des 10 places de janvier sont prises (vague 8 : 5, vague 9 : 1). p exigée : **< 0,01**.
+Code : `research/validate_financement_negatif.py`. Pas avant le 05/01/2027, et seulement après relecture du Contrôle. Aucun prix ni aucun taux lu.
+
+**Raison économique.** Sur un contrat perpétuel, quand les vendeurs à découvert sont trop nombreux, ils paient les acheteurs toutes les quelques heures. Qui paie ? Le vendeur pressé.
+Pourquoi ? Il veut garder son pari. L'acheteur est payé pour porter le risque que la monnaie s'effondre, et profite si les vendeurs doivent racheter.
+
+**Règle.** Celle d'une étude publiée, sans réglage de notre part :
+1. chaque jour à 0 h UTC, additionner les paiements de la journée finie, celui de minuit compris ;
+2. signal si cette somme est négative ET dans les 5 % les plus bas des 180 jours d'avant de la même monnaie ;
+3. achat à 1 h UTC, vente à 1 h le lendemain ; si le signal revient, la position est gardée sans nouveaux frais ;
+4. 10 poches égales, jamais de levier ; plus de 10 signaux : les 10 sommes les plus négatives. Poche vide = argent qui dort ;
+5. seulement si au moins 5 millions de dollars s'échangent par jour (médiane de 30 jours).
+**Différences avec l'étude, décidées avant tout prix** : somme des paiements de Binance au lieu du dernier taux moyen de plusieurs plateformes ; achat une heure après minuit ; filtre de volume (repris d'une autre étude) ; 10 poches.
+
+**Monnaies** : `financement_negatif_monnaies.csv`, 600 lignes. Six photos du top 100 de CoinMarketCap, au 31/12 de 2020 à 2025 ; chacune sert pour l'année suivante.
+Les monnaies mortes depuis (LUNA, FTT) restent. Retirées : celles déjà lues chez nous ; **toutes celles des vagues 7, 8 et 9**, donc aucun prix partagé ; les sept autres monnaies nommées par l'étude
+(DOGE, SOL, AVAX, ETC, FIL, NEAR, AAVE) ; monnaies stables et copies. Restent 172 contrats possibles, 57 à 66 par an. Sans contrat : 0 trade, jamais remplacée, pas de suite sous un autre nom.
+
+**Prix** : contrats USDT de Binance, heure par heure, achats du 01/01/2021 au 30/12/2026, vrai financement. Contrat retiré : vendu au dernier prix connu, perte comptée.
+Prix multiplié par plus de 2 d'une heure à l'autre : sans doute un changement d'unité, le gain est ramené à 0 ; une chute, elle, reste comptée.
+**Secours** : Bybit, seulement si l'archive de Binance ne répond pas du tout. Jamais un mélange. Moins de 60 contrats trouvés, ou décembre 2026 absent pour plus de 5 % des contrats : épreuve annulée, rien de consommé.
+**Coûts** : **0,10 % par ordre** (0,05 % de frais chez Kraken, 0,05 % d'écart supposé, plus sévère que les 0,07 % des vagues 7 à 9 car ces monnaies sont plus petites).
+Aucun paiement connu un jour donné : 15 % par an à notre charge.
+
+**Réussite si TOUT est vrai**
+1. au moins 300 positions de 24 h, 20 monnaies et 100 semaines avec achat ;
+2. gain net positif ;
+3. **p < 0,01, la plus sévère de deux** : le gain net lui-même, et le gain au-dessus de la même somme placée le même jour dans toutes les monnaies permises (semaines tirées par blocs de 4) ;
+4. positif depuis 2024 ; 5. positif en 2026 seul ; 6. positif avec des frais doublés (0,20 %) ;
+7. positif sans la monnaie qui rapporte le plus ; 8. positif sans les 3 meilleures semaines ;
+9. positif avec les seules monnaies qui ont un contrat Kraken pour l'Europe (102 sur 172), car ce sont les seules que Bob pourrait acheter ;
+10. à une taille où la pire baisse passée fait 20 %, encore 10 % par an au moins ;
+11. les trois contrôles de `controles_evenement.py` (signal de prix : jumeau « après » compté).
+REJETÉE = pas de repêchage, et pas d'autre variante du financement en janvier. VALIDÉE = suivi fictif seulement, après relecture du Contrôle.
+
+**Jouable avec 50 € ?** 10 poches de 5 €, sans levier. Plus petits ordres de Kraken lus le 01/01/2027 : 0,01 à 1 unité pour la plupart. Valeur en euros non calculée pour ne lire aucun prix.
+
+**Ce qui joue contre, écrit avant tout prix**
+- **L'auteur de la règle conclut lui-même qu'elle n'est PAS un signal d'achat prouvé.** 20 monnaies, 2020-2026 : +0,44 point en 24 h contre des jours ordinaires (fourchette +0,02 à +0,86), avant frais et sans compter
+  le financement ; plus rien à 3 et 7 jours. Repris sur 30 autres monnaies, sur 720 jours : +0,45, mais la fourchette touche zéro (−0,09). Son faux signal de contrôle donne +0,80 : ce type de mesure est très bruité.
+  L'étude vient d'un vendeur de données. Les 30 autres monnaies ne sont pas nommées : certaines sont peut-être dans notre liste.
+- Une étude sur 791 contrats, morts compris : un financement HAUT annonce plutôt une hausse depuis 2023, donc l'inverse de notre idée, mais l'effet est minuscule. Tenir les monnaies les plus négatives contre les plus
+  hautes rapporte en moyenne, surtout par le financement reçu ; les deux tiers du gain datent de 2020-2021, et 2026 perd 43 %.
+- Six grosses monnaies, 2024-2026 : rien de net 72 h après un financement bas.
+- Dans l'autre sens : bitcoin 2019-2026, +0,506 % en moyenne 24 h après un financement très bas (résumé seul lu) ; 30 contrats liquides, les plus négatifs ne baissent pas plus que les autres (résumé seul lu).
+- **Ces années sont donc déjà connues en gros par d'autres.** Nos prix sont neufs chez nous, pas dans le monde. Une réussite serait moins surprenante qu'une vraie découverte.
+- **Le financement de Kraken n'est pas celui de Binance.** Même reçue, la règle ne va pas en argent réel sans avoir vérifié que Kraken paie vraiment les mêmes jours. `info_part_du_prix_pct` montre ce qui reste sans financement.
+- Une monnaie dont tout le monde parie la chute s'effondre parfois vraiment. Liquidations et carnets d'ordres vides : non simulés.
+
+**Limites de la liste** : la page de CoinMarketCap n'affiche symboles et rangs que pour les 20 premières ; la suite est l'ordre d'apparition, lu par un outil qui résume. Les noms de contrats sont de mémoire, non vérifiés :
+un nom faux donne 0 trade. LIT (Lighter) a pu servir à une autre monnaie avant ; les prix d'avant ne créeraient qu'un passé faux, à regarder par le Contrôle si LIT est achetée. Liste Kraken lue par le même outil, peut-être incomplète.
+
+**Essai sur prix INVENTÉS** (`puissance_financement_negatif.py`, 100 mondes par ligne, 172 contrats, environ 3 260 trades, 33 % de l'argent investi ; sans avantage, le prix baisse d'autant que le financement reçu)
+| Monde | L'épreuve dit oui | p du gain seul | p contre les autres monnaies |
+|---|---|---|---|
+| Hasard, marché plat | 0 | 17 | 0 |
+| Hasard, marché +60 % par an | 0 | 78 | 0 |
+| Hasard, marché −40 % par an | 0 | 2 | 0 |
+| Hasard, hausse par vagues | 0 | 76 | 0 |
+| Vrai avantage de 0,25 % en 24 h | 35 | 88 | 46 |
+| Vrai avantage de 0,5 % | 95 | 100 | 100 |
+- **Le gain seul ne prouve rien** : il paraît sûr 78 fois sur 100 dans un marché qui monte. C'est la comparaison avec les autres monnaies qui protège.
+- Mondes plus simples que la réalité : peu de vraies paniques, aucune vraie poussée de rachats forcés. Les vrais signaux seront sans doute plus groupés, donc l'épreuve moins puissante.
+
+Sources : [règle et test, 20 monnaies](https://dev.to/deanding/is-a-negative-funding-rate-bullish-what-6-years-of-data-on-20-coins-shows-1840), [791 contrats](https://github.com/OctopusTakopi/funding-rate-alpha),
+[six monnaies](https://markettrace.ai/blog/funding-rate-extremes), [bitcoin, résumé](https://www.aijmr.com/research-paper.php?id=1493), [30 contrats, résumé](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7736138),
+[Kraken, contrats EEE](https://support.kraken.com/articles/perpetual-contract-specifications-for-clients-in-the-eea), [Bybit, financement](https://bybit-exchange.github.io/docs/v5/market/history-fund-rate),
+[classement au 31/12/2020](https://coinmarketcap.com/historical/20201231/), [2021](https://coinmarketcap.com/historical/20211231/), [2022](https://coinmarketcap.com/historical/20221231/), [2023](https://coinmarketcap.com/historical/20231231/),
+[2024](https://coinmarketcap.com/historical/20241231/), [2025](https://coinmarketcap.com/historical/20251231/). Pages lues par un outil qui résume.
