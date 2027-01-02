@@ -1036,3 +1036,14 @@ Une condition manquée = veto. Une panne n'est pas une réussite.
 
 **Suite d'une réussite, avis du Contrôle repris** : le suivi fictif de 14 jours vérifie l'exécution, puis CONTINUE à côté de tout essai réel. La règle d'arrêt est écrite avant le premier euro.
 À savoir : sans aucun avantage, l'année cachée est réussie environ une fois sur trois. C'est la p de l'examen qui protège.
+
+---
+
+# Conditions corrigées — écrit le 02/01/2027 à 5h30, AVANT tout prix (15e et 16e passages du Contrôle)
+
+Seuls `research/labo/conditions.py` et ses tests changent. Les épreuves 30 (version 4), 31 (version 2) et leur moteur ne sont pas touchés.
+1. **Taux inconnu relu du disque** : les fichiers gardés sont arrondis à 10 chiffres, et le vendeur recevait alors 15 % par an. Le taux est remis à sa valeur exacte avant tout calcul.
+2. **Dix classes d'agitation, EN PLUS des deux régimes**, pour les essais 30 et 31 : écart type des variations horaires de clôture sur 24 heures, décalé d'une heure ; par monnaie, 10 classes égales par rang de janvier 2021
+   à novembre 2025. Témoin : position moyenne de la stratégie dans chaque classe, sans frais ; taux inconnu, l'acheteur paie 15 % par an, le vendeur ne reçoit rien. Gain net moins témoin, 15 poches, par semaine :
+   positif, et **p < 0,01 avec la plus sévère de deux** (calcul simple sur la moyenne des semaines ; semaines tirées par blocs de 4). Sinon, veto.
+3. **Réserve du Contrôle reprise** : si `meche_basse_2_24` est la seule reçue, elle est traitée comme non prouvée tant qu'une protection de plus n'est pas écrite.
